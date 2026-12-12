@@ -1,0 +1,45 @@
+
+{
+  "side_navigation": {
+    "company": {
+      "powered_by": "ನಿರ್ವಹಣೆ",
+      "name": "ಕಂಪನಿಯ ಹೆಸರು",
+      "address": "ವಿಳಾಸ",
+      "email": "ಇಮೇಲ್",
+      "phone": "ದೂರವಾಣಿ ಸಂಖ್ಯೆ"
+    },
+    "section": {
+      "overview": "ಸ್ಟುಡಿಯೋ",
+      "platform_management": "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ನಿರ್ವಹಣೆ",
+      "AccountManagement": "ಖಾತೆ ಮತ್ತು ಚಂದಾದಾರಿಕೆ"
+    },
+    "menu": {
+      "home": "ಮುಖಪುಟ",
+      "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "studio_management": "ಸ್ಟುಡಿಯೋ ನಿರ್ವಹಣೆ",
+      "subscriptions": "ಚಂದಾದಾರಿಕೆ ಮತ್ತು ಯೋಜನೆಗಳು",
+      "payments": "ಪಾವತಿಗಳು ಮತ್ತು ವಹಿವಾಟುಗಳು",
+      "revenue": "ಆದಾಯ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ",
+      "coupons": "ಕೂಪನ್‌ಗಳು ಮತ್ತು ಕೊಡುಗೆಗಳು",
+      "notifications": "ಅಧಿಸೂಚನೆಗಳು",
+      "employees": "ಉದ್ಯೋಗಿಗಳನ್ನು ಸೇರಿಸಿ",
+      "booking": "ಕಾರ್ಯಕ್ರಮದ ಬುಕಿಂಗ್",
+      "gallery": "ಪೋರ್ಟ್ರೇಟ್ ಗ್ಯಾಲರಿ ಮತ್ತು ಅನುಮೋದನೆ",
+      "galleryAdd": "ಸೇರಿಸಿ",
+      "galleryList": "ಪಟ್ಟಿ",
+      "album": "ಆಲ್ಬಮ್‌ಗಳು ಮತ್ತು ಅನುಮೋದನೆ",
+      "albumAdd": "ಸೇರಿಸಿ",
+      "albumList": "ಪಟ್ಟಿ",
+      "billing": "ಸ್ಟುಡಿಯೋ ಬಿಲ್ಲಿಂಗ್",
+      "studioSettings": "ಸ್ಟುಡಿಯೋ ಬೆಲೆಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+    }
+  },
+  "header": {
+    "userDropDown": {
+      "language": "ಭಾಷೆ",
+      "myprofile": "ನನ್ನ ಪ್ರೊಫೈಲ್",
+      "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+      "logout": "ಲಾಗ್ ಔಟ್"
+    }
+  }
+}

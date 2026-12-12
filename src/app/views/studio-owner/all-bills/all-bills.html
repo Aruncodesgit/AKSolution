@@ -1,0 +1,333 @@
+
+<div class="all-bills-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>All Bills</h4>
+      <p>Manage customer bills, payments and outstanding balances.</p>
+    </div>
+
+    <button class="create-bill-btn" type="button">
+      <i class="bi bi-plus-lg"></i>
+      Create New Bill
+    </button>
+  </div>
+ 
+
+  <!-- Bills Table Card -->
+  <div class="management-card"> 
+
+    <!-- Status Tabs -->
+    <div class="bill-tabs">
+      <button class="bill-tab active" type="button">
+        All Bills <span>1248</span>
+      </button>
+
+      <button class="bill-tab" type="button">
+        Paid <span>1085</span>
+      </button>
+
+      <button class="bill-tab" type="button">
+        Partially Paid <span>103</span>
+      </button>
+
+      <button class="bill-tab" type="button">
+        Unpaid <span>60</span>
+      </button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="table-toolbar">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search bill number or customer...">
+      </div>
+
+      <div class="toolbar-actions">
+
+        <button class="filter-btn" type="button">
+          <i class="bi bi-funnel"></i>
+          Filter
+        </button>
+
+        <button class="date-filter-btn" type="button">
+          <i class="bi bi-calendar3"></i>
+          Date Range
+          <i class="bi bi-chevron-down"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table bills-table">
+
+        <thead>
+          <tr>
+            <th>
+              <input type="checkbox" class="form-check-input">
+            </th>
+            <th>BILL DETAILS</th>
+            <th>CUSTOMER</th>
+            <th>BILL DATE</th>
+            <th>ITEMS</th>
+            <th>GRAND TOTAL</th>
+            <th>PAID</th>
+            <th>BALANCE</th>
+            <th>STATUS</th>
+            <th class="text-center">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- Row 1 -->
+          <tr>
+            <td>
+              <input type="checkbox" class="form-check-input">
+            </td>
+
+            <td>
+              <div class="bill-info">
+                <div class="bill-avatar purple-avatar">
+                  <i class="bi bi-receipt"></i>
+                </div>
+                <div>
+                  <h6>BILL-00125</h6>
+                  <small>Regular Billing</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="customer-info">
+                <h6>Rahul Kumar</h6>
+                <small>9876543210</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="date-info">
+                <span>12 Dec 2026</span>
+                <small>10:30 AM</small>
+              </div>
+            </td>
+
+            <td>
+              <span class="items-count">3 Items</span>
+            </td>
+
+            <td><strong class="amount">₹700.00</strong></td>
+            <td><strong class="paid-amount">₹700.00</strong></td>
+            <td><strong class="zero-balance">₹0.00</strong></td>
+
+            <td>
+              <span class="status-badge paid">
+                <span></span> Paid
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Print"><i class="bi bi-printer"></i></button>
+                <button title="More"><i class="bi bi-three-dots"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Row 2 -->
+          <tr>
+            <td>
+              <input type="checkbox" class="form-check-input">
+            </td>
+
+            <td>
+              <div class="bill-info">
+                <div class="bill-avatar purple-avatar">
+                  <i class="bi bi-receipt"></i>
+                </div>
+                <div>
+                  <h6>BILL-00124</h6>
+                  <small>Regular Billing</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="customer-info">
+                <h6>Priya Sharma</h6>
+                <small>9988776655</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="date-info">
+                <span>11 Dec 2026</span>
+                <small>04:15 PM</small>
+              </div>
+            </td>
+
+            <td><span class="items-count">2 Items</span></td>
+
+            <td><strong class="amount">₹1,200.00</strong></td>
+            <td><strong class="paid-amount">₹800.00</strong></td>
+            <td><strong class="pending-amount">₹400.00</strong></td>
+
+            <td>
+              <span class="status-badge partial">
+                <span></span> Partial
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Print"><i class="bi bi-printer"></i></button>
+                <button title="More"><i class="bi bi-three-dots"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Row 3 -->
+          <tr>
+            <td>
+              <input type="checkbox" class="form-check-input">
+            </td>
+
+            <td>
+              <div class="bill-info">
+                <div class="bill-avatar purple-avatar">
+                  <i class="bi bi-receipt"></i>
+                </div>
+                <div>
+                  <h6>BILL-00123</h6>
+                  <small>Regular Billing</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="customer-info">
+                <h6>Arun Kumar</h6>
+                <small>9876501234</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="date-info">
+                <span>10 Dec 2026</span>
+                <small>11:20 AM</small>
+              </div>
+            </td>
+
+            <td><span class="items-count">4 Items</span></td>
+
+            <td><strong class="amount">₹950.00</strong></td>
+            <td><strong class="paid-amount">₹0.00</strong></td>
+            <td><strong class="pending-amount">₹950.00</strong></td>
+
+            <td>
+              <span class="status-badge unpaid">
+                <span></span> Unpaid
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Print"><i class="bi bi-printer"></i></button>
+                <button title="More"><i class="bi bi-three-dots"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Row 4 -->
+          <tr>
+            <td>
+              <input type="checkbox" class="form-check-input">
+            </td>
+
+            <td>
+              <div class="bill-info">
+                <div class="bill-avatar purple-avatar">
+                  <i class="bi bi-receipt"></i>
+                </div>
+                <div>
+                  <h6>BILL-00122</h6>
+                  <small>Regular Billing</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="customer-info">
+                <h6>Vikram Reddy</h6>
+                <small>9123456780</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="date-info">
+                <span>09 Dec 2026</span>
+                <small>02:45 PM</small>
+              </div>
+            </td>
+
+            <td><span class="items-count">1 Item</span></td>
+
+            <td><strong class="amount">₹350.00</strong></td>
+            <td><strong class="paid-amount">₹350.00</strong></td>
+            <td><strong class="zero-balance">₹0.00</strong></td>
+
+            <td>
+              <span class="status-badge paid">
+                <span></span> Paid
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Print"><i class="bi bi-printer"></i></button>
+                <button title="More"><i class="bi bi-three-dots"></i></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer -->
+    <div class="table-footer">
+
+      <div class="showing-info">
+        Showing <strong>1–10</strong> of <strong>1,248</strong> bills
+      </div>
+
+      <div class="pagination">
+
+        <button class="page-arrow" disabled>
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button class="page-number active">1</button>
+        <button class="page-number">2</button>
+        <button class="page-number">3</button>
+        <span class="page-dots">...</span>
+        <button class="page-number">125</button>
+
+        <button class="page-arrow">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

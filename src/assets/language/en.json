@@ -1,0 +1,48 @@
+{
+  "side_navigation": {
+    "company": {
+      "powered_by": "Powered By",
+      "name": "Company Name",
+      "address": "Address",
+      "email": "Email",
+      "phone": "Phone Number"
+    },
+    "section": {
+      "overview": "Studio",
+      "platform_management": "Platform Management",
+      "AccountManagement" : "Account & Subscription"
+    },
+    "menu": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "studio_management": "Studio Management",
+      "subscriptions": "Subscriptions & Plans",
+      "payments": "Payments & Transactions",
+      "revenue": "Revenue & Analytics",
+      "coupons": "Coupons & Offers",
+      "notifications": "Notifications",
+      "employees": "Add Employees",
+      "booking": "Event Booking",
+      "gallery": "Portrait Gallery & Approval",
+      "galleryAdd": "Add",
+      "galleryList": "lists",
+      "album": "Albums & Approval",
+      "albumAdd": "Add",
+      "albumList": "Lists",
+      "billing": "Studio Billing",
+      "billingAll": "All Bills",
+      "billingCreate": "Create Bill", 
+      "studioSettings": "Studio Price Settings"
+      
+      
+    }
+  },
+  "header": {
+    "userDropDown": {
+      "language": "Language",
+      "myprofile": "My Profile",
+      "settings": "Settings",
+      "logout": "Logout"
+    }
+  }
+}

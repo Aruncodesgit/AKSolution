@@ -1,0 +1,288 @@
+<aside class="app-sidebar">
+  <!-- BRAND -->
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <i class="bi bi-lightning-charge-fill"></i>
+    </div>
+    <span>{{ menuLabels?.company?.name }}</span>
+  </div>
+
+  <ng-container *ngIf="isSuperAdmin">
+    <!-- NAVIGATION -->
+    <div class="sidebar-navigation">
+      <!-- OVERVIEW -->
+      <div class="nav-section">
+        <div class="section-heading">
+          {{ sideNavigationLabels?.section?.overview }}
+        </div>
+        <div class="nav-group">
+          <a class="nav-link active" data-bs-toggle="collapse" href="#usersMenu" role="button" aria-expanded="true"
+            aria-controls="usersMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text">Home</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="usersMenu">
+            <div class="submenu">
+              <a routerLink="/super-admin/dashboard" class="submenu-link">{{ sideNavigationLabels?.menu?.dashboard
+                }}</a>
+              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.revenue }}</a>
+            </div>
+          </div>
+        </div>
+        <a class="nav-link" routerLink="/super-admin/studioLists" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.studio_management }}
+          </span>
+        </a>
+        <a class="nav-link" routerLink="/super-admin/planLists" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-card-checklist"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.subscriptions }}
+          </span>
+        </a>
+        <a class="nav-link" routerLink="/super-admin/transactions" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-credit-card-2-front"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.payments }}
+          </span>
+        </a>
+      </div>
+
+      <!-- PLATFORM MANAGEMENT -->
+      <div class="nav-section second-section">
+        <div class="section-heading">
+          {{ sideNavigationLabels?.section?.platform_management }}
+        </div>
+        <a href="javascript:void(0)" class="nav-link">
+          <span class="nav-icon">
+            <i class="bi bi-ticket-perforated"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.coupons }}
+          </span>
+        </a>
+        <a href="javascript:void(0)" class="nav-link">
+          <span class="nav-icon">
+            <i class="bi bi-bell"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.notifications }}
+          </span>
+        </a>
+      </div>
+
+
+
+
+      <!-- USERS -->
+      <!-- <div class="nav-group">
+
+        <a class="nav-link"
+           data-bs-toggle="collapse"
+           href="#usersMenu"
+           role="button"
+           aria-expanded="false"
+           aria-controls="usersMenu">
+
+          <span class="nav-icon">
+            <i class="bi bi-people"></i>
+          </span>
+
+          <span class="nav-text">Users</span>
+
+          <i class="bi bi-chevron-right nav-arrow"></i>
+        </a>
+
+        <div class="collapse" id="usersMenu">
+          <div class="submenu">
+            <a href="javascript:void(0)" class="submenu-link">All Users</a>
+            <a href="javascript:void(0)" class="submenu-link">Employees</a>
+            <a href="javascript:void(0)" class="submenu-link">Roles & Permissions</a>
+          </div>
+        </div>
+
+      </div> -->
+
+
+
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="isStudioOwner">
+    <div class="sidebar-navigation">
+      <!-- OVERVIEW -->
+      <div class="nav-section">
+        <div class="section-heading">
+          {{ sideNavigationLabels?.section?.overview }}
+        </div>
+        <div class="nav-group">
+          <a class="nav-link active" data-bs-toggle="collapse" href="#usersMenu" role="button" aria-expanded="true"
+            aria-controls="usersMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text">{{ sideNavigationLabels?.menu?.home
+                }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="usersMenu">
+            <div class="submenu">
+              <a routerLink="/studio-owner/dashboard" class="submenu-link"  routerLinkActive="active">{{ sideNavigationLabels?.menu?.dashboard
+                }}</a>
+              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.revenue }}</a>
+            </div>
+          </div>
+        </div> 
+        <div class="nav-group">
+          <a class="nav-link" data-bs-toggle="collapse" href="#studioMenu" role="button" aria-expanded="true"
+            aria-controls="studioMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text">{{ sideNavigationLabels?.menu?.billing }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="studioMenu">
+            <div class="submenu">
+              <a class="submenu-link" routerLink="/studio-owner/allbills"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.billingAll}}</a>
+              <a class="submenu-link" routerLink="/studio-owner/createbill"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.billingCreate }}</a>  
+            </div>
+          </div>
+        </div>
+ 
+        <a class="nav-link" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.employees }}
+          </span>
+        </a>
+
+         
+        <div class="nav-group">
+          <a class="nav-link" data-bs-toggle="collapse" href="#eventMenu" role="button" aria-expanded="true"
+            aria-controls="eventMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text">{{ sideNavigationLabels?.menu?.booking }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="eventMenu">
+            <div class="submenu">
+              <a class="submenu-link" routerLink="/studio-owner/eventBooking"  routerLinkActive="active" >Add Event</a>
+              <a class="submenu-link" routerLink="/studio-owner/eventList"  routerLinkActive="active" >Event List</a>  
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-group">
+          <a class="nav-link" data-bs-toggle="collapse" href="#galleryMenu" role="button" aria-expanded="true"
+            aria-controls="galleryMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text"> {{ sideNavigationLabels?.menu?.gallery }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="galleryMenu">
+            <div class="submenu">
+              <a routerLink="/studio-owner/dashboard" class="submenu-link">{{ sideNavigationLabels?.menu?.galleryAdd
+                }}</a>
+              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.galleryList }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <a class="nav-link" data-bs-toggle="collapse" href="#albumMenu" role="button" aria-expanded="true"
+            aria-controls="albumMenu">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text"> {{ sideNavigationLabels?.menu?.album }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="albumMenu">
+            <div class="submenu">
+              <a routerLink="/studio-owner/dashboard" class="submenu-link">{{ sideNavigationLabels?.menu?.albumAdd
+                }}</a>
+              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.albumList}}</a>
+            </div>
+          </div>
+        </div> 
+      </div>
+
+      <!-- PLATFORM MANAGEMENT -->
+      <div class="nav-section second-section">
+        <div class="section-heading">
+          {{ sideNavigationLabels?.section?.AccountManagement }}
+        </div>
+
+         <a class="nav-link"  routerLink="/studio-owner/priceSetup"  routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.studioSettings }}
+          </span>
+        </a>
+        
+
+         <a class="nav-link" routerLink="/studio-owner/plan" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-card-checklist"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.subscriptions }}
+          </span>
+        </a>
+        
+        <a href="javascript:void(0)" class="nav-link">
+          <span class="nav-icon">
+            <i class="bi bi-ticket-perforated"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.coupons }}
+          </span>
+        </a>
+        
+      </div>
+      </div>
+  </ng-container>
+
+  <!-- BOTTOM PROFILE -->
+  <div class="sidebar-profile">
+
+    <div class="profile-info">
+
+      <div class="profile-avatar">
+        <img src="assets/images/profile.jpg" alt="Profile">
+        <span class="online-indicator"></span>
+      </div>
+
+      <div class="profile-details">
+        <div class="profile-name">
+          {{ sideNavigationLabels?.company?.powered_by }}
+        </div>
+        <div class="profile-role">
+          {{ sideNavigationLabels?.company?.name }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</aside>

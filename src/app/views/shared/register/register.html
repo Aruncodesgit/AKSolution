@@ -1,0 +1,171 @@
+
+<div class="auth-page">
+
+  <!-- LEFT BRANDING PANEL -->
+  <section class="auth-brand-panel">
+
+    <div class="brand-logo">
+      <div class="brand-logo-icon">
+        <i class="bi bi-camera-fill"></i>
+      </div>
+      <span>Company Name</span>
+    </div>
+
+    <div class="brand-content">
+      <h1>Manage your studio.<br>Capture every moment.</h1>
+
+      <p>
+        Everything your photography studio needs,
+        all in one place. Manage bookings, albums,
+        customers and your business effortlessly.
+      </p>
+
+      <div class="brand-features">
+        <div class="brand-feature">
+          <i class="bi bi-check-circle"></i>
+          <span>Manage daily business and billings</span>
+        </div>
+
+        <div class="brand-feature">
+          <i class="bi bi-check-circle"></i>
+          <span>Manage bookings and events easily</span>
+        </div>
+
+        <div class="brand-feature">
+          <i class="bi bi-check-circle"></i>
+          <span>Share albums and collect customer selections</span>
+        </div>
+
+        <div class="brand-feature">
+          <i class="bi bi-check-circle"></i>
+          <span>Keep your entire studio organized</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      © 2026 Company Name. All Rights Reserved.
+    </div>
+
+  </section>
+
+
+  <!-- RIGHT REGISTRATION PANEL -->
+  <section class="auth-form-panel">
+
+    <div class="register-card">
+
+      <div class="register-heading">
+        <h2>Create your studio account</h2>
+        <p>Start managing your photography studio today.</p>
+      </div>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+
+        <!-- STUDIO NAME -->
+        <div class="form-field">
+          <label>Studio Name</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-icon matPrefix class="field-icon bi bi-camera"></mat-icon>
+
+            <input
+              matInput
+              type="text"
+              name="studioName"
+              [(ngModel)]="registerData.studioName"
+              placeholder="Enter your studio name"
+              required
+              maxlength="100">
+          </mat-form-field>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-field">
+          <label>Email Address</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-icon matPrefix class="field-icon bi bi-envelope"></mat-icon>
+
+            <input
+              matInput
+              type="email"
+              name="email"
+              [(ngModel)]="registerData.email"
+              placeholder="name@example.com"
+              required
+              email>
+          </mat-form-field>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-field">
+          <label>Password</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-icon matPrefix class="field-icon bi bi-lock"></mat-icon>
+
+            <input
+              matInput
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="registerData.password"
+              placeholder="Create a password"
+              required
+              minlength="8">
+
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+              <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+            </button>
+          </mat-form-field>
+
+          <div class="password-hint">
+            Use at least 8 characters for your password.
+          </div>
+        </div>
+
+        <!-- REGISTER BUTTON -->
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="registerForm.invalid">
+
+          Create Studio Account
+          <i class="bi bi-arrow-right"></i>
+
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </div>
+
+    </div>
+
+    <!-- RIGHT FOOTER -->
+    <div class="auth-footer">
+      <p>© 2026 <span>Company Name</span>. All Rights Reserved.</p>
+
+      <div class="footer-links">
+        <a href="javascript:void(0)">Privacy Policy</a>
+        <a href="javascript:void(0)">Terms of Service</a>
+        <a href="javascript:void(0)">Help</a>
+      </div>
+
+      <div class="designed-text">
+        Designed for Photography Studios
+      </div>
+    </div>
+
+  </section>
+
+</div>

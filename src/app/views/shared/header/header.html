@@ -1,0 +1,114 @@
+<header class="app-header">
+  <div class="header-left">
+    <button class="header-icon-btn" type="button" title="Toggle Sidebar" (click)="toggleSidebar.emit()">
+      <i class="bi bi-list"></i>
+    </button>
+    <button class="header-icon-btn app-launcher" type="button" title="Apps">
+      <i class="bi bi-grid-3x3-gap"></i>
+    </button>
+
+  </div>
+  <!-- RIGHT SECTION -->
+  <div class="header-right">
+    <!-- DARK MODE -->
+    <button class="header-icon-btn" type="button" title="Dark Mode">
+      <i class="bi bi-moon"></i>
+    </button>
+    <!-- NOTIFICATIONS -->
+    <button class="header-icon-btn notification-btn" type="button" title="Notifications">
+      <i class="bi bi-bell"></i>
+      <span class="notification-count">3</span>
+    </button>
+    <!-- USER PROFILE DROPDOWN -->
+    <div class="dropdown user-dropdown">
+      <button class="user-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+        <img src="assets/images/profile.jpg" alt="User">
+
+        <span class="header-user-name">John Doe</span>
+
+        <i class="bi bi-chevron-down"></i>
+
+      </button>
+
+      <!-- DROPDOWN MENU -->
+      <div class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+
+        <!-- PROFILE INFORMATION -->
+        <div class="dropdown-profile">
+
+          <div class="dropdown-avatar">
+            <img src="assets/images/profile.jpg" alt="User">
+          </div>
+
+          <h6>John Doe</h6>
+
+          <p>john@akstudio360.com</p>
+
+          <span class="user-role-badge">ADMINISTRATOR</span>
+
+        </div>
+        <div class="dropdown-divider"></div>
+
+        <div class="language-switch">
+          <div class="language-label">
+            <i class="bi bi-translate"></i>
+            <span>{{userDropdownLabels?.userDropDown?.language}}</span>
+          </div>
+
+          <div class="language-options">
+            <button type="button" [class.active]="selectedLanguage === 'en'" (click)="changeLanguage('en')">
+              English
+            </button>
+
+            <button type="button" [class.active]="selectedLanguage === 'kn'" (click)="changeLanguage('kn')">
+              ಕನ್ನಡ
+            </button>
+          </div>
+        </div>
+
+        <!-- MENU ITEMS -->
+        <div class="dropdown-links">
+
+          <a href="javascript:void(0)" class="dropdown-item">
+            <span class="dropdown-item-icon">
+              <i class="bi bi-person"></i>
+            </span>
+            <span>{{userDropdownLabels?.userDropDown?.myprofile}}</span>
+          </a>
+
+          <a href="javascript:void(0)" class="dropdown-item">
+            <span class="dropdown-item-icon">
+              <i class="bi bi-gear"></i>
+            </span>
+            <span>{{userDropdownLabels?.userDropDown?.settings}}</span>
+          </a> 
+
+          <!-- <a href="javascript:void(0)" class="dropdown-item">
+            <span class="dropdown-item-icon">
+              <i class="bi bi-credit-card"></i>
+            </span>
+            <span>Billing</span>
+          </a> -->
+
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="dropdown-footer">
+
+          <button type="button" class="logout-btn">
+            <i class="bi bi-box-arrow-right"></i>
+            {{userDropdownLabels?.userDropDown?.logout}}
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+

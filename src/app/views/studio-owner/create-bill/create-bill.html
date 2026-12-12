@@ -1,0 +1,320 @@
+
+<div class="create-bill-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>Create New Bill</h4>
+      <p>Create and manage customer billing in one place.</p>
+    </div>
+
+    <button class="btn btn-light back-btn">
+      <i class="bi bi-arrow-left"></i> Back to Bills
+    </button>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- LEFT SIDE -->
+    <div class="col-xl-8">
+
+      <!-- Customer Details -->
+      <div class="billing-card mb-4">
+
+        <div class="section-heading">
+          <div class="section-icon">
+            <i class="bi bi-person"></i>
+          </div>
+          <div>
+            <h6>Customer Details</h6>
+            <small>Enter customer information for this bill</small>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Customer Name <span>*</span></label>
+            <input type="text" class="form-control"
+                   placeholder="Enter customer name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Mobile Number <span>*</span></label>
+            <input type="text" class="form-control"
+                   placeholder="Enter mobile number">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Add Products -->
+      <div class="billing-card">
+
+        <div class="items-header">
+          <div class="section-heading mb-0">
+            <div class="section-icon">
+              <i class="bi bi-cart3"></i>
+            </div>
+            <div>
+              <h6>Billing Items</h6>
+              <small>Add multiple products and services to this bill</small>
+            </div>
+          </div>
+
+          <span class="item-count">03 Items</span>
+        </div>
+
+        <!-- Add Item Form -->
+        <div class="add-item-panel">
+          <div class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+              <label class="form-label">Select Product / Service</label>
+              <select class="form-select">
+                <option selected>Select product</option>
+                <option>Passport Photo</option>
+                <option>Full-size Photo</option>
+                <option>Photo Frame</option>
+                <option>Photo Cup</option>
+                <option>Photo T-Shirt</option>
+              </select>
+            </div>
+
+            <div class="col-md-2 col-6">
+              <label class="form-label">Quantity</label>
+              <div class="quantity-control">
+                <button type="button"><i class="bi bi-dash"></i></button>
+                <span>1</span>
+                <button type="button"><i class="bi bi-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+              <label class="form-label">Unit Price (₹)</label>
+              <input type="number" class="form-control" placeholder="0.00">
+            </div>
+
+            <div class="col-md-2">
+              <button class="btn btn-add-item w-100">
+                <i class="bi bi-plus-lg"></i> Add
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Added Items -->
+        <div class="table-responsive">
+          <table class="table bill-table align-middle">
+            <thead>
+              <tr>
+                <th>Product / Service</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon purple">
+                      <i class="bi bi-person-badge"></i>
+                    </div>
+                    <div>
+                      <strong>Passport Photo</strong>
+                      <small>Photography Service</small>
+                    </div>
+                  </div>
+                </td>
+                <td>4</td>
+                <td>₹50.00</td>
+                <td><strong>₹200.00</strong></td>
+                <td>
+                  <button class="remove-btn">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon orange">
+                      <i class="bi bi-image"></i>
+                    </div>
+                    <div>
+                      <strong>Full-size Photo</strong>
+                      <small>Photography Service</small>
+                    </div>
+                  </div>
+                </td>
+                <td>1</td>
+                <td>₹150.00</td>
+                <td><strong>₹150.00</strong></td>
+                <td>
+                  <button class="remove-btn">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon green">
+                      <i class="bi bi-frame"></i>
+                    </div>
+                    <div>
+                      <strong>Photo Frame</strong>
+                      <small>Studio Product</small>
+                    </div>
+                  </div>
+                </td>
+                <td>1</td>
+                <td>₹350.00</td>
+                <td><strong>₹350.00</strong></td>
+                <td>
+                  <button class="remove-btn">
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="items-footer">
+          <span>3 different products added</span>
+          <button class="add-another-btn">
+            <i class="bi bi-plus-circle"></i> Add another item
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Additional Notes -->
+      <div class="billing-card mt-4">
+        <div class="section-heading">
+          <div class="section-icon">
+            <i class="bi bi-chat-left-text"></i>
+          </div>
+          <div>
+            <h6>Additional Notes</h6>
+            <small>Optional notes for this bill</small>
+          </div>
+        </div>
+
+        <textarea class="form-control" rows="3"
+                  placeholder="Enter any special instructions or notes..."></textarea>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-xl-4">
+
+      <div class="bill-summary-card">
+
+        <div class="summary-header">
+          <div>
+            <h6>Bill Summary</h6>
+            <small>Review your billing details</small>
+          </div>
+          <div class="summary-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+        </div>
+
+        <div class="bill-number">
+          <span>Bill Number</span>
+          <strong>AKS-000125</strong>
+        </div>
+
+        <div class="summary-items">
+          <div class="summary-row">
+            <span>Passport Photo × 4</span>
+            <strong>₹200.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Full-size Photo × 1</span>
+            <strong>₹150.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Photo Frame × 1</span>
+            <strong>₹350.00</strong>
+          </div>
+        </div>
+
+        <div class="summary-calculation">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>₹700.00</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Discount</span>
+            <div class="discount-input">
+              <span>₹</span>
+              <input type="number" class="form-control" placeholder="0">
+            </div>
+          </div>
+
+          <div class="grand-total">
+            <span>Grand Total</span>
+            <h3>₹700.00</h3>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="payment-section">
+          <h6>Payment Details</h6>
+
+          <label class="form-label">Payment Method</label>
+          <select class="form-select mb-3">
+            <option>Select payment method</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Bank Transfer</option>
+          </select>
+
+          <label class="form-label">Amount Received (₹)</label>
+          <input type="number" class="form-control mb-3"
+                 placeholder="Enter amount received">
+
+          <div class="payment-breakdown">
+            <div class="summary-row">
+              <span>Amount Paid</span>
+              <strong class="paid-amount">₹0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Balance Due</span>
+              <strong class="balance-amount">₹700.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-save-bill">
+          <i class="bi bi-check-circle"></i>
+          Save & Print
+        </button>
+
+        <button class="btn btn-cancel-bill">
+          Cancel
+        </button>
+
+        <div class="secure-note">
+          <i class="bi bi-shield-check"></i>
+          Bill details will be saved securely.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

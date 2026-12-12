@@ -1,0 +1,181 @@
+
+<div class="event-booking-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>Event Booking</h4>
+      <p>Manage your studio events and booking schedules.</p>
+    </div>
+
+    <button class="add-booking-btn" type="button" (click)="addBooking()">
+      <i class="bi bi-plus-lg"></i>
+      Add New Booking
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+      <div class="booking-stat-card">
+        <div class="stat-icon purple">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <div>
+          <span>Total Bookings</span>
+          <h4>248</h4>
+          <small>All scheduled events</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="booking-stat-card">
+        <div class="stat-icon green">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <div>
+          <span>Upcoming Events</span>
+          <h4>32</h4>
+          <small>Future bookings</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="booking-stat-card">
+        <div class="stat-icon orange">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div>
+          <span>Today's Events</span>
+          <h4>04</h4>
+          <small>Scheduled for today</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="booking-stat-card">
+        <div class="stat-icon blue">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+        <div>
+          <span>Pending Confirmation</span>
+          <h4>08</h4>
+          <small>Awaiting confirmation</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Calendar Layout -->
+  <div class="row g-4">
+
+    <!-- Main Calendar -->
+    <div class="col-xl-9 col-lg-8">
+
+      <div class="calendar-card">
+
+        <div class="calendar-topbar">
+          <div>
+            <h5>Booking Calendar</h5>
+            <p>View and manage your studio schedule.</p>
+          </div>
+
+          <div class="calendar-legend">
+            <span><i class="legend-dot wedding"></i> Wedding</span>
+            <span><i class="legend-dot birthday"></i> Birthday</span>
+            <span><i class="legend-dot reception"></i> Reception</span>
+            <span><i class="legend-dot other"></i> Other</span>
+          </div>
+        </div>
+
+        <div class="calendar-container">
+          <full-calendar [options]="calendarOptions"></full-calendar>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="col-xl-3 col-lg-4">
+
+      <!-- Upcoming Events -->
+      <div class="upcoming-card">
+
+        <div class="side-card-heading">
+          <div>
+            <h5>Upcoming Events</h5>
+            <p>Your next scheduled bookings</p>
+          </div>
+          <i class="bi bi-calendar2-week"></i>
+        </div>
+
+        <div class="upcoming-list">
+
+          <div class="upcoming-item">
+            <div class="upcoming-date purple-date">
+              <strong>14</strong>
+              <span>DEC</span>
+            </div>
+            <div class="upcoming-details">
+              <h6>Wedding Photography</h6>
+              <p>Rahul Kumar</p>
+              <small><i class="bi bi-clock"></i> 10:00 AM</small>
+            </div>
+          </div>
+
+          <div class="upcoming-item">
+            <div class="upcoming-date green-date">
+              <strong>16</strong>
+              <span>DEC</span>
+            </div>
+            <div class="upcoming-details">
+              <h6>Birthday Event</h6>
+              <p>Priya Sharma</p>
+              <small><i class="bi bi-clock"></i> 05:00 PM</small>
+            </div>
+          </div>
+
+          <div class="upcoming-item">
+            <div class="upcoming-date orange-date">
+              <strong>18</strong>
+              <span>DEC</span>
+            </div>
+            <div class="upcoming-details">
+              <h6>Reception</h6>
+              <p>Vikram Reddy</p>
+              <small><i class="bi bi-clock"></i> 07:00 PM</small>
+            </div>
+          </div>
+
+          <div class="upcoming-item">
+            <div class="upcoming-date blue-date">
+              <strong>21</strong>
+              <span>DEC</span>
+            </div>
+            <div class="upcoming-details">
+              <h6>Engagement</h6>
+              <p>Arjun Kumar</p>
+              <small><i class="bi bi-clock"></i> 11:00 AM</small>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="view-all-btn" type="button">
+          View All Bookings
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+      </div>
+ 
+
+    </div>
+  </div>
+
+</div>

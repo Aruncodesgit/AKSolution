@@ -1,0 +1,242 @@
+
+<div class="page-container">
+
+  <!-- Page Header -->
+  <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h4>Event Bookings</h4>
+      <p>View and manage all your studio event bookings.</p>
+    </div>
+
+    <button class="btn btn-primary-custom">
+      <i class="bi bi-plus-lg me-2"></i>
+      Create New Booking
+    </button>
+  </div>
+ 
+
+  <!-- Booking Table Card -->
+  <div class="content-card"> 
+
+    <!-- Status Tabs -->
+    <div class="booking-tabs">
+      <button class="active">All Bookings <span>248</span></button>
+      <button>Confirmed <span>186</span></button>
+      <button>Pending <span>42</span></button>
+      <button>Cancelled <span>20</span></button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search customer, mobile or booking ID">
+      </div>
+
+      <select class="filter-control">
+        <option>All Event Types</option>
+        <option>Wedding</option>
+        <option>Birthday</option>
+        <option>Reception</option>
+        <option>Engagement</option>
+        <option>Other</option>
+      </select>
+
+      <select class="filter-control">
+        <option>All Employees</option>
+        <option>Rahul</option>
+        <option>Priya</option>
+        <option>Vikram</option>
+      </select>
+
+      <button class="filter-date">
+        <i class="bi bi-calendar3 me-2"></i>
+        Date Range
+      </button>
+
+      <button class="filter-reset">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>
+        Reset
+      </button>
+
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table booking-table align-middle">
+
+        <thead>
+          <tr>
+            <th>BOOKING DETAILS</th>
+            <th>CUSTOMER</th>
+            <th>EVENT TYPE</th>
+            <th>EVENT DATE</th>
+            <th>ASSIGNED TO</th>
+            <th>AMOUNT</th>
+            <th>ADVANCE</th>
+            <th>BALANCE</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>
+              <div class="booking-id">BK-0248</div>
+              <small class="text-muted">Created: 10 Dec 2026</small>
+            </td>
+            <td>
+              <div class="customer-name">Rahul Sharma</div>
+              <small class="text-muted">98765 43210</small>
+            </td>
+            <td>
+              <span class="event-type wedding">Wedding</span>
+            </td>
+            <td>
+              <div class="date-value">14 Dec 2026</div>
+              <small class="text-muted">10:00 AM</small>
+            </td>
+            <td>
+              <div class="employee-name">Rahul</div>
+            </td>
+            <td>₹45,000</td>
+            <td class="amount-paid">₹15,000</td>
+            <td class="amount-balance">₹30,000</td>
+            <td><span class="status-badge confirmed">Confirmed</span></td>
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Edit"><i class="bi bi-pencil"></i></button>
+                <button title="More"><i class="bi bi-three-dots-vertical"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="booking-id">BK-0247</div>
+              <small class="text-muted">Created: 09 Dec 2026</small>
+            </td>
+            <td>
+              <div class="customer-name">Priya Sharma</div>
+              <small class="text-muted">99887 66554</small>
+            </td>
+            <td>
+              <span class="event-type birthday">Birthday</span>
+            </td>
+            <td>
+              <div class="date-value">16 Dec 2026</div>
+              <small class="text-muted">05:00 PM</small>
+            </td>
+            <td>
+              <div class="employee-name">Priya</div>
+            </td>
+            <td>₹12,000</td>
+            <td class="amount-paid">₹5,000</td>
+            <td class="amount-balance">₹7,000</td>
+            <td><span class="status-badge pending">Pending</span></td>
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Edit"><i class="bi bi-pencil"></i></button>
+                <button title="More"><i class="bi bi-three-dots-vertical"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="booking-id">BK-0246</div>
+              <small class="text-muted">Created: 08 Dec 2026</small>
+            </td>
+            <td>
+              <div class="customer-name">Vikram Reddy</div>
+              <small class="text-muted">91234 56789</small>
+            </td>
+            <td>
+              <span class="event-type reception">Reception</span>
+            </td>
+            <td>
+              <div class="date-value">18 Dec 2026</div>
+              <small class="text-muted">07:00 PM</small>
+            </td>
+            <td>
+              <div class="employee-name">Vikram</div>
+            </td>
+            <td>₹35,000</td>
+            <td class="amount-paid">₹35,000</td>
+            <td class="amount-balance">₹0</td>
+            <td><span class="status-badge confirmed">Confirmed</span></td>
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Edit"><i class="bi bi-pencil"></i></button>
+                <button title="More"><i class="bi bi-three-dots-vertical"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="booking-id">BK-0245</div>
+              <small class="text-muted">Created: 07 Dec 2026</small>
+            </td>
+            <td>
+              <div class="customer-name">Arjun Kumar</div>
+              <small class="text-muted">90123 45678</small>
+            </td>
+            <td>
+              <span class="event-type engagement">Engagement</span>
+            </td>
+            <td>
+              <div class="date-value">21 Dec 2026</div>
+              <small class="text-muted">11:00 AM</small>
+            </td>
+            <td>
+              <div class="employee-name">Rahul</div>
+            </td>
+            <td>₹25,000</td>
+            <td class="amount-paid">₹0</td>
+            <td class="amount-balance">₹25,000</td>
+            <td><span class="status-badge cancelled">Cancelled</span></td>
+            <td>
+              <div class="action-buttons">
+                <button title="View"><i class="bi bi-eye"></i></button>
+                <button title="Edit"><i class="bi bi-pencil"></i></button>
+                <button title="More"><i class="bi bi-three-dots-vertical"></i></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer -->
+    <div class="table-footer">
+
+      <div class="page-size">
+        Showing <strong>1–10</strong> of <strong>248</strong> bookings
+      </div>
+
+      <div class="pagination-controls">
+        <button disabled>
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <span>...</span>
+        <button>25</button>
+        <button>
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

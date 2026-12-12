@@ -1,0 +1,248 @@
+
+<div class="pricing-page">
+
+  <div class="page-header">
+    <div>
+      <h3>Pricing Setup</h3>
+      <p>Manage your studio services and product prices.</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- LEFT SIDE: PRICE LIST -->
+    <div class="col-xl-8 col-lg-7">
+
+      <div class="pricing-card">
+ 
+        <!-- Search and Filter -->
+        <div class="filter-row">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search item name...">
+          </div>
+
+          <select class="form-select category-filter">
+            <option value="">All Categories</option>
+            <option>Photography</option>
+            <option>Photo Prints</option>
+            <option>Frames</option>
+            <option>Photo Gifts</option>
+          </select>
+        </div>
+
+        <!-- Price Table -->
+        <div class="table-responsive">
+          <table class="table pricing-table align-middle">
+
+            <thead>
+              <tr>
+                <th>Item Details</th>
+                <th>Category</th>
+                <th>Unit</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="item-details">
+                    <div class="item-icon photo">
+                      <i class="bi bi-camera"></i>
+                    </div>
+                    <div>
+                      <h6>Passport Size Photo</h6>
+                      <small>Standard passport photography</small>
+                    </div>
+                  </div>
+                </td>
+                <td>Photography</td>
+                <td>Per Set</td>
+                <td class="price">₹100</td>
+                <td><span class="status active">Active</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button title="Edit"><i class="bi bi-pencil"></i></button>
+                    <button class="delete" title="Delete">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="item-details">
+                    <div class="item-icon print">
+                      <i class="bi bi-image"></i>
+                    </div>
+                    <div>
+                      <h6>12 x 18 Photo Print</h6>
+                      <small>Glossy photo paper</small>
+                    </div>
+                  </div>
+                </td>
+                <td>Photo Prints</td>
+                <td>Per Piece</td>
+                <td class="price">₹150</td>
+                <td><span class="status active">Active</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button title="Edit"><i class="bi bi-pencil"></i></button>
+                    <button class="delete" title="Delete">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="item-details">
+                    <div class="item-icon frame">
+                      <i class="bi bi-bounding-box"></i>
+                    </div>
+                    <div>
+                      <h6>12 x 18 Photo Frame</h6>
+                      <small>Premium wooden frame</small>
+                    </div>
+                  </div>
+                </td>
+                <td>Frames</td>
+                <td>Per Piece</td>
+                <td class="price">₹450</td>
+                <td><span class="status active">Active</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button title="Edit"><i class="bi bi-pencil"></i></button>
+                    <button class="delete" title="Delete">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="item-details">
+                    <div class="item-icon gift">
+                      <i class="bi bi-cup-hot"></i>
+                    </div>
+                    <div>
+                      <h6>Customized Photo Mug</h6>
+                      <small>Personalized printed mug</small>
+                    </div>
+                  </div>
+                </td>
+                <td>Photo Gifts</td>
+                <td>Per Piece</td>
+                <td class="price">₹250</td>
+                <td><span class="status inactive">Inactive</span></td>
+                <td>
+                  <div class="action-buttons">
+                    <button title="Edit"><i class="bi bi-pencil"></i></button>
+                    <button class="delete" title="Delete">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span>Showing 1 to 4 of 24 items</span>
+          <div class="pagination">
+            <button disabled><i class="bi bi-chevron-left"></i></button>
+            <button class="selected">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: ADD PRICE FORM -->
+    <div class="col-xl-4 col-lg-5">
+
+      <div class="add-price-card">
+
+        <div class="form-heading">
+          <div class="heading-icon">
+            <i class="bi bi-tags"></i>
+          </div>
+          <div>
+            <h5>Add New Price</h5>
+            <p>Add a service or product to your price list.</p>
+          </div>
+        </div>
+
+        <div class="price-form">
+
+          <div class="form-group">
+            <label>Item Name <span>*</span></label>
+            <input type="text" class="form-control"
+              placeholder="e.g. Passport Size Photo">
+          </div>
+
+          <div class="form-group">
+            <label>Category <span>*</span></label>
+            <select class="form-select">
+              <option value="" selected disabled>Select Category</option>
+              <option>Photography</option>
+              <option>Photo Prints</option>
+              <option>Frames</option>
+              <option>Photo Gifts</option>
+              <option>Other</option>
+            </select>
+          </div> 
+
+          <div class="form-group">
+            <label>Price (₹) <span>*</span></label>
+            <div class="price-input">
+              <span>₹</span>
+              <input type="number" class="form-control"
+                placeholder="Enter price">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-control" rows="3"
+              placeholder="Enter item description (optional)"></textarea>
+          </div>
+
+          <div class="active-option">
+            <div>
+              <h6>Active Status</h6>
+              <p>Allow this item to be used in billing.</p>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" checked>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-light clear-btn">Clear</button>
+            <button class="btn btn-primary save-btn">
+              <i class="bi bi-check-lg"></i>
+              Save Price
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

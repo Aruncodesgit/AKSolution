@@ -1,0 +1,519 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PAGE HEADING */
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h4 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #211a35;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #898398;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+/* MAIN MANAGEMENT CARD */
+.management-card {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e7e3ed;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(38, 22, 65, 0.035);
+}
+
+/* TOP TOOLBAR */
+.management-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eae8ed;
+}
+
+/* FILTER TABS */
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  background: #f2f1f4;
+  color: #625d6b;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 10px 13px;
+  border-radius: 25px;
+  white-space: nowrap;
+  transition: 0.2s;
+
+  span {
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  &:hover {
+    background: #eee9f5;
+    color: #853ee5;
+  }
+
+  &.active {
+    background: linear-gradient(105deg, #923ef0, #b239c3);
+    color: #fff;
+  }
+}
+
+/* TOOLBAR ACTIONS */
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* SEARCH BOX */
+.search-box {
+  height: 39px;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  background: #f2f1f4;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  transition: 0.2s;
+
+  i {
+    color: #898398;
+    font-size: 13px;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #393148;
+    font-size: 11px;
+
+    &::placeholder {
+      color: #9690a1;
+    }
+  }
+
+  &:focus-within {
+    border-color: #c7a6ef;
+    background: #fff;
+  }
+}
+
+/* FILTER BUTTON */
+.filter-btn {
+  height: 39px;
+  padding: 0 17px;
+  border: 1px solid #dedbe4;
+  border-radius: 25px;
+  background: #fff;
+  color: #554c67;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: 0.2s;
+
+  i {
+    font-size: 12px;
+  }
+
+  &:hover {
+    border-color: #b995ed;
+    color: #853ee5;
+    background: #fcfaff;
+  }
+}
+
+/* TABLE RESPONSIVE WRAPPER */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* MANAGEMENT TABLE */
+.management-table {
+  width: 100%;
+  min-width: 1250px;
+  margin: 0;
+  border-collapse: collapse;
+
+  thead {
+    background: #fff;
+
+    th {
+      background: #fff;
+      color: #484251;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      padding: 14px 13px;
+      height: 47px;
+      border-bottom: 1px solid #eae8ed;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background 0.2s;
+
+      &:hover {
+        background: #fcfaff;
+      }
+
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+
+    td {
+      height: 57px;
+      padding: 10px 13px;
+      color: #625d6b;
+      font-size: 11px;
+      border-bottom: 1px solid #eae8ed;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  }
+}
+
+/* CHECKBOX */
+.checkbox-column {
+  width: 50px;
+  min-width: 50px;
+}
+
+.form-check-input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid #d2ceda;
+  border-radius: 4px;
+  box-shadow: none;
+  cursor: pointer;
+  vertical-align: middle;
+
+  &:focus {
+    border-color: #923ef0;
+    box-shadow: 0 0 0 2px rgba(146, 62, 240, 0.1);
+  }
+
+  &:checked {
+    background-color: #923ef0;
+    border-color: #923ef0;
+  }
+}
+
+/* TRANSACTION ID */
+.transaction-id {
+  color: #853ee5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* STUDIO INFORMATION */
+.studio-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  h6 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #302942;
+    margin: 0 0 4px;
+  }
+
+  small {
+    display: block;
+    color: #9690a1;
+    font-size: 10px;
+  }
+}
+
+/* STUDIO AVATARS */ 
+
+/* PLAN BADGES */
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; 
+  white-space: nowrap;
+display: inline-block;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+   
+&.premium {
+  background: #f1e8ff;
+  color: #8438d8;
+}
+
+&.basic {
+  background: #eaf2ff;
+  color: #3475c5;
+}
+
+&.trial {
+  background: #fff3df;
+  color: #c78319;
+}
+
+&.standard {
+  background: #e0f1dd;
+  color: #3fa752;
+}
+}
+
+/* AMOUNT */
+.amount-cell {
+  color: #302942 !important;
+  font-weight: 700;
+}
+
+/* PAYMENT METHOD */
+.payment-icon {
+  color: #853ee5;
+  margin-right: 5px;
+  font-size: 13px;
+}
+
+/* STATUS BADGES */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;  
+  white-space: nowrap;
+  padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &.success {
+    background: #e5f6ef;
+    color: #219761;
+
+    span {
+      background: #219761;
+    }
+  }
+
+  &.pending {
+    background: #fff3df;
+    color: #c78319;
+
+    span {
+      background: #c78319;
+    }
+  }
+
+  &.failed {
+    background: #ffebeb;
+    color: #d84a4a;
+
+    span {
+      background: #d84a4a;
+    }
+  }
+
+  &.refunded {
+    background: #eaf2ff;
+    color: #3979dc;
+
+    span {
+      background: #3979dc;
+    }
+  }
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e9e6ed;
+  border-radius: 8px;
+  background: #f7f6f9;
+  color: #7540a9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  padding: 0;
+  transition: 0.2s;
+
+  &:hover {
+    background: #f0e7fc;
+    border-color: #e4d3fa;
+    color: #853ee5;
+  }
+}
+
+/* TABLE FOOTER */
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 20px;
+  border-top: 1px solid #eae8ed;
+}
+
+.table-count {
+  font-size: 11px;
+  color: #898398;
+
+  strong {
+    color: #393148;
+    font-weight: 700;
+  }
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  color: #625d6b;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: 0.2s;
+
+  &.active {
+    background: linear-gradient(105deg, #923ef0, #b239c3);
+    color: #fff;
+  }
+
+  &.disabled {
+    color: #c9c5cf;
+    cursor: not-allowed;
+  }
+
+  &:not(.active):not(.disabled):hover {
+    background: #f1e8ff;
+    color: #853ee5;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1199px) {
+  .management-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  .search-box {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-heading {
+    align-items: flex-start;
+
+    h4 {
+      font-size: 18px;
+    }
+  }
+
+  .management-toolbar {
+    padding: 15px;
+    gap: 13px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .filter-tab {
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .filter-btn {
+    padding: 0 13px;
+  }
+
+  .table-footer {
+    padding: 13px 15px;
+    flex-wrap: wrap;
+  }
+}
