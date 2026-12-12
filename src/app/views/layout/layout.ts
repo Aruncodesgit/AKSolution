@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';  
 import { Header } from '../shared/header/header';
-import { Sidenav } from '../shared/sidenav/sidenav';
-import { LanguageService } from '../../services/language.service';
+import { Sidenav } from '../shared/sidenav/sidenav'; 
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   imports: [CommonModule, RouterModule, Sidenav, Header],

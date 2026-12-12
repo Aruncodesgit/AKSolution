@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core'; 
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef } from '@angular/core';
-import { LanguageService } from '../../../services/language.service';
+import { ChangeDetectorRef } from '@angular/core'; 
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LanguageService } from '../../../core/services/language.service';
 @Component({
   imports: [CommonModule ,  RouterLink,
     RouterLinkActive],

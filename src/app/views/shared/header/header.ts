@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, EventEmitter, Output } from '@angular/core'; 
-import { LanguageService } from '../../../services/language.service';
+import { ChangeDetectorRef, Component, EventEmitter, Output } from '@angular/core';  
+import { LanguageService } from '../../../core/services/language.service';
 @Component({
   imports: [],
   selector: 'app-header',
