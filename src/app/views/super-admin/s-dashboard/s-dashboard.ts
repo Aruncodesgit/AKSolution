@@ -1,9 +1,8 @@
-import { Component } from '@angular/core';
-import { WelcomeNote } from '../../welcome-note/welcome-note';
+import { Component } from '@angular/core'; 
 import { Cards } from '../../shared/cards/cards';
 
 @Component({
-  imports: [WelcomeNote, Cards],
+  imports: [ Cards],
   selector: 'app-s-dashboard',
   styleUrl: './s-dashboard.scss',
   templateUrl: './s-dashboard.html',

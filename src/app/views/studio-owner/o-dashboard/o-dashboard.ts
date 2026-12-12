@@ -10,8 +10,15 @@ import { CommonModule } from '@angular/common';
   templateUrl: './o-dashboard.html',
 })
 export class ODashboard {
-   dashboardCards: any[] = [
-     {
+  planType = 'TRIAL';
+  planName = 'Free Trial';
+  daysRemaining = 7;
+  totalDays = 10;
+  progressPercent = 70;
+  expiryDate = '22 Dec 2026';
+  subscriptionMessage = 'Premium features unlocked';
+  dashboardCards: any[] = [
+    {
       label: 'Monthly Revenue',
       count: '₹48,500',
       icon: 'bi bi-wallet2',
@@ -28,7 +35,7 @@ export class ODashboard {
       count: 8,
       icon: 'bi bi-calendar-event',
       color: '#fff0dc'
-    }, 
+    },
     {
       label: 'Pending Payments',
       count: '₹12,500',

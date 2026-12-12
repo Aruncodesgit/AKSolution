@@ -1,2 +1,63 @@
-<app-welcome-note></app-welcome-note>
+<div class="row">
+    <div class="col-9">
+        <app-welcome-note></app-welcome-note>
+    </div>
+    <div class="col-3" style="    padding-left: 6px;">
+  
+  <div class="subscription-meter-card"
+    [ngClass]="'meter-' + planType.toLowerCase()">
+
+    <div class="meter-content">
+
+      <div class="meter-details">
+        <span class="eyebrow">YOUR SUBSCRIPTION</span>
+
+        <div class="plan-title">
+          <h4>{{ planName }}</h4>
+          <span class="plan-status">{{ planType }}</span>
+        </div>
+
+        <p>{{ subscriptionMessage }}</p>
+
+        <div class="expiry-info">
+          <small>
+            {{ planType === 'TRIAL' ? 'Trial expires' : 'Renewal date' }}
+          </small>
+          <strong>{{ expiryDate }}</strong>
+        </div>
+      </div>
+
+      <!-- Circular Meter -->
+      <div class="circle-meter"
+        [style.--meter-progress]="progressPercent + '%'">
+
+        <div class="circle-inner">
+          <strong>{{ daysRemaining }}</strong>
+          <span>DAYS LEFT</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="meter-footer">
+      <div class="meter-caption">
+        <span>{{ daysRemaining }} of {{ totalDays }} days remaining</span>
+        <strong>{{ progressPercent }}%</strong>
+      </div>
+
+      <div class="meter-line">
+        <div class="meter-line-fill"
+          [style.width.%]="progressPercent"></div>
+      </div>
+
+      <a routerLink="/studio-owner/pricing-plan">
+        {{ planType === 'TRIAL' ? 'Explore Plans' : 'Manage Subscription' }}
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+  </div> 
+    </div>
+</div>
 <app-cards [cards]="dashboardCards"></app-cards>

@@ -1,0 +1,250 @@
+
+.subscription-meter-card {
+  --card-start: #30204f;
+  --card-end: #59347d;
+  --meter-color: #f3bd72;
+  --meter-track: rgba(255, 255, 255, .17);
+  --meter-text: #ffffff;
+  --meter-accent: #f3bd72;
+  --meter-inner: #382552;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  height: 197px;
+  padding: 17px 19px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    125deg,
+    var(--card-start),
+    var(--card-end)
+  );
+
+  color: var(--meter-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 22px rgba(48, 32, 79, .13);
+
+  // Decorative gradient circles
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    width: 190px;
+    height: 190px;
+    right: -65px;
+    top: -105px;
+    background: rgba(255,255,255,.09);
+  }
+
+  &::after {
+    width: 120px;
+    height: 120px;
+    right: 70px;
+    bottom: -95px;
+    background: rgba(255,255,255,.06);
+  }
+
+  .meter-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meter-details {
+    min-width: 0;
+    position: relative;
+
+    .eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      color: var(--meter-text);
+      opacity: .75;
+    }
+
+    .plan-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+
+      h4 {
+        font-size: 19px;
+        font-weight: 800;
+        color: #fff;
+        margin: 0;
+      }
+
+      .plan-status {
+        font-size: 8px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: rgba(255,255,255,.15);
+        color: var(--meter-accent);
+      }
+    }
+
+    p {
+      font-size: 10px;
+      color: rgba(255,255,255,.75);
+      margin: 5px 0 0;
+    }
+
+    .expiry-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 14px;
+
+      small {
+        font-size: 9px;
+        color: rgba(255,255,255,.65);
+      }
+
+      strong {
+        font-size: 11px;
+        color: #fff;
+      }
+    }
+  }
+
+  // Circular meter
+  .circle-meter {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: conic-gradient(
+      var(--meter-color) var(--meter-progress),
+      var(--meter-track) var(--meter-progress)
+    );
+
+    filter: drop-shadow(0 0 8px rgba(255,255,255,.13));
+
+    .circle-inner {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+
+      background: var(--meter-inner);
+      border: 3px solid rgba(255,255,255,.12);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      strong {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+      }
+
+      span {
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: .5px;
+        color: var(--meter-accent);
+        margin-top: 4px;
+      }
+    }
+  }
+
+  .meter-footer {
+    position: relative;
+
+    .meter-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 6px;
+
+      strong {
+        color: #fff;
+      }
+    }
+
+    .meter-line {
+      height: 4px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.17);
+      overflow: hidden;
+
+      .meter-line-fill {
+        height: 100%;
+        background: var(--meter-color);
+        border-radius: 10px;
+      }
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--meter-accent);
+      text-decoration: none;
+      margin-top: 7px;
+    }
+  }
+
+  // TRIAL
+  &.meter-trial {
+    --card-start: #30204f;
+    --card-end: #67418a;
+    --meter-color: #f4bd72;
+    --meter-accent: #f4bd72;
+    --meter-inner: #382552;
+  }
+
+  // BASIC
+  &.meter-basic {
+    --card-start: #164b38;
+    --card-end: #287452;
+    --meter-color: #a7edba;
+    --meter-accent: #b6f3c7;
+    --meter-inner: #194b39;
+  }
+
+  // STANDARD
+  &.meter-standard {
+    --card-start: #174568;
+    --card-end: #287da7;
+    --meter-color: #a5ddff;
+    --meter-accent: #b6e5ff;
+    --meter-inner: #19466a;
+  }
+
+  // PREMIUM
+  &.meter-premium {
+    --card-start: #42235f;
+    --card-end: #7846a6;
+    --meter-color: #e0baff;
+    --meter-accent: #e7caff;
+    --meter-inner: #4c2b6a;
+  }
+}
