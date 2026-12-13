@@ -1,5 +1,8 @@
+
 import { Injectable, inject, signal } from '@angular/core';
-import { ApiService } from './api.service'; 
+import { ApiService } from './api.service';
+import { SocketService } from './socket.service';
+
 import { AuthUser } from '../../models/common/user.model';
 import { ApiResponse } from '../../models/response/api-response.model';
 import { AuthStudio, LoginData } from '../../models/response/login-response.model';
@@ -10,7 +13,9 @@ import { LoginRequest } from '../../models/request';
   providedIn: 'root'
 })
 export class AuthService {
- private api = inject(ApiService);
+
+  private api = inject(ApiService);
+  private socketService = inject(SocketService);
 
   // Authentication data
   private accessToken: string | null = null;
@@ -68,7 +73,7 @@ export class AuthService {
       user: AuthUser;
       studio: AuthStudio;
     }>>('user/profile').pipe(
-      tap(response => {
+      tap(response => { 
         this.currentUser.set(response.data.user);
         this.currentStudio.set(response.data.studio);
         this.isLoggedIn.set(true);
@@ -85,6 +90,9 @@ export class AuthService {
     this.currentStudio.set(data.studio);
 
     this.isLoggedIn.set(true);
+
+    // Connect or update Socket.IO connection
+    this.socketService.connect(data.accessToken);
   }
 
   // GET ACCESS TOKEN
@@ -94,6 +102,9 @@ export class AuthService {
 
   // CLEAR AUTHENTICATION DATA
   clearAuthData(): void {
+
+    // Disconnect Socket.IO
+    this.socketService.disconnect();
 
     this.accessToken = null;
 

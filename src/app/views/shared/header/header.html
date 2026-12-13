@@ -22,11 +22,19 @@
     <!-- USER PROFILE DROPDOWN -->
     <div class="dropdown user-dropdown">
       <button class="user-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="img-wrapper">
+          <img src="assets/images/profile.jpg" alt="User">
+          <div class="connection-status" [class.connected]="socketService.connectionStatus() === 'connected'"
+            [class.connecting]="socketService.connectionStatus() === 'connecting'"
+            [class.error]="socketService.connectionStatus() === 'error'">
+            <span class="status-dot"></span>
 
-        <img src="assets/images/profile.jpg" alt="User">
-
-        <span class="header-user-name">John Doe</span>
-
+          </div>
+        </div>
+        <div class="nameDetails">
+           <span class="header-user-name">{{ authService.currentUser()?.role }}</span>
+           <div>{{ authService.currentStudio()?.studioCode }}</div>
+        </div>
         <i class="bi bi-chevron-down"></i>
 
       </button>
@@ -39,13 +47,14 @@
 
           <div class="dropdown-avatar">
             <img src="assets/images/profile.jpg" alt="User">
+
           </div>
 
-          <h6>John Doe</h6>
+          <h6>{{ authService.currentUser()?.name }}</h6>
 
-          <p>john@akstudio360.com</p>
+          <p>{{ authService.currentUser()?.email }}</p>
 
-          <span class="user-role-badge">ADMINISTRATOR</span>
+          <span class="user-role-badge">{{ authService.currentUser()?.role }}</span>
 
         </div>
         <div class="dropdown-divider"></div>
@@ -82,7 +91,7 @@
               <i class="bi bi-gear"></i>
             </span>
             <span>{{userDropdownLabels?.userDropDown?.settings}}</span>
-          </a> 
+          </a>
 
           <!-- <a href="javascript:void(0)" class="dropdown-item">
             <span class="dropdown-item-icon">
@@ -110,5 +119,3 @@
   </div>
 
 </header>
-
-

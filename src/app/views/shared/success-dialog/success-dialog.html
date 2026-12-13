@@ -1,0 +1,61 @@
+
+<div class="success-overlay" *ngIf="visible">
+
+  <div class="success-dialog">
+
+    <!-- Close -->
+    <button type="button" class="close-btn" (click)="close()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <!-- Success Animation -->
+    <div class="success-icon-wrapper">
+      <div class="success-icon-circle">
+        <svg viewBox="0 0 52 52" class="success-check">
+          <path
+            class="check-path"
+            fill="none"
+            d="M14 27 L22 35 L39 17"
+          />
+        </svg>
+      </div>
+      <div class="success-glow"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="success-content">
+
+      <span class="success-label">
+        <i class="bi bi-check-circle-fill"></i>
+        SUCCESSFULLY COMPLETED
+      </span>
+
+      <h4>{{ data.title }}</h4>
+
+      <p class="success-message">
+        {{ data.message }}
+      </p>
+
+      <p class="success-description" *ngIf="data.description">
+        {{ data.description }}
+      </p>
+
+    </div>
+ 
+
+    <!-- Footer -->
+    <div class="success-footer">
+      <button type="button" class="btn-success" (click)="close()">
+        <i class="bi bi-check2"></i>
+        Done
+      </button>
+
+      <span>
+        <i class="bi bi-shield-check"></i>
+        Securely saved with AKSolutions
+      </span>
+    </div>
+
+  </div>
+
+</div>

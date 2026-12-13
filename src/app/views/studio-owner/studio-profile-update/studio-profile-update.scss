@@ -1,0 +1,359 @@
+
+.studio-profile-page {
+  padding:0px 24px;
+  background: #f7f8fc;
+  min-height: 100%;
+
+  .page-heading {
+    margin-bottom: 22px;
+
+    h4 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #25243a;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #9292a3;
+      margin: 0;
+    }
+  }
+
+  .profile-card {
+    background: #fff;
+    border: 1px solid #ededf3;
+    border-radius: 13px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(30, 30, 60, 0.025);
+  }
+
+  .card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 19px 22px;
+    border-bottom: 1px solid #f0f0f4;
+
+    h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #29283c;
+      margin: 0 0 4px;
+    }
+
+    p {
+      font-size: 11px;
+      color: #9696a5;
+      margin: 0;
+    }
+  }
+
+  .heading-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 19px;
+
+    &.owner-icon,
+    &.studio-icon {
+      background: #f1edff;
+      color: #7956ce;
+    }
+  }
+
+  .card-body {
+    padding: 22px;
+  }
+
+  // Owner section
+  .owner-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 28px;
+    gap: 28px;
+  }
+
+  .owner-avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f0eaff, #e6ddff);
+    color: #7956ce;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    border: 5px solid #f8f6ff;
+  }
+
+  .owner-form {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  // Logo section
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 4px 0 22px;
+  }
+
+  .studio-logo {
+    width: 86px;
+    height: 86px;
+    min-width: 86px;
+    border: 1px dashed #c9b9ef;
+    border-radius: 13px;
+    background: #faf9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7956ce;
+    font-size: 30px;
+  }
+
+  .logo-info {
+    h6 {
+      font-size: 14px;
+      font-weight: 650;
+      color: #302f42;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 11px;
+      color: #9696a5;
+      margin-bottom: 10px;
+    }
+
+    small {
+      display: block;
+      font-size: 10px;
+      color: #a2a2ae;
+      margin-top: 9px;
+    }
+  }
+
+  .btn-upload {
+    border: 1px solid #e6def8;
+    background: #f7f4ff;
+    color: #7655c7;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+
+    &:hover {
+      background: #eee8ff;
+    }
+  }
+
+  .section-divider {
+    height: 1px;
+    background: #f0f0f4;
+    margin-bottom: 22px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 650;
+    color: #555466;
+    margin-bottom: 8px;
+
+    span {
+      color: #e0526d;
+    }
+  }
+
+  .form-control {
+    min-height: 41px;
+    border: 1px solid #e5e5eb;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #38374b;
+    box-shadow: none;
+
+    &::placeholder {
+      color: #b5b5c0;
+    }
+
+    &:focus {
+      border-color: #9c83df;
+      box-shadow: 0 0 0 3px rgba(121, 86, 206, 0.09);
+    }
+
+    &:disabled {
+      background: #f5f5f8;
+      color: #89899a;
+    }
+  }
+
+  // Bottom actions
+  .profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+
+    > span {
+      color: #9999a7;
+      font-size: 11px;
+
+      i {
+        color: #8265cc;
+        margin-right: 5px;
+      }
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-cancel,
+  .btn-save {
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .btn-cancel {
+    background: #fff;
+    border: 1px solid #e5e5eb;
+    color: #666577;
+
+    &:hover {
+      background: #f7f7fa;
+    }
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, #7654ce, #9066dc);
+    border: 0;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(117, 82, 204, 0.18);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(117, 82, 204, 0.25);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 991px) {
+  .studio-profile-page {
+    .owner-body {
+      padding: 28px 22px;
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .studio-profile-page {
+    padding: 12px;
+
+    .card-heading {
+      padding: 15px;
+    }
+
+    .card-body {
+      padding: 17px;
+    }
+
+    .owner-body {
+      padding: 25px 18px;
+    }
+
+    .logo-section {
+      gap: 14px;
+    }
+
+    .studio-logo {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      font-size: 25px;
+    }
+
+    .profile-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .action-buttons {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.whatsapp-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  .form-label {
+    margin-bottom: 8px;
+  }
+}
+
+.same-number-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+
+  span {
+    font-size: 10px;
+    color: #858397;
+    white-space: nowrap;
+  }
+
+  .form-check {
+    margin: 0;
+    min-height: auto;
+  }
+
+  .form-check-input {
+    cursor: pointer;
+    width: 31px;
+    height: 17px;
+    margin: 0;
+    box-shadow: none;
+
+    &:checked {
+      background-color: #7956ce;
+      border-color: #7956ce;
+    }
+  }
+}
+
+.form-control[readonly] {
+  background: #f7f6fb;
+  color: #858397;
+}

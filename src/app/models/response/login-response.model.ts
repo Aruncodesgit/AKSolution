@@ -1,12 +1,23 @@
 import { AuthUser } from '../common/user.model';
 
 export interface AuthStudio {
-  studioId: string;
+   studioId: string;
   studioCode: string;
   studioName: string;
-  subscriptionPlan: string;
-  subscriptionStatus: string;
-  trialEndDate: string;
+  email?: string;
+  phone?: string;
+  whatsappNumber?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
+  logo?: string;
+
+  trialStartDate?: string | null;
+  trialEndDate?: string | null;
+  subscriptionExpiryDate?: string | null;
+
+  subscriptionPlan?: string;
 }
 
 export interface LoginData {

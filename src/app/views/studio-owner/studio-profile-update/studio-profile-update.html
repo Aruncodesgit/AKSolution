@@ -1,0 +1,239 @@
+
+<div class="studio-profile-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <h4>Studio Profile</h4>
+      <p>Manage your studio and owner information.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+    <div class="row g-4">
+
+      <!-- LEFT: OWNER INFORMATION -->
+      <div class="col-lg-4">
+
+        <div class="profile-card owner-card">
+
+          <div class="card-heading">
+            <div class="heading-icon owner-icon">
+              <i class="bi bi-person"></i>
+            </div>
+
+            <div>
+              <h5>Studio Logo</h5>
+              <p>Upload your studio logo for invoices and communication.</p>
+            </div>
+          </div>
+
+          <div class="card-body owner-body">
+
+            <div class="logo-section">
+
+              <div class="studio-logo">
+                <i class="bi bi-camera"></i>
+              </div>
+
+              <div class="logo-info">
+                <h6>Studio Logo</h6>
+                <p>Upload your studio logo for invoices and communication.</p>
+
+                <button type="button" class="btn-upload">
+                  <i class="bi bi-upload"></i>
+                  Upload Logo
+                </button>
+
+                <small>PNG, JPG or WEBP · Recommended 500 × 500 px</small>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT: STUDIO INFORMATION -->
+      <div class="col-lg-8">
+
+        <div class="profile-card studio-card">
+
+          <div class="card-heading">
+            <div class="heading-icon studio-icon">
+              <i class="bi bi-building"></i>
+            </div>
+
+            <div>
+              <h5>Studio Information</h5>
+              <p>Business details and contact information.</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+ 
+
+            <!-- Studio Details -->
+            <div class="row g-3">
+
+               <div class="col-md-4">
+                <label class="form-label">Owner Name <span>*</span></label>
+                <input
+                type="text"
+                class="form-control"
+                formControlName="name"
+                placeholder="Enter owner name"
+              />
+              </div>
+               
+              <div class="col-md-4">
+                <label class="form-label">Studio Name <span>*</span></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="studioName"
+                  placeholder="Enter studio name"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Studio Code</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="studioCode"
+                  [disabled]="true"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Studio Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="studioEmail"
+                  placeholder="Enter studio email" [readonly]="true"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Studio Contact Number <span>*</span></label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="Studio contact number"
+                />
+              </div>
+
+              <div class="col-md-4">
+                 <div class="whatsapp-label-row">
+    <label class="form-label">WhatsApp Number</label>
+
+    <div class="same-number-toggle">
+      <span>Same as studio</span>
+
+      <div class="form-check form-switch">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          [checked]="useStudioNumber()"
+          (change)="onStudioNumberToggle($any($event.target).checked)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <input
+    type="tel"
+    class="form-control"
+    formControlName="whatsappNumber"
+    placeholder="WhatsApp number"
+    [readonly]="useStudioNumber()"
+  />
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">Studio Address</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="address"
+                  placeholder="Enter complete studio address"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">State</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="state"
+                  placeholder="Enter state"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Pincode</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="pincode"
+                  placeholder="Enter pincode"
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">City</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="city"
+                  placeholder="Enter city"
+                />
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="profile-actions">
+
+      <span>
+        <i class="bi bi-shield-check"></i>
+        Your profile information is securely maintained.
+      </span>
+
+      <div class="action-buttons">
+
+        <button type="button" class="btn-cancel">
+          Cancel
+        </button>
+
+        <button type="submit" class="btn-save" [disabled]="profileForm.invalid">
+          <i class="bi bi-check2-circle"></i>
+          Save Changes
+        </button>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>
+
+<app-success-dialog
+  [visible]="showSuccessDialog()"
+  [data]="successData"
+  (closed)="closeSuccessDialog()">
+</app-success-dialog>

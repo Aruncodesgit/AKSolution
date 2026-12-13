@@ -172,45 +172,47 @@
     }
   }
 
-  .meter-footer {
-    position: relative;
+   .meter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+ margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #6e538e;
 
-    .meter-caption {
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      color: rgba(255,255,255,.8);
-      margin-bottom: 6px;
+  span {
+    font-size: 12px;
+    color: #d2d2d2;
+  }
 
-      strong {
-        color: #fff;
-      }
+  .upgrade-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #7047eb, #9b5de5);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(112, 71, 235, 0.2);
+    transition: all 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(112, 71, 235, 0.3);
     }
 
-    .meter-line {
-      height: 4px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.17);
-      overflow: hidden;
-
-      .meter-line-fill {
-        height: 100%;
-        background: var(--meter-color);
-        border-radius: 10px;
-      }
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--meter-accent);
-      text-decoration: none;
-      margin-top: 7px;
+    i {
+      font-size: 14px;
     }
   }
+}
 
   // TRIAL
   &.meter-trial {

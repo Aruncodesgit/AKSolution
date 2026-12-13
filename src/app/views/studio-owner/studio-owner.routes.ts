@@ -36,6 +36,12 @@ export const STUDIO_OWNER_ROUTES: Routes = [
           import('./event-lists/event-lists')
             .then(m => m.EventLists)
       },
+      {
+        path: 'studioProfileUpdate', 
+        loadComponent: () =>
+          import('./studio-profile-update/studio-profile-update')
+            .then(m => m.StudioProfileUpdate)
+      },
        {
         path: 'priceSetup', 
         loadComponent: () =>

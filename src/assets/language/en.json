@@ -32,8 +32,9 @@
       "billing": "Studio Billing",
       "billingAll": "All Bills",
       "billingCreate": "Create Bill", 
-      "studioSettings": "Studio Price Settings"
-      
+      "studioSettings": "Studio Settings",
+      "studioUpdateProfile": "Update Studio Profile",
+      "studioPrice": "Studio Price"
       
     }
   },
