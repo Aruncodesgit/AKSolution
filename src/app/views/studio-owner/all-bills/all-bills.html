@@ -1,4 +1,3 @@
-
 <div class="all-bills-page">
 
   <!-- Page Header -->
@@ -13,37 +12,42 @@
       Create New Bill
     </button>
   </div>
- 
+
 
   <!-- Bills Table Card -->
-  <div class="management-card"> 
+  <div class="management-card">
 
     <!-- Status Tabs -->
     <div class="bill-tabs">
-      <button class="bill-tab active" type="button">
-        All Bills <span>1248</span>
-      </button>
+      <div>
+        <button class="bill-tab" type="button" (click)="filterByStatus('')" [class.active]="selectedStatus === ''">
+          All Bills <span>{{allBills}}</span>
+        </button>
 
-      <button class="bill-tab" type="button">
-        Paid <span>1085</span>
-      </button>
+        <button class="bill-tab" type="button" (click)="filterByStatus('PAID')"
+          [class.active]="selectedStatus === 'PAID'">
+          Paid <span>{{paid}}</span>
+        </button>
 
-      <button class="bill-tab" type="button">
-        Partially Paid <span>103</span>
-      </button>
+        <button class="bill-tab" type="button" (click)="filterByStatus('PARTIAL')"
+          [class.active]="selectedStatus === 'PARTIAL'">
+          Partially Paid <span>{{partial}}</span>
+        </button>
 
-      <button class="bill-tab" type="button">
-        Unpaid <span>60</span>
-      </button>
+        <button class="bill-tab" type="button" (click)="filterByStatus('UNPAID')"
+          [class.active]="selectedStatus === 'UNPAID'">
+          Unpaid <span>{{unpaid}}</span>
+        </button>
+      </div>
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search bill number or customer..." [(ngModel)]="searchText"
+          (input)="searchBills()">
+      </div>
     </div>
 
     <!-- Toolbar -->
-    <div class="table-toolbar">
-
-      <div class="search-box">
-        <i class="bi bi-search"></i>
-        <input type="text" placeholder="Search bill number or customer...">
-      </div>
+    <!-- <div class="table-toolbar"> 
 
       <div class="toolbar-actions">
 
@@ -59,7 +63,7 @@
         </button>
 
       </div>
-    </div>
+    </div> -->
 
     <!-- Table -->
     <div class="table-responsive">
@@ -67,13 +71,11 @@
 
         <thead>
           <tr>
-            <th>
-              <input type="checkbox" class="form-check-input">
-            </th>
-            <th>BILL DETAILS</th>
+            <th>BILL Number</th>
             <th>CUSTOMER</th>
             <th>BILL DATE</th>
             <th>ITEMS</th>
+            <th>DISCOUNT</th>
             <th>GRAND TOTAL</th>
             <th>PAID</th>
             <th>BALANCE</th>
@@ -82,223 +84,289 @@
           </tr>
         </thead>
 
+
         <tbody>
 
-          <!-- Row 1 -->
-          <tr>
-            <td>
-              <input type="checkbox" class="form-check-input">
-            </td>
-
-            <td>
-              <div class="bill-info">
-                <div class="bill-avatar purple-avatar">
-                  <i class="bi bi-receipt"></i>
-                </div>
-                <div>
-                  <h6>BILL-00125</h6>
-                  <small>Regular Billing</small>
-                </div>
-              </div>
-            </td>
-
-            <td>
-              <div class="customer-info">
-                <h6>Rahul Kumar</h6>
-                <small>9876543210</small>
-              </div>
-            </td>
-
-            <td>
-              <div class="date-info">
-                <span>12 Dec 2026</span>
-                <small>10:30 AM</small>
-              </div>
-            </td>
-
-            <td>
-              <span class="items-count">3 Items</span>
-            </td>
-
-            <td><strong class="amount">₹700.00</strong></td>
-            <td><strong class="paid-amount">₹700.00</strong></td>
-            <td><strong class="zero-balance">₹0.00</strong></td>
-
-            <td>
-              <span class="status-badge paid">
-                <span></span> Paid
-              </span>
-            </td>
-
-            <td>
-              <div class="action-buttons">
-                <button title="View"><i class="bi bi-eye"></i></button>
-                <button title="Print"><i class="bi bi-printer"></i></button>
-                <button title="More"><i class="bi bi-three-dots"></i></button>
-              </div>
+          <!-- Loading -->
+          <tr *ngIf="isLoading">
+            <td colspan="10" class="text-center py-5">
+              <div class="spinner-border spinner-border-sm text-primary"></div>
+              <span class="ms-2">Loading bills...</span>
             </td>
           </tr>
 
-          <!-- Row 2 -->
-          <tr>
-            <td>
-              <input type="checkbox" class="form-check-input">
-            </td>
-
-            <td>
-              <div class="bill-info">
-                <div class="bill-avatar purple-avatar">
-                  <i class="bi bi-receipt"></i>
-                </div>
-                <div>
-                  <h6>BILL-00124</h6>
-                  <small>Regular Billing</small>
-                </div>
-              </div>
-            </td>
-
-            <td>
-              <div class="customer-info">
-                <h6>Priya Sharma</h6>
-                <small>9988776655</small>
-              </div>
-            </td>
-
-            <td>
-              <div class="date-info">
-                <span>11 Dec 2026</span>
-                <small>04:15 PM</small>
-              </div>
-            </td>
-
-            <td><span class="items-count">2 Items</span></td>
-
-            <td><strong class="amount">₹1,200.00</strong></td>
-            <td><strong class="paid-amount">₹800.00</strong></td>
-            <td><strong class="pending-amount">₹400.00</strong></td>
-
-            <td>
-              <span class="status-badge partial">
-                <span></span> Partial
-              </span>
-            </td>
-
-            <td>
-              <div class="action-buttons">
-                <button title="View"><i class="bi bi-eye"></i></button>
-                <button title="Print"><i class="bi bi-printer"></i></button>
-                <button title="More"><i class="bi bi-three-dots"></i></button>
-              </div>
+          <!-- Empty State -->
+          <tr *ngIf="!isLoading && bills.length === 0">
+            <td colspan="10" class="text-center py-5">
+              <i class="bi bi-receipt fs-2 text-muted"></i>
+              <h6 class="mt-2">No bills found</h6>
+              <small class="text-muted">Your billing records will appear here.</small>
             </td>
           </tr>
+          <ng-container *ngFor="let bill of bills">
+            <!-- Dynamic Bills -->
+            <tr>
 
-          <!-- Row 3 -->
-          <tr>
-            <td>
-              <input type="checkbox" class="form-check-input">
-            </td>
 
-            <td>
-              <div class="bill-info">
-                <div class="bill-avatar purple-avatar">
-                  <i class="bi bi-receipt"></i>
+              <!-- Bill Details -->
+              <td>
+                <div class="bill-info">
+                  <div>
+                    <h6>{{ bill.billNumber }}</h6>
+                  </div>
                 </div>
-                <div>
-                  <h6>BILL-00123</h6>
-                  <small>Regular Billing</small>
+              </td>
+
+              <!-- Customer -->
+              <td>
+                <div class="customer-info">
+                  <h6>{{ bill.customerName }}</h6>
+                  <small>{{ bill.customerPhone || 'No mobile number' }}</small>
                 </div>
-              </div>
-            </td>
+              </td>
 
-            <td>
-              <div class="customer-info">
-                <h6>Arun Kumar</h6>
-                <small>9876501234</small>
-              </div>
-            </td>
-
-            <td>
-              <div class="date-info">
-                <span>10 Dec 2026</span>
-                <small>11:20 AM</small>
-              </div>
-            </td>
-
-            <td><span class="items-count">4 Items</span></td>
-
-            <td><strong class="amount">₹950.00</strong></td>
-            <td><strong class="paid-amount">₹0.00</strong></td>
-            <td><strong class="pending-amount">₹950.00</strong></td>
-
-            <td>
-              <span class="status-badge unpaid">
-                <span></span> Unpaid
-              </span>
-            </td>
-
-            <td>
-              <div class="action-buttons">
-                <button title="View"><i class="bi bi-eye"></i></button>
-                <button title="Print"><i class="bi bi-printer"></i></button>
-                <button title="More"><i class="bi bi-three-dots"></i></button>
-              </div>
-            </td>
-          </tr>
-
-          <!-- Row 4 -->
-          <tr>
-            <td>
-              <input type="checkbox" class="form-check-input">
-            </td>
-
-            <td>
-              <div class="bill-info">
-                <div class="bill-avatar purple-avatar">
-                  <i class="bi bi-receipt"></i>
+              <!-- Bill Date -->
+              <td>
+                <div class="date-info">
+                  <span>{{ bill.createdAt | date:'dd MMM yyyy' }}</span>
+                  <small>{{ bill.createdAt | date:'hh:mm a' }}</small>
                 </div>
-                <div>
-                  <h6>BILL-00122</h6>
-                  <small>Regular Billing</small>
+              </td>
+
+              <!-- Items -->
+              <td>
+                <span class="items-count">
+                  {{ bill.items.length }}
+                  {{ bill.items.length === 1 ? 'Item' : 'Items' }}
+                </span>
+              </td>
+
+              <td>
+                <strong class="amount">
+                  {{ bill.discount | currency:'INR':'symbol':'1.2-2' }}
+                </strong>
+              </td>
+
+              <!-- Grand Total -->
+              <td>
+                <strong class="amount">
+                  {{ bill.grandTotal | currency:'INR':'symbol':'1.2-2' }}
+                </strong>
+              </td>
+
+              <!-- Paid -->
+              <td>
+                <strong class="paid-amount">
+                  {{ bill.amountPaid | currency:'INR':'symbol':'1.2-2' }}
+                </strong>
+              </td>
+
+              <!-- Balance -->
+              <td>
+                <strong [ngClass]="bill.balanceDue === 0 ? 'zero-balance' : 'pending-amount'">
+                  {{ bill.balanceDue | currency:'INR':'symbol':'1.2-2' }}
+                </strong>
+              </td>
+
+              <!-- Payment Status -->
+              <td>
+                <span class="status-badge" [ngClass]="{
+          'paid': bill.paymentStatus === 'PAID',
+          'partial': bill.paymentStatus === 'PARTIAL',
+          'unpaid': bill.paymentStatus === 'UNPAID'
+        }">
+
+                  <span></span>
+
+                  {{ bill.paymentStatus === 'PAID' ? 'Paid' :
+                  bill.paymentStatus === 'PARTIAL' ? 'Partial' : 'Unpaid' }}
+
+                </span>
+              </td>
+
+              <!-- Actions -->
+              <td>
+                <div class="action-buttons">
+                  <button type="button" title="View" (click)="toggleBillDetails(bill)">
+                    <i class="bi" [ngClass]="expandedBillId === bill._id
+      ? 'bi-eye-slash'
+      : 'bi-eye'"></i>
+                  </button>
+
+                  <button type="button" title="Print" disabled>
+                    <i class="bi bi-printer"></i>
+                  </button>
+                  <button type="button" title="More" *ngIf="bill.balanceDue == 0" class="action-btn">
+                  </button>
+                  <button type="button" title="More" *ngIf="bill.balanceDue > 0" class="action-btn" title="Add Payment"
+                    (click)="openPaymentModal(bill)">
+                    <i class="bi bi-wallet2"></i>
+                  </button>
                 </div>
-              </div>
-            </td>
+              </td>
 
-            <td>
-              <div class="customer-info">
-                <h6>Vikram Reddy</h6>
-                <small>9123456780</small>
-              </div>
-            </td>
+            </tr>
+            <!-- EXPANDED BILL DETAILS -->
+            <tr *ngIf="expandedBillId === bill._id" class="expanded-row">
 
-            <td>
-              <div class="date-info">
-                <span>09 Dec 2026</span>
-                <small>02:45 PM</small>
-              </div>
-            </td>
+              <td colspan="10">
 
-            <td><span class="items-count">1 Item</span></td>
+                <div class="expanded-content">
 
-            <td><strong class="amount">₹350.00</strong></td>
-            <td><strong class="paid-amount">₹350.00</strong></td>
-            <td><strong class="zero-balance">₹0.00</strong></td>
+                  <!-- Loading -->
+                  <div *ngIf="isExpandedLoading" class="expanded-loading">
+                    <div class="spinner-border spinner-border-sm"></div>
+                    Loading bill details...
+                  </div>
 
-            <td>
-              <span class="status-badge paid">
-                <span></span> Paid
-              </span>
-            </td>
+                  <!-- Error -->
+                  <div *ngIf="expandedError" class="expanded-error">
+                    {{ expandedError }}
+                  </div>
 
-            <td>
-              <div class="action-buttons">
-                <button title="View"><i class="bi bi-eye"></i></button>
-                <button title="Print"><i class="bi bi-printer"></i></button>
-                <button title="More"><i class="bi bi-three-dots"></i></button>
-              </div>
-            </td>
-          </tr>
+                  <ng-container *ngIf="expandedBillDetails as details">
 
+                    <!-- BILL SUMMARY -->
+                    <div class="expanded-summary">
+
+                      <div class="summary-item">
+                        <span>Subtotal</span>
+                        <strong>{{ details.subtotal | currency:'INR':'symbol' }}</strong>
+                      </div>
+
+                      <div class="summary-item">
+                        <span>Discount</span>
+                        <strong>{{ details.discount | currency:'INR':'symbol' }}</strong>
+                      </div>
+
+                      <div class="summary-item">
+                        <span>Grand Total</span>
+                        <strong>{{ details.grandTotal | currency:'INR':'symbol' }}</strong>
+                      </div>
+
+                      <div class="summary-item">
+                        <span>Amount Paid</span>
+                        <strong class="text-success">
+                          {{ details.amountPaid | currency:'INR':'symbol' }}
+                        </strong>
+                      </div>
+
+                      <div class="summary-item">
+                        <span>Balance Due</span>
+                        <strong class="text-danger">
+                          {{ details.balanceDue | currency:'INR':'symbol' }}
+                        </strong>
+                      </div>
+
+                    </div>
+
+                    <!-- BILL ITEMS -->
+                    <div class="expanded-section">
+
+                      <h6>
+                        <i class="bi bi-bag me-2"></i>
+                        Bill Items
+                      </h6>
+
+                      <div class="table-responsive">
+                        <table class="table expanded-items-table">
+
+                          <thead>
+                            <tr>
+                              <th>Item Name</th>
+                              <th>Category</th>
+                              <th>Quantity</th>
+                              <th>Price</th>
+                              <th class="text-end">Total</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr *ngFor="let item of details.items">
+                              <td>{{ item.itemName }}</td>
+                              <td>{{ item.category }}</td>
+                              <td>{{ item.quantity }}</td>
+                              <td>{{ item.unitPrice | currency:'INR':'symbol' }}</td>
+                              <td class="text-end">
+                                {{ item.total | currency:'INR':'symbol' }}
+                              </td>
+                            </tr>
+                          </tbody>
+
+                        </table>
+                      </div>
+
+                    </div>
+
+                    <!-- PAYMENT HISTORY -->
+                    <div class="expanded-section">
+
+                      <h6>
+                        <i class="bi bi-wallet2 me-2"></i>
+                        Payment History
+                      </h6>
+
+                      <div *ngIf="details.payments.length === 0" class="no-payment-history">
+                        No payments recorded yet.
+                      </div>
+
+                      <div *ngFor="let payment of details.payments" class="expanded-payment">
+
+                        <div class="payment-method-icon">
+                          <i class="bi" [ngClass]="payment.paymentMethod === 'CASH'
+                  ? 'bi-cash'
+                  : 'bi-qr-code'">
+                          </i>
+                        </div>
+
+                        <div class="payment-description">
+                          <strong>{{ payment.paymentMethod }}</strong>
+
+                          <small>
+                            {{ payment.paymentDate | date:'dd MMM yyyy, hh:mm a' }}
+                          </small>
+
+                          <small *ngIf="payment.notes">
+                            {{ payment.notes }}
+                          </small>
+                        </div>
+
+                        <strong class="payment-history-amount">
+                          +{{ payment.amount | currency:'INR':'symbol' }}
+                        </strong>
+
+                      </div>
+
+                    </div>
+
+                    <!-- FOOTER -->
+                    <div class="expanded-footer">
+
+                      <div>
+                        Payment Status:
+                        <strong>{{ details.paymentStatus }}</strong>
+                      </div>
+
+                      <button *ngIf="details.balanceDue > 0" type="button" class="btn btn-sm btn-primary"
+                        (click)="openPaymentModal(details)">
+
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Add Payment
+
+                      </button>
+
+                    </div>
+
+                  </ng-container>
+
+                </div>
+
+              </td>
+
+            </tr>
+          </ng-container>
         </tbody>
+
       </table>
     </div>
 
@@ -306,26 +374,166 @@
     <div class="table-footer">
 
       <div class="showing-info">
-        Showing <strong>1–10</strong> of <strong>1,248</strong> bills
+        Showing
+        <strong>{{ startRecord }}–{{ endRecord }}</strong>
+        of
+        <strong>{{ totalBills | number }}</strong>
+        bills
       </div>
 
       <div class="pagination">
 
-        <button class="page-arrow" disabled>
+        <!-- Previous -->
+        <button class="page-arrow" [disabled]="!hasPreviousPage || isLoading" (click)="changePage(currentPage - 1)">
           <i class="bi bi-chevron-left"></i>
         </button>
 
-        <button class="page-number active">1</button>
-        <button class="page-number">2</button>
-        <button class="page-number">3</button>
-        <span class="page-dots">...</span>
-        <button class="page-number">125</button>
+        <!-- First page and leading dots -->
+        <button *ngIf="showLeadingDots" class="page-number" (click)="changePage(1)">
+          1
+        </button>
 
-        <button class="page-arrow">
+        <span *ngIf="showLeadingDots" class="page-dots">...</span>
+
+        <!-- Page numbers -->
+        <button *ngFor="let page of pageNumbers" class="page-number" [class.active]="currentPage === page"
+          [disabled]="isLoading" (click)="changePage(page)">
+          {{ page }}
+        </button>
+
+        <!-- Trailing dots and last page -->
+        <span *ngIf="showTrailingDots" class="page-dots">...</span>
+
+        <button *ngIf="showTrailingDots" class="page-number" (click)="changePage(totalPages)">
+          {{ totalPages }}
+        </button>
+
+        <!-- Next -->
+        <button class="page-arrow" [disabled]="!hasNextPage || isLoading" (click)="changePage(currentPage + 1)">
           <i class="bi bi-chevron-right"></i>
         </button>
 
       </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- Add Payment Modal -->
+<div class="payment-modal-backdrop" *ngIf="showPaymentModal" (click)="closePaymentModal()">
+
+  <div class="payment-modal" (click)="$event.stopPropagation()">
+
+    <div class="payment-modal-header">
+      <div>
+        <h5>Add Payment</h5>
+        <p>Record a payment against this bill.</p>
+      </div>
+
+      <button type="button" class="modal-close" (click)="closePaymentModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="payment-modal-body" *ngIf="selectedBill">
+
+      <!-- Bill details -->
+      <div class="payment-bill-info">
+        <div>
+          <span>Bill Number</span>
+          <strong>{{ selectedBill.billNumber }}</strong>
+        </div>
+
+        <div>
+          <span>Customer</span>
+          <strong>{{ selectedBill.customerName }}</strong>
+        </div>
+      </div>
+
+      <!-- Outstanding balance -->
+      <div class="outstanding-box">
+        <span>Outstanding Balance</span>
+        <h3>
+          {{ selectedBill.balanceDue | currency:'INR':'symbol':'1.2-2' }}
+        </h3>
+      </div>
+
+      <!-- Payment amount -->
+      <div class="payment-form-group">
+        <label>Payment Amount <span>*</span></label>
+
+        <div class="payment-input-wrapper">
+          <span>₹</span>
+          <input type="number" min="0.01" [max]="selectedBill.balanceDue" step="0.01" [(ngModel)]="paymentAmount"
+            placeholder="Enter amount">
+        </div>
+
+        <small>
+          Maximum:
+          {{ selectedBill.balanceDue | currency:'INR':'symbol':'1.2-2' }}
+        </small>
+      </div>
+
+      <!-- Payment method -->
+      <div class="payment-form-group">
+        <label>Payment Method <span>*</span></label>
+
+        <div class="payment-method-options">
+
+          <button type="button" [class.active]="paymentMethod === 'CASH'" (click)="paymentMethod = 'CASH'">
+            <i class="bi bi-cash"></i>
+            Cash
+          </button>
+
+          <button type="button" [class.active]="paymentMethod === 'UPI'" (click)="paymentMethod = 'UPI'">
+            <i class="bi bi-qr-code"></i>
+            UPI
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Notes -->
+
+      <!-- Remaining balance -->
+      <div class="remaining-box">
+        <span>Remaining Balance After Payment</span>
+        <strong>
+          {{ remainingBalance | currency:'INR':'symbol':'1.2-2' }}
+        </strong>
+      </div>
+
+      <!-- Error -->
+      <div class="payment-error" *ngIf="paymentError">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ paymentError }}
+      </div>
+
+    </div>
+
+    <div class="payment-modal-footer">
+
+      <button type="button" class="cancel-payment-btn" [disabled]="isPaymentSubmitting" (click)="closePaymentModal()">
+        Cancel
+      </button>
+
+      <button type="button" class="save-payment-btn"
+        [disabled]="isPaymentSubmitting || !paymentAmount || paymentAmount <= 0" (click)="submitPayment()">
+
+        <span *ngIf="!isPaymentSubmitting">
+          <i class="bi bi-check2-circle"></i>
+          Save Payment
+        </span>
+
+        <span *ngIf="isPaymentSubmitting">
+          <span class="spinner-border spinner-border-sm"></span>
+          Saving...
+        </span>
+
+      </button>
 
     </div>
 

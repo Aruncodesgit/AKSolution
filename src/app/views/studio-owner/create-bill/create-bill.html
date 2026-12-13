@@ -197,14 +197,29 @@
             <div class="payment-section">
 
               <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-6">
                   <label class="form-label">Payment Method</label>
-                  <select class="form-select mb-3" [(ngModel)]="paymentMethod">
-                    <option value="CASH">Cash</option>
-                    <option value="UPI">UPI</option>
-                  </select>
+                   <div class="payment-method-options">
+                    
+          <button
+            type="button"
+            [class.active]="paymentMethod === 'CASH'"
+            (click)="paymentMethod = 'CASH'">
+            <i class="bi bi-cash"></i>
+            Cash
+          </button>
+
+          <button
+            type="button"
+            [class.active]="paymentMethod === 'UPI'"
+            (click)="paymentMethod = 'UPI'">
+            <i class="bi bi-qr-code"></i>
+            UPI
+          </button>
+
+        </div>
                 </div>
-                <div class="col-md-8">
+                <div class="col-md-6">
                   <label class="form-label">Amount Received (₹)</label>
                   <input type="number" class="form-control mb-3" placeholder="Enter amount received "
                     [(ngModel)]="amountReceived" min="0" [max]="grandTotal" (ngModelChange)="validateAmountReceived()">

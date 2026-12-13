@@ -685,6 +685,34 @@
  
 }
 
+.payment-method-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  button {
+    padding: 12px;
+    border: 1px solid #e3e3e9;
+    border-radius: 9px;
+    background: #fff;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &.active {
+      border-color: #7954c6;
+      background: #f5f0ff;
+      color: #6942b5;
+    }
+  }
+}
+
 // Animations
 @keyframes successPop {
   0% {

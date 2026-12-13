@@ -151,5 +151,23 @@ body {
   }
 }
 
+// Alternate table row colors
+.table tbody tr:nth-child(odd) td {
+  background-color: #ffffff;
+}
+
+.table tbody tr:nth-child(even) td {
+  background-color: #f8f7fc;
+}
+
+// Hover effect
+.table tbody tr:not(.expanded-row):hover {
+  background-color: #f0ecfa;
+}
+
+// Keep expanded row separate
+.table tbody tr.expanded-row {
+  background-color: #f0ecfa !important;
+}
 
 
