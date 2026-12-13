@@ -6,10 +6,10 @@
   <div class="welcome-circle circle-two"></div>
   <div class="welcome-circle circle-three"></div>
 
-  <div class="row align-items-center position-relative h-100">
+  <div class="welcome-inner">
 
-    <!-- LEFT CONTENT -->
-    <div class="col-lg-12 welcome-content">
+    <!-- Left content -->
+    <div class="welcome-content">
 
       <span class="welcome-badge">DASHBOARD</span>
 
@@ -17,17 +17,27 @@
         Good morning, John <span class="wave">👋</span>
       </h2>
 
-      <p>
-        Here's what's happening with your store today.
-      </p>
+      <p>Here's what's happening with your studio today.</p>
 
-      <button class="btn welcome-btn">
+      <button class="welcome-btn">
         View analytics
         <i class="bi bi-arrow-right"></i>
       </button>
 
     </div>
- 
+
+    <!-- Right statistics -->
+    <div class="welcome-stats">
+
+      <div class="welcome-stat" *ngFor="let data of dashboardCards">
+        <h3>
+          {{data.count}}
+        </h3>
+        <span>{{data.label}}</span>
+        <small><i [class]="data.icon"></i> {{data.text}}</small>
+      </div> 
+
+    </div>
 
   </div>
 

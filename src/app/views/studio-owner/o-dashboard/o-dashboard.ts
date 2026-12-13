@@ -1,9 +1,13 @@
-import { Component, inject, OnInit } from '@angular/core';
+
+import { Component, inject, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Cards } from '../../shared/cards/cards';
 import { WelcomeNote } from '../../welcome-note/welcome-note';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
+import { BillingService } from '../../../core/services/billing.service';
+import { SocketService } from '../../../core/services/socket.service';
+import { BillingSummary } from '../../../models/response/billing-summary-response.model';
 
 @Component({
   imports: [CommonModule, WelcomeNote, Cards],
@@ -11,43 +15,94 @@ import { Router } from '@angular/router';
   styleUrl: './o-dashboard.scss',
   templateUrl: './o-dashboard.html',
 })
-export class ODashboard implements OnInit {
+export class ODashboard implements OnInit, OnDestroy {
+
   authServiceData = inject(AuthService);
+  private billingService = inject(BillingService);
+  private socketService = inject(SocketService);
+
   planType = 'TRIAL';
   progressPercent = 10;
-  dashboardCards: any[] = [
-    {
-      label: 'Monthly Revenue',
-      count: '₹48,500',
-      icon: 'bi bi-wallet2',
-      color: '#e2f8ed'
-    },
-    {
-      label: 'Total Bookings',
-      count: 24,
-      icon: 'bi bi-calendar-check',
-      color: '#eee5ff'
-    },
-    {
-      label: 'Upcoming Events',
-      count: 8,
-      icon: 'bi bi-calendar-event',
-      color: '#fff0dc'
-    },
-    {
-      label: 'Pending Payments',
-      count: '₹12,500',
-      icon: 'bi bi-clock-history',
-      color: '#ffe5eb'
-    }
-  ];
 
+  billingSummary: BillingSummary | null = null;
+
+  private removeBillCreatedListener: (() => void) | null = null;
+  private removePaymentUpdatedListener: (() => void) | null = null;
+
+  dashboardCards:any[] = []
+  private cdr = inject(ChangeDetectorRef);
   constructor(private router: Router) { }
 
   ngOnInit(): void {
-    this.getTrialProgress()
+    this.getTrialProgress();
+
+    // Initial billing summary
+    this.loadBillingSummary();
+
+    // Listen for newly created bills
+    this.removeBillCreatedListener =
+      this.socketService.onBillCreated((data) => {
+        console.log('New bill received:', data.billNumber);
+        this.loadBillingSummary();
+      });
+
+    // Listen for payment updates
+    this.removePaymentUpdatedListener =
+      this.socketService.onBillPaymentUpdated((data) => {
+        console.log('Payment updated:', data.billId);
+        this.loadBillingSummary();
+      });
   }
 
+  // Fetch billing summary
+  loadBillingSummary(): void { 
+    this.billingService.getBillingSummary().subscribe({
+      next: (response) => { 
+        if (!response.success || !response.data) return; 
+        this.billingSummary = response.data;  
+        this.updateDashboardCards(response.data);
+      },
+      error: (error) => {
+        console.error('Billing summary loading failed:', error);
+      }
+    });
+  }
+
+  // Update dashboard cards
+  private updateDashboardCards(summary: BillingSummary): void {
+     
+    const formatCurrency = (amount: number) =>
+      '₹' + amount.toLocaleString('en-IN');
+
+    this.dashboardCards = [
+      {
+        label: 'Total Bills',
+        count: summary.today.totalBills,
+        icon: 'bi bi-receipt',
+        color: '#e2f8ed'
+      },
+      {
+        label: 'Total Sales',
+        count: formatCurrency(summary.today.totalCollection),
+        icon: 'bi bi-wallet2',
+        color: '#eee5ff'
+      },
+      {
+        label: 'UPI Collection',
+        count: formatCurrency(summary.today.upiCollection),
+        icon: 'bi bi-qr-code-scan',
+        color: '#fff0dc'
+      },
+      {
+        label: 'Cash Collection',
+        count: formatCurrency(summary.today.cashCollection),
+        icon: 'bi bi-cash-stack',
+        color: '#ffe5eb'
+      }
+      
+    ];
+     this.cdr.detectChanges()
+  }
 
   getRemainingDays(endDate: string | null | undefined): number {
 
@@ -66,7 +121,6 @@ export class ODashboard implements OnInit {
       Math.ceil(difference / (1000 * 60 * 60 * 24))
     );
   }
-
 
   getTrialProgress(): void {
 
@@ -99,8 +153,14 @@ export class ODashboard implements OnInit {
     );
   }
 
-  upgradePlan() {
-    this.router.navigate(['/studio-owner/plan'])
+  upgradePlan(): void {
+    this.router.navigate(['/studio-owner/plan']);
   }
 
+  ngOnDestroy(): void {
+
+    // Remove Socket.IO listeners
+    this.removeBillCreatedListener?.();
+    this.removePaymentUpdatedListener?.();
+  }
 }

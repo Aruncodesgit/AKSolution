@@ -6,11 +6,11 @@
   <div class="col-xl-3 col-md-6" *ngFor="let card of cards">
     <div class="stat-card purple-card">
       <div class="stat-content">
-        <h3>{{ card.count }}</h3>
-       <p>{{ card.label }}</p>
+        <h3>{{ card?.count }}</h3>
+       <p>{{ card?.label }}</p>
       </div>
-      <div class="stat-icon"    [style.background]="card.color">
-        <i [class]="card.icon"></i>
+      <div class="stat-icon" [style.background]="card?.color">
+        <i [class]="card?.icon"></i>
       </div>
     </div>
   </div>

@@ -2,6 +2,18 @@
 import { Injectable, signal } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 
+export interface BillCreatedEvent {
+  billId: string;
+  billNumber: string;
+  grandTotal: number;
+}
+
+export interface BillPaymentUpdatedEvent {
+  billId: string;
+  balanceDue: number;
+  paymentStatus: 'PAID' | 'PARTIAL' | 'UNPAID';
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -52,8 +64,6 @@ export class SocketService {
 
     this.socket.on('connect', () => {
       this.connectionStatus.set('connected');
-
-      // Keep Socket ID in console for debugging only
       console.log('Socket connected:', this.socket?.id);
     });
 
@@ -72,6 +82,34 @@ export class SocketService {
     });
 
     this.socket.connect();
+  }
+
+  // Listen for newly created bills
+  onBillCreated(
+    callback: (data: BillCreatedEvent) => void
+  ): () => void {
+
+    if (!this.socket) return () => {};
+
+    this.socket.on('bill:created', callback);
+
+    return () => {
+      this.socket?.off('bill:created', callback);
+    };
+  }
+
+  // Listen for payment updates
+  onBillPaymentUpdated(
+    callback: (data: BillPaymentUpdatedEvent) => void
+  ): () => void {
+
+    if (!this.socket) return () => {};
+
+    this.socket.on('bill:payment-updated', callback);
+
+    return () => {
+      this.socket?.off('bill:payment-updated', callback);
+    };
   }
 
   disconnect(): void {

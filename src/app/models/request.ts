@@ -8,3 +8,11 @@ export interface RegisterRequest {
   email: string;
   password: string;
 }
+
+
+export interface PricingRequest {
+  itemName: string;
+  category: string;
+  price: number;
+  description?: string;
+}

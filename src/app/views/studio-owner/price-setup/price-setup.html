@@ -1,4 +1,3 @@
-
 <div class="pricing-page">
 
   <div class="page-header">
@@ -14,7 +13,7 @@
     <div class="col-xl-8 col-lg-7">
 
       <div class="pricing-card">
- 
+
         <!-- Search and Filter -->
         <div class="filter-row">
           <div class="search-box">
@@ -33,13 +32,13 @@
 
         <!-- Price Table -->
         <div class="table-responsive">
+
           <table class="table pricing-table align-middle">
 
             <thead>
               <tr>
                 <th>Item Details</th>
                 <th>Category</th>
-                <th>Unit</th>
                 <th>Price</th>
                 <th>Status</th>
                 <th class="text-end">Action</th>
@@ -48,112 +47,72 @@
 
             <tbody>
 
+              @for (item of pricingList; track item._id) {
               <tr>
                 <td>
                   <div class="item-details">
-                    <div class="item-icon photo">
-                      <i class="bi bi-camera"></i>
-                    </div>
-                    <div>
-                      <h6>Passport Size Photo</h6>
-                      <small>Standard passport photography</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Photography</td>
-                <td>Per Set</td>
-                <td class="price">₹100</td>
-                <td><span class="status active">Active</span></td>
-                <td>
-                  <div class="action-buttons">
-                    <button title="Edit"><i class="bi bi-pencil"></i></button>
-                    <button class="delete" title="Delete">
-                      <i class="bi bi-trash3"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
 
-              <tr>
-                <td>
-                  <div class="item-details">
-                    <div class="item-icon print">
-                      <i class="bi bi-image"></i>
-                    </div>
-                    <div>
-                      <h6>12 x 18 Photo Print</h6>
-                      <small>Glossy photo paper</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Photo Prints</td>
-                <td>Per Piece</td>
-                <td class="price">₹150</td>
-                <td><span class="status active">Active</span></td>
-                <td>
-                  <div class="action-buttons">
-                    <button title="Edit"><i class="bi bi-pencil"></i></button>
-                    <button class="delete" title="Delete">
-                      <i class="bi bi-trash3"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                    <div class="item-icon" [ngClass]="{
+                   'photo': item.category === 'Photography',
+                   'print': item.category === 'Photo Prints',
+                   'frame': item.category === 'Frames',
+                   'gift': item.category === 'Photo Gifts'
+                 }">
 
-              <tr>
-                <td>
-                  <div class="item-details">
-                    <div class="item-icon frame">
-                      <i class="bi bi-bounding-box"></i>
-                    </div>
-                    <div>
-                      <h6>12 x 18 Photo Frame</h6>
-                      <small>Premium wooden frame</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Frames</td>
-                <td>Per Piece</td>
-                <td class="price">₹450</td>
-                <td><span class="status active">Active</span></td>
-                <td>
-                  <div class="action-buttons">
-                    <button title="Edit"><i class="bi bi-pencil"></i></button>
-                    <button class="delete" title="Delete">
-                      <i class="bi bi-trash3"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                      <i class="bi" [ngClass]="{
+                   'bi-camera': item.category === 'Photography',
+                   'bi-image': item.category === 'Photo Prints',
+                   'bi-bounding-box': item.category === 'Frames',
+                   'bi-cup-hot': item.category === 'Photo Gifts',
+                   'bi-box': item.category === 'Other'
+                 }"></i>
 
-              <tr>
-                <td>
-                  <div class="item-details">
-                    <div class="item-icon gift">
-                      <i class="bi bi-cup-hot"></i>
                     </div>
+
                     <div>
-                      <h6>Customized Photo Mug</h6>
-                      <small>Personalized printed mug</small>
+                      <h6>{{ item.itemName }}</h6>
+                      <small>{{ item.description || 'No description available' }}</small>
                     </div>
+
                   </div>
                 </td>
-                <td>Photo Gifts</td>
-                <td>Per Piece</td>
-                <td class="price">₹250</td>
-                <td><span class="status inactive">Inactive</span></td>
+
+                <td>{{ item.category }}</td>
+
+
+                <td class="price">
+                  ₹{{ item.price | number:'1.2-2' }}
+                </td>
+
+                <td>
+                  <span class="status" [ngClass]="item.isActive ? 'active' : 'inactive'">
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
                 <td>
                   <div class="action-buttons">
-                    <button title="Edit"><i class="bi bi-pencil"></i></button>
-                    <button class="delete" title="Delete">
-                      <i class="bi bi-trash3"></i>
+
+                    <button type="button" title="Edit" (click)="editPricing(item)">
+                      <i class="bi bi-pencil"></i>
                     </button>
+
+
                   </div>
                 </td>
               </tr>
+              } @empty {
+              <tr>
+                <td colspan="6" class="text-center py-5">
+                  <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                  No pricing items found.
+                </td>
+              </tr>
+              }
 
             </tbody>
           </table>
+
         </div>
 
         <div class="table-footer">
@@ -173,6 +132,7 @@
     <!-- RIGHT SIDE: ADD PRICE FORM -->
     <div class="col-xl-4 col-lg-5">
 
+
       <div class="add-price-card">
 
         <div class="form-heading">
@@ -180,59 +140,82 @@
             <i class="bi bi-tags"></i>
           </div>
           <div>
-            <h5>Add New Price</h5>
-            <p>Add a service or product to your price list.</p>
+            <h5>{{ isEditMode ? 'Update Price' : 'Add New Price' }}</h5>
+<p>{{ isEditMode ? 'Update your service or product details.' : 'Add a service or product to your price list.' }}</p>
           </div>
         </div>
 
-        <div class="price-form">
+        <form [formGroup]="priceForm" (ngSubmit)="savePricing()">
 
-          <div class="form-group">
-            <label>Item Name <span>*</span></label>
-            <input type="text" class="form-control"
-              placeholder="e.g. Passport Size Photo">
-          </div>
+          <div class="price-form">
 
-          <div class="form-group">
-            <label>Category <span>*</span></label>
-            <select class="form-select">
-              <option value="" selected disabled>Select Category</option>
-              <option>Photography</option>
-              <option>Photo Prints</option>
-              <option>Frames</option>
-              <option>Photo Gifts</option>
-              <option>Other</option>
-            </select>
-          </div> 
-
-          <div class="form-group">
-            <label>Price (₹) <span>*</span></label>
-            <div class="price-input">
-              <span>₹</span>
-              <input type="number" class="form-control"
-                placeholder="Enter price">
+            <div class="form-group">
+              <label>Item Name <span>*</span></label>
+              <input type="text" class="form-control" formControlName="itemName" placeholder="e.g. Passport Size Photo">
             </div>
+
+            <div class="form-group">
+              <label>Category <span>*</span></label>
+              <select class="form-select" formControlName="category">
+                <option value="" disabled>Select Category</option>
+                <option value="Photography">Photography</option>
+                <option value="Photo Prints">Photo Prints</option>
+                <option value="Frames">Frames</option>
+                <option value="Photo Gifts">Photo Gifts</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Price (₹) <span>*</span></label>
+              <div class="price-input">
+                <span>₹</span>
+                <input type="number" class="form-control" formControlName="price" min="0.01" placeholder="Enter price">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-control" rows="3" formControlName="description"
+                placeholder="Enter item description (optional)">
+        </textarea>
+            </div>
+
+            <div class="active-option">
+              <div>
+                <h6>Active Status</h6>
+                <p>Allow this item to be used in billing.</p>
+              </div>
+               <div class="form-check form-switch">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      formControlName="isActive">
+  </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-light clear-btn" (click)="resetPricingForm()">
+                 {{ isEditMode ? 'Cancel' : 'Clear' }}
+              </button>
+
+              <button type="submit" class="btn btn-primary save-btn" [disabled]="priceForm.invalid">
+                <i class="bi bi-check-lg"></i>
+                  {{ isEditMode ? 'Update Price' : 'Save Price' }}
+              </button>
+            </div>
+
           </div>
 
-          <div class="form-group">
-            <label>Description</label>
-            <textarea class="form-control" rows="3"
-              placeholder="Enter item description (optional)"></textarea>
-          </div> 
-
-          <div class="form-actions">
-            <button class="btn btn-light clear-btn">Clear</button>
-            <button class="btn btn-primary save-btn">
-              <i class="bi bi-check-lg"></i>
-              Save Price
-            </button>
-          </div>
-
-        </div>
+        </form>
 
       </div>
+
 
     </div>
 
   </div>
 </div>
+
+<app-success-dialog [visible]="showSuccessDialog()" [data]="successData" (closed)="closeSuccessDialog()">
+</app-success-dialog>

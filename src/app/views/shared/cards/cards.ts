@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 export interface DashboardCard {
   label: string;
@@ -14,6 +14,10 @@ export interface DashboardCard {
   styleUrl: './cards.scss',
   templateUrl: './cards.html',
 })
-export class Cards {
+export class Cards implements OnInit {
     @Input() cards: DashboardCard[] = [];
+
+    ngOnInit(): void {
+      console.log(this.cards)
+    }
 }

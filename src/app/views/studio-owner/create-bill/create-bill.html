@@ -1,4 +1,3 @@
-
 <div class="create-bill-page">
 
   <!-- Page Header -->
@@ -34,14 +33,12 @@
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label">Customer Name <span>*</span></label>
-            <input type="text" class="form-control"
-                   placeholder="Enter customer name">
+            <input type="text" class="form-control" placeholder="Enter customer name" [(ngModel)]="customerName">
           </div>
 
           <div class="col-md-6">
             <label class="form-label">Mobile Number <span>*</span></label>
-            <input type="text" class="form-control"
-                   placeholder="Enter mobile number">
+            <input type="text" class="form-control" placeholder="Enter mobile number" [(ngModel)]="customerPhone">
           </div>
         </div>
 
@@ -70,32 +67,37 @@
 
             <div class="col-md-5">
               <label class="form-label">Select Product / Service</label>
-              <select class="form-select">
-                <option selected>Select product</option>
-                <option>Passport Photo</option>
-                <option>Full-size Photo</option>
-                <option>Photo Frame</option>
-                <option>Photo Cup</option>
-                <option>Photo T-Shirt</option>
+              <select class="form-select" [(ngModel)]="selectedPricingId" (ngModelChange)="onPricingChange()">
+                <option value="">Select product</option>
+
+                <option *ngFor="let item of pricingList" [value]="item._id">
+                  {{ item.itemName }}
+                </option>
               </select>
             </div>
 
             <div class="col-md-2 col-6">
               <label class="form-label">Quantity</label>
               <div class="quantity-control">
-                <button type="button"><i class="bi bi-dash"></i></button>
-                <span>1</span>
-                <button type="button"><i class="bi bi-plus"></i></button>
+                <button type="button" (click)="decreaseQuantity()" [disabled]="selectedQuantity <= 1">
+                  <i class="bi bi-dash"></i>
+                </button>
+
+                <span>{{ selectedQuantity }}</span>
+
+                <button type="button" (click)="increaseQuantity()">
+                  <i class="bi bi-plus"></i>
+                </button>
               </div>
             </div>
 
             <div class="col-md-3 col-6">
-              <label class="form-label">Unit Price (₹)</label>
-              <input type="number" class="form-control" placeholder="0.00">
+              <label class="form-label">Price (₹)</label>
+              <input type="number" class="form-control" [value]="totalPrice" readonly>
             </div>
 
             <div class="col-md-2">
-              <button class="btn btn-add-item w-100">
+              <button class="btn btn-add-item w-100" (click)="addItem()">
                 <i class="bi bi-plus-lg"></i> Add
               </button>
             </div>
@@ -108,108 +110,33 @@
           <table class="table bill-table align-middle">
             <thead>
               <tr>
+                <th>Sl.No</th>
                 <th>Product / Service</th>
                 <th>Qty</th>
                 <th>Unit Price</th>
                 <th>Total</th>
-                <th></th>
+                <th>Action</th>
               </tr>
             </thead>
 
             <tbody>
-              <tr>
-                <td>
-                  <div class="product-info">
-                    <div class="product-icon purple">
-                      <i class="bi bi-person-badge"></i>
-                    </div>
-                    <div>
-                      <strong>Passport Photo</strong>
-                      <small>Photography Service</small>
-                    </div>
-                  </div>
-                </td>
-                <td>4</td>
-                <td>₹50.00</td>
-                <td><strong>₹200.00</strong></td>
-                <td>
-                  <button class="remove-btn">
+              <tr *ngFor="let item of selectedItems; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.itemName }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.unitPrice }}</td>
+                <td>₹{{ item.total }}</td>
+                <td><button class="remove-btn" (click)="removeItem(i)">
                     <i class="bi bi-trash3"></i>
-                  </button>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="product-info">
-                    <div class="product-icon orange">
-                      <i class="bi bi-image"></i>
-                    </div>
-                    <div>
-                      <strong>Full-size Photo</strong>
-                      <small>Photography Service</small>
-                    </div>
-                  </div>
-                </td>
-                <td>1</td>
-                <td>₹150.00</td>
-                <td><strong>₹150.00</strong></td>
-                <td>
-                  <button class="remove-btn">
-                    <i class="bi bi-trash3"></i>
-                  </button>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="product-info">
-                    <div class="product-icon green">
-                      <i class="bi bi-frame"></i>
-                    </div>
-                    <div>
-                      <strong>Photo Frame</strong>
-                      <small>Studio Product</small>
-                    </div>
-                  </div>
-                </td>
-                <td>1</td>
-                <td>₹350.00</td>
-                <td><strong>₹350.00</strong></td>
-                <td>
-                  <button class="remove-btn">
-                    <i class="bi bi-trash3"></i>
-                  </button>
-                </td>
+                  </button></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="items-footer">
-          <span>3 different products added</span>
-          <button class="add-another-btn">
-            <i class="bi bi-plus-circle"></i> Add another item
-          </button>
-        </div>
-
       </div>
 
-      <!-- Additional Notes -->
-      <div class="billing-card mt-4">
-        <div class="section-heading">
-          <div class="section-icon">
-            <i class="bi bi-chat-left-text"></i>
-          </div>
-          <div>
-            <h6>Additional Notes</h6>
-            <small>Optional notes for this bill</small>
-          </div>
-        </div>
 
-        <textarea class="form-control" rows="3"
-                  placeholder="Enter any special instructions or notes..."></textarea>
-      </div>
 
     </div>
 
@@ -217,100 +144,143 @@
     <div class="col-xl-4">
 
       <div class="bill-summary-card">
-
-        <div class="summary-header">
-          <div>
-            <h6>Bill Summary</h6>
-            <small>Review your billing details</small>
-          </div>
-          <div class="summary-icon">
+        <ng-container *ngIf="!isBillVisible">
+          <div *ngIf="selectedItems.length === 0" class="empty-bill">
             <i class="bi bi-receipt"></i>
+            <h6>No items added yet</h6>
+            <p>Select a product or service and click Add to start billing.</p>
           </div>
-        </div>
-
-        <div class="bill-number">
-          <span>Bill Number</span>
-          <strong>AKS-000125</strong>
-        </div>
-
-        <div class="summary-items">
-          <div class="summary-row">
-            <span>Passport Photo × 4</span>
-            <strong>₹200.00</strong>
-          </div>
-          <div class="summary-row">
-            <span>Full-size Photo × 1</span>
-            <strong>₹150.00</strong>
-          </div>
-          <div class="summary-row">
-            <span>Photo Frame × 1</span>
-            <strong>₹350.00</strong>
-          </div>
-        </div>
-
-        <div class="summary-calculation">
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <strong>₹700.00</strong>
-          </div>
-
-          <div class="summary-row">
-            <span>Discount</span>
-            <div class="discount-input">
-              <span>₹</span>
-              <input type="number" class="form-control" placeholder="0">
+        </ng-container>
+        <ng-container *ngIf="isBillVisible">
+          <div class="summary-header">
+            <div>
+              <h6>Bill Summary</h6>
+              <small>Review your billing details</small>
+            </div>
+            <div class="summary-icon">
+              <i class="bi bi-receipt"></i>
             </div>
           </div>
 
-          <div class="grand-total">
-            <span>Grand Total</span>
-            <h3>₹700.00</h3>
-          </div>
-        </div>
+          <ng-container *ngIf="!isBillSuccessFull">
 
-        <!-- Payment -->
-        <div class="payment-section">
-          <h6>Payment Details</h6>
+            <div class="summary-items">
+              <div class="summary-row" *ngFor="let item of selectedItems; let i = index">
+                <span>{{item.itemName}} × {{item.quantity}}</span>
+                <strong>₹{{item.total}}</strong>
+              </div>
 
-          <label class="form-label">Payment Method</label>
-          <select class="form-select mb-3">
-            <option>Select payment method</option>
-            <option>Cash</option>
-            <option>UPI</option>
-            <option>Card</option>
-            <option>Bank Transfer</option>
-          </select>
-
-          <label class="form-label">Amount Received (₹)</label>
-          <input type="number" class="form-control mb-3"
-                 placeholder="Enter amount received">
-
-          <div class="payment-breakdown">
-            <div class="summary-row">
-              <span>Amount Paid</span>
-              <strong class="paid-amount">₹0.00</strong>
             </div>
-            <div class="summary-row">
-              <span>Balance Due</span>
-              <strong class="balance-amount">₹700.00</strong>
+
+            <div class="summary-calculation">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{subtotal}}</strong>
+              </div>
+
+              <div class="summary-row">
+                <span>Discount</span>
+                <div class="discount-input">
+                  <span>₹</span>
+                  <input type="number" class="form-control" placeholder="0" [(ngModel)]="discount" min="0"
+                    [max]="subtotal">
+                </div>
+              </div>
+
+              <div class="grand-total">
+                <span>Grand Total</span>
+                <h3>₹{{ grandTotal }}</h3>
+              </div>
             </div>
+
+            <!-- Payment -->
+            <div class="payment-section">
+
+              <div class="row">
+                <div class="col-md-4">
+                  <label class="form-label">Payment Method</label>
+                  <select class="form-select mb-3" [(ngModel)]="paymentMethod">
+                    <option value="CASH">Cash</option>
+                    <option value="UPI">UPI</option>
+                  </select>
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label">Amount Received (₹)</label>
+                  <input type="number" class="form-control mb-3" placeholder="Enter amount received "
+                    [(ngModel)]="amountReceived" min="0" [max]="grandTotal" (ngModelChange)="validateAmountReceived()">
+                </div>
+              </div>
+
+
+              <div class="payment-breakdown">
+                <div class="summary-row">
+                  <span>Amount Paid</span>
+                  <strong class="paid-amount">₹{{amountReceived}}</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Balance Due</span>
+                  <strong class="balance-amount">₹{{balanceDue}}</strong>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-save-bill" (click)="savePrint()">
+              <i class="bi bi-check-circle"></i>
+              <span *ngIf="isSubmitting">
+                Progressing...
+              </span>
+
+              <span *ngIf="!isSubmitting">
+                Save & Print
+              </span>
+            </button>
+
+            <button class="btn btn-cancel-bill" (click)="resetBillForm()">
+              Cancel
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="isBillSuccessFull && billNumber">
+
+            <div class="booking-success">
+              <div class="success-inner">
+
+                <!-- Success Animation -->
+                <div class="success-icon-wrapper">
+                  <div class="success-icon-circle">
+                    <svg viewBox="0 0 52 52" class="success-check">
+                      <path class="check-path" fill="none" d="M14 27 L22 35 L39 17" />
+                    </svg>
+                  </div>
+                  <div class="success-glow"></div>
+                </div>
+
+                <!-- Success Content -->
+                <div class="success-content">
+
+                  <span class="success-label">
+                    <i class="bi bi-check-circle-fill"></i>
+                    SUCCESSFULLY COMPLETED
+                  </span>
+
+                  <h4>{{ billNumber }}</h4>
+
+                  <p class="success-message">
+                    {{ successMessage }}
+                  </p>
+ 
+                </div>
+ 
+
+              </div>
+            </div>
+
+          </ng-container>
+          <div class="secure-note">
+            <i class="bi bi-shield-check"></i>
+            Bill details will be saved securely.
           </div>
-        </div>
-
-        <button class="btn btn-save-bill">
-          <i class="bi bi-check-circle"></i>
-          Save & Print
-        </button>
-
-        <button class="btn btn-cancel-bill">
-          Cancel
-        </button>
-
-        <div class="secure-note">
-          <i class="bi bi-shield-check"></i>
-          Bill details will be saved securely.
-        </div>
-
+        </ng-container>
       </div>
 
     </div>
