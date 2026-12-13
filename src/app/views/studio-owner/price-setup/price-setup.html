@@ -1,3 +1,4 @@
+
 <div class="pricing-page">
 
   <div class="page-header">
@@ -11,10 +12,8 @@
 
     <!-- LEFT SIDE: PRICE LIST -->
     <div class="col-xl-8 col-lg-7">
-
       <div class="pricing-card">
 
-        <!-- Search and Filter -->
         <div class="filter-row">
           <div class="search-box">
             <i class="bi bi-search"></i>
@@ -22,23 +21,19 @@
           </div>
 
           <select class="form-select category-filter">
-            <option value="">All Categories</option>
-            <option>Photography</option>
-            <option>Photo Prints</option>
-            <option>Frames</option>
-            <option>Photo Gifts</option>
+            <option value="">All Delivery Types</option>
+            <option value="INSTANT">Instant</option>
+            <option value="LATER">Later</option>
           </select>
         </div>
 
-        <!-- Price Table -->
         <div class="table-responsive">
-
           <table class="table pricing-table align-middle">
 
             <thead>
               <tr>
                 <th>Item Details</th>
-                <th>Category</th>
+                <th>Delivery / Service</th>
                 <th>Price</th>
                 <th>Status</th>
                 <th class="text-end">Action</th>
@@ -46,84 +41,78 @@
             </thead>
 
             <tbody>
-
               @for (item of pricingList; track item._id) {
-              <tr>
-                <td>
-                  <div class="item-details">
+                <tr>
+                  <td>
+                    <div class="item-details">
+                      <div class="item-icon"
+                        [ngClass]="{
+                          'photo': item.serviceType === 'PHOTOGRAPHY',
+                          'print': item.serviceType === 'PRINTS',
+                          'frame': item.serviceType === 'FRAMES',
+                          'gift': item.serviceType === 'GIFTS'
+                        }">
 
-                    <div class="item-icon" [ngClass]="{
-                   'photo': item.category === 'Photography',
-                   'print': item.category === 'Photo Prints',
-                   'frame': item.category === 'Frames',
-                   'gift': item.category === 'Photo Gifts'
-                 }">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-camera': item.serviceType === 'PHOTOGRAPHY',
+                            'bi-person-badge': item.serviceType === 'PASSPORT',
+                            'bi-image': item.serviceType === 'STAMP_SIZE' || item.serviceType === 'FULL_SIZE' || item.serviceType === 'PRINTS',
+                            'bi-bounding-box': item.serviceType === 'FRAMES',
+                            'bi-cup-hot': item.serviceType === 'GIFTS'
+                          }">
+                        </i>
+                      </div>
 
-                      <i class="bi" [ngClass]="{
-                   'bi-camera': item.category === 'Photography',
-                   'bi-image': item.category === 'Photo Prints',
-                   'bi-bounding-box': item.category === 'Frames',
-                   'bi-cup-hot': item.category === 'Photo Gifts',
-                   'bi-box': item.category === 'Other'
-                 }"></i>
-
+                      <div>
+                        <h6>{{ item.itemName }}</h6>
+                        <small>{{ item.description || 'No description available' }}</small>
+                      </div>
                     </div>
+                  </td>
 
-                    <div>
-                      <h6>{{ item.itemName }}</h6>
-                      <small>{{ item.description || 'No description available' }}</small>
+                  <td>
+                    <div class="d-flex flex-column">
+                      <small><small>
+  {{ item.deliveryType === 'INSTANT' ? 'Instant' : item.deliveryType === 'LATER' ? 'Later' : 'Not Set' }}
+</small></small>
+                      <strong>{{ item.serviceType?.replace('_', ' ') || item.serviceType || 'Other' }}</strong>
                     </div>
+                  </td>
 
-                  </div>
-                </td>
+                  <td class="price">
+                    ₹{{ item.price | number:'1.2-2' }}
+                  </td>
 
-                <td>{{ item.category }}</td>
+                  <td>
+                    <span class="status" [ngClass]="item.isActive ? 'active' : 'inactive'">
+                      {{ item.isActive ? 'Active' : 'Inactive' }}
+                    </span>
+                  </td>
 
-
-                <td class="price">
-                  ₹{{ item.price | number:'1.2-2' }}
-                </td>
-
-                <td>
-                  <span class="status" [ngClass]="item.isActive ? 'active' : 'inactive'">
-                    {{ item.isActive ? 'Active' : 'Inactive' }}
-                  </span>
-                </td>
-
-                <td>
-                  <div class="action-buttons">
-
-                    <button type="button" title="Edit" (click)="editPricing(item)">
-                      <i class="bi bi-pencil"></i>
-                    </button>
-
-
-                  </div>
-                </td>
-              </tr>
+                  <td>
+                    <div class="action-buttons">
+                      <button type="button" title="Edit" (click)="editPricing(item)">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
               } @empty {
-              <tr>
-                <td colspan="6" class="text-center py-5">
-                  <i class="bi bi-inbox fs-3 d-block mb-2"></i>
-                  No pricing items found.
-                </td>
-              </tr>
+                <tr>
+                  <td colspan="5" class="text-center py-5">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    No pricing items found.
+                  </td>
+                </tr>
               }
-
             </tbody>
-          </table>
 
+          </table>
         </div>
 
         <div class="table-footer">
-          <span>Showing 1 to 4 of 24 items</span>
-          <div class="pagination">
-            <button disabled><i class="bi bi-chevron-left"></i></button>
-            <button class="selected">1</button>
-            <button>2</button>
-            <button>3</button>
-            <button><i class="bi bi-chevron-right"></i></button>
-          </div>
+          <span>Showing {{ pricingList.length }} items</span>
         </div>
 
       </div>
@@ -131,17 +120,20 @@
 
     <!-- RIGHT SIDE: ADD PRICE FORM -->
     <div class="col-xl-4 col-lg-5">
-
-
       <div class="add-price-card">
 
         <div class="form-heading">
           <div class="heading-icon">
             <i class="bi bi-tags"></i>
           </div>
+
           <div>
             <h5>{{ isEditMode ? 'Update Price' : 'Add New Price' }}</h5>
-<p>{{ isEditMode ? 'Update your service or product details.' : 'Add a service or product to your price list.' }}</p>
+            <p>
+              {{ isEditMode
+                ? 'Update your service or product details.'
+                : 'Add a service or product to your price list.' }}
+            </p>
           </div>
         </div>
 
@@ -150,35 +142,55 @@
           <div class="price-form">
 
             <div class="form-group">
-              <label>Item Name <span>*</span></label>
-              <input type="text" class="form-control" formControlName="itemName" placeholder="e.g. Passport Size Photo">
+              <label>Delivery Type <span>*</span></label>
+              <select class="form-select"
+                formControlName="deliveryType"
+                (change)="onDeliveryTypeChange()">
+
+                <option value="" disabled>Select Delivery Type</option>
+                <option value="INSTANT">Instant</option>
+                <option value="LATER">Later</option>
+              </select>
             </div>
 
             <div class="form-group">
-              <label>Category <span>*</span></label>
-              <select class="form-select" formControlName="category">
-                <option value="" disabled>Select Category</option>
-                <option value="Photography">Photography</option>
-                <option value="Photo Prints">Photo Prints</option>
-                <option value="Frames">Frames</option>
-                <option value="Photo Gifts">Photo Gifts</option>
-                <option value="Other">Other</option>
+              <label>Service Type <span>*</span></label>
+              <select class="form-select" formControlName="serviceType">
+                <option value="" disabled>Select Service Type</option>
+
+                @for (service of availableServiceTypes; track service.value) {
+                  <option [value]="service.value">{{ service.label }}</option>
+                }
               </select>
+            </div>
+
+            <div class="form-group">
+              <label>Item Name <span>*</span></label>
+              <input type="text"
+                class="form-control"
+                formControlName="itemName"
+                placeholder="e.g. Passport Size Photo">
             </div>
 
             <div class="form-group">
               <label>Price (₹) <span>*</span></label>
               <div class="price-input">
                 <span>₹</span>
-                <input type="number" class="form-control" formControlName="price" min="0.01" placeholder="Enter price">
+                <input type="number"
+                  class="form-control"
+                  formControlName="price"
+                  min="0"
+                  placeholder="Enter price">
               </div>
             </div>
 
             <div class="form-group">
               <label>Description</label>
-              <textarea class="form-control" rows="3" formControlName="description"
+              <textarea class="form-control"
+                rows="3"
+                formControlName="description"
                 placeholder="Enter item description (optional)">
-        </textarea>
+              </textarea>
             </div>
 
             <div class="active-option">
@@ -186,36 +198,40 @@
                 <h6>Active Status</h6>
                 <p>Allow this item to be used in billing.</p>
               </div>
-               <div class="form-check form-switch">
-    <input
-      class="form-check-input"
-      type="checkbox"
-      formControlName="isActive">
-  </div>
+
+              <div class="form-check form-switch">
+                <input class="form-check-input"
+                  type="checkbox"
+                  formControlName="isActive">
+              </div>
             </div>
 
             <div class="form-actions">
-              <button type="button" class="btn btn-light clear-btn" (click)="resetPricingForm()">
-                 {{ isEditMode ? 'Cancel' : 'Clear' }}
+              <button type="button"
+                class="btn btn-light clear-btn"
+                (click)="resetPricingForm()">
+                {{ isEditMode ? 'Cancel' : 'Clear' }}
               </button>
 
-              <button type="submit" class="btn btn-primary save-btn" [disabled]="priceForm.invalid">
+              <button type="submit"
+                class="btn btn-primary save-btn"
+                [disabled]="priceForm.invalid">
                 <i class="bi bi-check-lg"></i>
-                  {{ isEditMode ? 'Update Price' : 'Save Price' }}
+                {{ isEditMode ? 'Update Price' : 'Save Price' }}
               </button>
             </div>
 
           </div>
-
         </form>
 
       </div>
-
-
     </div>
 
   </div>
 </div>
 
-<app-success-dialog [visible]="showSuccessDialog()" [data]="successData" (closed)="closeSuccessDialog()">
+<app-success-dialog
+  [visible]="showSuccessDialog()"
+  [data]="successData"
+  (closed)="closeSuccessDialog()">
 </app-success-dialog>

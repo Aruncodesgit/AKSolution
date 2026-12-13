@@ -11,8 +11,9 @@ export interface RegisterRequest {
 
 
 export interface PricingRequest {
+  deliveryType: 'INSTANT' | 'LATER';
+  serviceType: string;
   itemName: string;
-  category: string;
   price: number;
   description?: string;
 }

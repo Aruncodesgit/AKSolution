@@ -58,26 +58,57 @@
             </div>
           </div>
 
-          <span class="item-count">03 Items</span>
+          <span class="item-count">{{ selectedItems.length }} Items</span>
         </div>
+
 
         <!-- Add Item Form -->
         <div class="add-item-panel">
           <div class="row g-3 align-items-end">
 
-            <div class="col-md-5">
-              <label class="form-label">Select Product / Service</label>
-              <select class="form-select" [(ngModel)]="selectedPricingId" (ngModelChange)="onPricingChange()">
-                <option value="">Select product</option>
+            <!-- Delivery Type -->
+            <div class="col-md-3">
+              <label class="form-label">Delivery Type</label>
+              <select class="form-select" [(ngModel)]="selectedDeliveryType" (ngModelChange)="onDeliveryTypeChange()">
 
-                <option *ngFor="let item of pricingList" [value]="item._id">
+                <option value="">Select Delivery</option>
+                <option value="INSTANT">Instant</option>
+                <option value="LATER">Later</option>
+              </select>
+            </div>
+
+            <!-- Service Type -->
+            <div class="col-md-3">
+              <label class="form-label">Service Type</label>
+              <select class="form-select" [(ngModel)]="selectedServiceType" (ngModelChange)="onServiceTypeChange()"
+                [disabled]="!selectedDeliveryType">
+
+                <option value="">Select Service</option>
+
+                <option *ngFor="let service of availableServiceTypes" [value]="service.value">
+                  {{ service.label }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Item Name -->
+            <div class="col-md-4">
+              <label class="form-label">Select Item</label>
+              <select class="form-select" [(ngModel)]="selectedPricingId" (ngModelChange)="onPricingChange()"
+                [disabled]="!selectedServiceType">
+
+                <option value="">Select Item</option>
+
+                <option *ngFor="let item of availablePricingItems" [value]="item._id">
                   {{ item.itemName }}
                 </option>
               </select>
             </div>
 
-            <div class="col-md-2 col-6">
+            <!-- Quantity -->
+            <div class="col-md-2">
               <label class="form-label">Quantity</label>
+
               <div class="quantity-control">
                 <button type="button" (click)="decreaseQuantity()" [disabled]="selectedQuantity <= 1">
                   <i class="bi bi-dash"></i>
@@ -85,25 +116,28 @@
 
                 <span>{{ selectedQuantity }}</span>
 
-                <button type="button" (click)="increaseQuantity()">
+                <button type="button" (click)="increaseQuantity()" [disabled]="!selectedPricingId">
                   <i class="bi bi-plus"></i>
                 </button>
               </div>
             </div>
 
-            <div class="col-md-3 col-6">
-              <label class="form-label">Price (₹)</label>
+            <!-- Total Price -->
+            <div class="col-md-3">
+              <label class="form-label">Total Price (₹)</label>
               <input type="number" class="form-control" [value]="totalPrice" readonly>
             </div>
 
+            <!-- Add Button -->
             <div class="col-md-2">
-              <button class="btn btn-add-item w-100" (click)="addItem()">
+              <button type="button" class="btn btn-add-item w-100" (click)="addItem()" [disabled]="!selectedPricingId">
                 <i class="bi bi-plus-lg"></i> Add
               </button>
             </div>
 
           </div>
         </div>
+
 
         <!-- Added Items -->
         <div class="table-responsive">
@@ -122,7 +156,12 @@
             <tbody>
               <tr *ngFor="let item of selectedItems; let i = index">
                 <td>{{ i + 1 }}</td>
-                <td>{{ item.itemName }}</td>
+                <td>
+                  <div>{{ item.itemName }}</div>
+                  <small class="text-muted">
+                    {{ item.deliveryType }} · {{ item.serviceType.replace('_', ' ') }}
+                  </small>
+                </td>
                 <td>{{ item.quantity }}</td>
                 <td>₹{{ item.unitPrice }}</td>
                 <td>₹{{ item.total }}</td>
@@ -199,25 +238,19 @@
               <div class="row">
                 <div class="col-md-6">
                   <label class="form-label">Payment Method</label>
-                   <div class="payment-method-options">
-                    
-          <button
-            type="button"
-            [class.active]="paymentMethod === 'CASH'"
-            (click)="paymentMethod = 'CASH'">
-            <i class="bi bi-cash"></i>
-            Cash
-          </button>
+                  <div class="payment-method-options">
 
-          <button
-            type="button"
-            [class.active]="paymentMethod === 'UPI'"
-            (click)="paymentMethod = 'UPI'">
-            <i class="bi bi-qr-code"></i>
-            UPI
-          </button>
+                    <button type="button" [class.active]="paymentMethod === 'CASH'" (click)="paymentMethod = 'CASH'">
+                      <i class="bi bi-cash"></i>
+                      Cash
+                    </button>
 
-        </div>
+                    <button type="button" [class.active]="paymentMethod === 'UPI'" (click)="paymentMethod = 'UPI'">
+                      <i class="bi bi-qr-code"></i>
+                      UPI
+                    </button>
+
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label">Amount Received (₹)</label>
@@ -283,9 +316,9 @@
                   <p class="success-message">
                     {{ successMessage }}
                   </p>
- 
+
                 </div>
- 
+
 
               </div>
             </div>

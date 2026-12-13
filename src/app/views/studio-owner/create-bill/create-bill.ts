@@ -7,6 +7,8 @@ import { PricingItem } from '../../../models/response/pricing-response.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
+type DeliveryType = 'INSTANT' | 'LATER';
+
 @Component({
   imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule],
   selector: 'app-create-bill',
@@ -24,12 +26,58 @@ export class CreateBill {
   customerPhone: string = '';
   notes: string = '';
 
+  // Delivery and service selection
+  selectedDeliveryType: DeliveryType | '' = '';
+  selectedServiceType: string = '';
+
+  readonly instantServices = [
+    { value: 'PHOTOGRAPHY', label: 'Photography' },
+    { value: 'PASSPORT', label: 'Passport' },
+    { value: 'STAMP_SIZE', label: 'Stamp Size' },
+    { value: 'FULL_SIZE', label: 'Full Size' },
+    { value: 'FRAMES', label: 'Frames' }
+  ];
+
+  readonly laterServices = [
+    { value: 'PHOTOGRAPHY', label: 'Photography' },
+    { value: 'PASSPORT', label: 'Passport' },
+    { value: 'STAMP_SIZE', label: 'Stamp Size' },
+    { value: 'FULL_SIZE', label: 'Full Size' },
+    { value: 'FRAMES', label: 'Frames' },
+    { value: 'GIFTS', label: 'Gifts' },
+    { value: 'PRINTS', label: 'Prints' }
+  ];
+
+  get availableServiceTypes() {
+    if (this.selectedDeliveryType === 'INSTANT') {
+      return this.instantServices;
+    }
+
+    if (this.selectedDeliveryType === 'LATER') {
+      return this.laterServices;
+    }
+
+    return [];
+  }
+
   // Pricing
   selectedPricingId: string = '';
   selectedPrice: number = 0;
   selectedQuantity: number = 1;
+
   pricingList: PricingItem[] = [];
   isPricingLoading = false;
+
+  get availablePricingItems(): PricingItem[] {
+    if (!this.selectedDeliveryType || !this.selectedServiceType) {
+      return [];
+    }
+
+    return this.pricingList.filter(item =>
+      item.deliveryType === this.selectedDeliveryType &&
+      item.serviceType === this.selectedServiceType
+    );
+  }
 
   // Bill items
   selectedItems: any[] = [];
@@ -38,17 +86,22 @@ export class CreateBill {
   discount: number = 0;
   amountReceived: number = 0;
   paymentMethod: string = 'CASH';
+
   billNumber: string = '-';
+
   // API state
   isSubmitting = false;
   successMessage = '';
   errorMessage = '';
-  isBillSuccessFull:boolean= false
-  isBillVisible:boolean= false
+
+  isBillSuccessFull = false;
+  isBillVisible = false;
+
   ngOnInit(): void {
     this.loadPricing();
   }
 
+  // Load active pricing
   loadPricing(): void {
     this.isPricingLoading = true;
 
@@ -71,8 +124,29 @@ export class CreateBill {
     });
   }
 
+  // Delivery type changed
+  onDeliveryTypeChange(): void {
+    this.selectedServiceType = '';
+    this.clearSelectedPricing();
+  }
+
+  // Service type changed
+  onServiceTypeChange(): void {
+    this.clearSelectedPricing();
+  }
+
+  // Clear selected item
+  clearSelectedPricing(): void {
+    this.selectedPricingId = '';
+    this.selectedPrice = 0;
+    this.selectedQuantity = 1;
+  }
+
+  // Quantity
   increaseQuantity(): void {
-    this.selectedQuantity++;
+    if (this.selectedPricingId) {
+      this.selectedQuantity++;
+    }
   }
 
   decreaseQuantity(): void {
@@ -81,10 +155,12 @@ export class CreateBill {
     }
   }
 
+  // Total price
   get totalPrice(): number {
     return this.selectedPrice * this.selectedQuantity;
   }
 
+  // Selected pricing changed
   onPricingChange(): void {
     const selectedItem = this.pricingList.find(
       item => item._id === this.selectedPricingId
@@ -93,9 +169,13 @@ export class CreateBill {
     this.selectedPrice = selectedItem
       ? Number(selectedItem.price)
       : 0;
+
+    this.selectedQuantity = 1;
   }
 
+  // Add item to bill
   addItem(): void {
+
     if (!this.selectedPricingId || this.selectedQuantity < 1) {
       return;
     }
@@ -111,21 +191,28 @@ export class CreateBill {
     this.selectedItems.push({
       pricingId: selectedItem._id,
       itemName: selectedItem.itemName,
+      deliveryType: selectedItem.deliveryType,
+      serviceType: selectedItem.serviceType,
       quantity: this.selectedQuantity,
       unitPrice: this.selectedPrice,
       total: this.totalPrice
     });
 
-    this.selectedPricingId = '';
-    this.selectedPrice = 0;
-    this.selectedQuantity = 1;
+    this.clearSelectedPricing();
+
     this.isBillVisible = true;
   }
 
+  // Remove item
   removeItem(index: number): void {
     this.selectedItems.splice(index, 1);
+
+    if (this.selectedItems.length === 0) {
+      this.isBillVisible = false;
+    }
   }
 
+  // Subtotal
   get subtotal(): number {
     return this.selectedItems.reduce(
       (sum, item) => sum + item.total,
@@ -133,10 +220,15 @@ export class CreateBill {
     );
   }
 
+  // Grand total
   get grandTotal(): number {
-    return Math.max(0, this.subtotal - Number(this.discount || 0));
+    return Math.max(
+      0,
+      this.subtotal - Number(this.discount || 0)
+    );
   }
 
+  // Balance due
   get balanceDue(): number {
     return Math.max(
       0,
@@ -144,39 +236,39 @@ export class CreateBill {
     );
   }
 
+  // Validate received amount
   validateAmountReceived(): void {
     const amount = Number(this.amountReceived) || 0;
 
-    if (amount < 0) {
-      this.amountReceived = 0;
-    } else if (amount > this.grandTotal) {
+    if (amount < 0 || amount > this.grandTotal) {
       this.amountReceived = 0;
     }
   }
 
+  // Save bill
   savePrint(): void {
+
     this.successMessage = '';
     this.errorMessage = '';
 
-    // Validate customer details
     if (!this.customerName.trim()) {
       this.errorMessage = 'Please enter customer name';
       return;
     }
 
-    // Validate items
     if (this.selectedItems.length === 0) {
       this.errorMessage = 'Please add at least one item.';
       return;
     }
 
-    // Validate discount
-    if (Number(this.discount) < 0 || Number(this.discount) > this.subtotal) {
+    if (
+      Number(this.discount) < 0 ||
+      Number(this.discount) > this.subtotal
+    ) {
       this.errorMessage = 'Invalid discount amount.';
       return;
     }
 
-    // Strict payment validation
     if (
       !Number.isFinite(Number(this.amountReceived)) ||
       Number(this.amountReceived) < 0 ||
@@ -197,7 +289,8 @@ export class CreateBill {
 
       discount: Number(this.discount) || 0,
       paymentMethod: this.paymentMethod,
-      amountReceived: Number(this.amountReceived) || 0
+      amountReceived: Number(this.amountReceived) || 0,
+      notes: this.notes
     };
 
     this.isSubmitting = true;
@@ -205,23 +298,27 @@ export class CreateBill {
     this.billingService.createBill(payload).subscribe({
 
       next: (response) => {
-        console.log(response)
-        this.billNumber = response.data.billNumber
-        this.isSubmitting = false; 
-        this.isBillSuccessFull = true
+
+        this.isSubmitting = false;
+
         if (response.success) {
-          this.successMessage =  response.message || 'Bill created successfully!';
+
+          this.billNumber = response.data.billNumber;
+          this.isBillSuccessFull = true;
+          this.successMessage = response.message || 'Bill created successfully!';
+
           setTimeout(() => {
             this.isBillSuccessFull = false;
-             this.cdr.detectChanges();
+            this.cdr.detectChanges();
           }, 3000);
-          // Reset bill after successful creation
+
           this.resetBillForm();
+
         } else {
           this.errorMessage =
             response.message || 'Unable to create bill.';
         }
-        
+
         this.cdr.detectChanges();
       },
 
@@ -232,7 +329,8 @@ export class CreateBill {
         this.isSubmitting = false;
 
         this.errorMessage =
-          error.error?.message || 'Something went wrong while creating the bill.';
+          error.error?.message ||
+          'Something went wrong while creating the bill.';
 
         this.cdr.detectChanges();
       }
@@ -240,21 +338,23 @@ export class CreateBill {
     });
   }
 
-   
+  // Reset bill form
   resetBillForm(): void {
+
     this.customerName = '';
     this.customerPhone = '';
     this.notes = '';
 
-    this.selectedPricingId = '';
-    this.selectedPrice = 0;
-    this.selectedQuantity = 1;
+    this.selectedDeliveryType = '';
+    this.selectedServiceType = '';
+
+    this.clearSelectedPricing();
 
     this.selectedItems = [];
 
     this.discount = 0;
     this.amountReceived = 0;
     this.paymentMethod = 'CASH';
+ 
   }
-
 }
