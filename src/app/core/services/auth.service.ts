@@ -1,10 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { ApiService } from './api.service';
-import { LoginRequest } from '../../models/request/login.request';
+import { ApiService } from './api.service'; 
 import { AuthUser } from '../../models/common/user.model';
 import { ApiResponse } from '../../models/response/api-response.model';
 import { AuthStudio, LoginData } from '../../models/response/login-response.model';
 import { Observable, tap } from 'rxjs';
+import { LoginRequest } from '../../models/request';
 
 @Injectable({
   providedIn: 'root'
@@ -77,7 +77,7 @@ export class AuthService {
   }
 
   // SET AUTHENTICATION DATA
-  private setAuthData(data: LoginData): void {
+  public setAuthData(data: LoginData): void {
 
     this.accessToken = data.accessToken;
 

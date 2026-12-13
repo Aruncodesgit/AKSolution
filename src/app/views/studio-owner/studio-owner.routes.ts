@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-import { Layout } from '../layout/layout';
-import { authGuard } from '../../core/guards/auth.guard';
+import { Layout } from '../layout/layout'; 
 
 export const STUDIO_OWNER_ROUTES: Routes = [
   {
@@ -8,50 +7,43 @@ export const STUDIO_OWNER_ROUTES: Routes = [
     component: Layout,
     children: [
       {
-        path: 'dashboard',
-        canActivate: [authGuard],
+        path: 'dashboard', 
         loadComponent: () =>
           import('./o-dashboard/o-dashboard')
             .then(m => m.ODashboard)
       }, 
        {
-        path: 'allbills',
-        canActivate: [authGuard],
+        path: 'allbills', 
         loadComponent: () =>
           import('./all-bills/all-bills')
             .then(m => m.AllBills)
       },
       {
-        path: 'createbill',
-        canActivate: [authGuard],
+        path: 'createbill', 
         loadComponent: () =>
           import('./create-bill/create-bill')
             .then(m => m.CreateBill)
       },
       {
-        path: 'eventBooking',
-        canActivate: [authGuard],
+        path: 'eventBooking', 
         loadComponent: () =>
           import('./event-booking/event-booking')
             .then(m => m.EventBooking)
       },
       {
-        path: 'eventList',
-        canActivate: [authGuard],
+        path: 'eventList', 
         loadComponent: () =>
           import('./event-lists/event-lists')
             .then(m => m.EventLists)
       },
        {
-        path: 'priceSetup',
-        canActivate: [authGuard],
+        path: 'priceSetup', 
         loadComponent: () =>
           import('./price-setup/price-setup')
             .then(m => m.PriceSetup)
       },
        {
-        path: 'plan',
-        canActivate: [authGuard],
+        path: 'plan', 
         loadComponent: () =>
           import('./pricing-plan/pricing-plan')
             .then(m => m.PricingPlan)

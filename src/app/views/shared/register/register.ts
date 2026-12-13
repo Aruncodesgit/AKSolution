@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MaterialFormModule } from '../../../material/material';
 import { RouterLink } from '@angular/router';
+import { StudioService } from '../../../core/services/studio.service';
 @Component({
   imports: [CommonModule, FormsModule, MaterialFormModule , RouterLink],
   selector: 'app-register',
@@ -17,9 +18,19 @@ export class Register {
     password: ''
   };
 
-  onRegister() {
-    console.log('Registration details:', this.registerData);
+  constructor(private studioService: StudioService) {}
 
-    // Connect your registration API here later.
+  
+
+  onRegister() { 
+    this.studioService.registerStudio(this.registerData)
+  .subscribe({
+    next: (response) => {
+      console.log('Registration successful', response);
+    },
+    error: (error) => {
+      console.error('Registration failed', error);
+    }
+  }); 
   }
 }

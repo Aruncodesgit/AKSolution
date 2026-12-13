@@ -1,5 +1,7 @@
 import { ChangeDetectorRef, Component, EventEmitter, Output } from '@angular/core';  
 import { LanguageService } from '../../../core/services/language.service';
+import { AuthService } from '../../../core/services/auth.service';
+import { Router } from '@angular/router';
 @Component({
   imports: [],
   selector: 'app-header',
@@ -10,7 +12,8 @@ export class Header {
   selectedLanguage = 'en';
   @Output() toggleSidebar = new EventEmitter<void>();
   userDropdownLabels: any = {};
-  constructor(private languageService: LanguageService,  private cdr: ChangeDetectorRef) { }
+  constructor(private languageService: LanguageService,  private cdr: ChangeDetectorRef, 
+    private authService : AuthService, private router : Router) { }
   ngOnInit() {
     this.getlanguage();
     this.selectedLanguage =  localStorage.getItem('language') || 'en';
@@ -25,5 +28,17 @@ export class Header {
       this.userDropdownLabels = this.languageService.getHeaderSection('header'); 
      this.cdr.markForCheck();
     });
+  }
+
+  logout() {
+    this.authService.logout().subscribe({
+    next: () => {
+      this.authService.clearAuthData();
+      this.router.navigate(['/login']);
+    },
+    error: (error) => {
+      console.error('Logout failed:', error);
+    }
+  });
   }
 }
