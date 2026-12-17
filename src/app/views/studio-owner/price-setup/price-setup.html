@@ -66,7 +66,7 @@
 
                       <div>
                         <h6>{{ item.itemName }}</h6>
-                        <small>{{ item.description || 'No description available' }}</small>
+                        <small>{{ item.noOfCopies || 'No noOfCopies available' }}</small>
                       </div>
                     </div>
                   </td>
@@ -148,8 +148,10 @@
                 (change)="onDeliveryTypeChange()">
 
                 <option value="" disabled>Select Delivery Type</option>
-                <option value="INSTANT">Instant</option>
-                <option value="LATER">Later</option>
+                <option value="INSTANT">Instant Prints</option>
+                <option value="LATER">Later Prints</option>
+                <option value="GIFTS">Gift</option>
+                <option value="OTHERS">Others</option>
               </select>
             </div>
 
@@ -172,6 +174,17 @@
                 placeholder="e.g. Passport Size Photo">
             </div>
 
+            
+
+            <div class="form-group">
+              <label>No of Copies</label>
+              <input type="number"
+                  class="form-control"
+                  formControlName="noOfCopies"
+                  min="0"
+                  placeholder="No. of Copies">
+            </div>
+
             <div class="form-group">
               <label>Price (₹) <span>*</span></label>
               <div class="price-input">
@@ -182,15 +195,6 @@
                   min="0"
                   placeholder="Enter price">
               </div>
-            </div>
-
-            <div class="form-group">
-              <label>Description</label>
-              <textarea class="form-control"
-                rows="3"
-                formControlName="description"
-                placeholder="Enter item description (optional)">
-              </textarea>
             </div>
 
             <div class="active-option">

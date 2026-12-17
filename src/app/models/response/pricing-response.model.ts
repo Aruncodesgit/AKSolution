@@ -17,7 +17,7 @@ export interface PricingItem {
   serviceType: string;
   itemName: string;
   price: number;
-  description: string;
+  noOfCopies: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;

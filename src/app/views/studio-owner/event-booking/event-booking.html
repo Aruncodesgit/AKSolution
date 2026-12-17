@@ -14,69 +14,11 @@
     </button>
   </div>
 
-  <!-- Summary Cards -->
-  <div class="row g-3 mb-4">
-
-    <div class="col-xl-3 col-md-6">
-      <div class="booking-stat-card">
-        <div class="stat-icon purple">
-          <i class="bi bi-calendar-event"></i>
-        </div>
-        <div>
-          <span>Total Bookings</span>
-          <h4>248</h4>
-          <small>All scheduled events</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="booking-stat-card">
-        <div class="stat-icon green">
-          <i class="bi bi-calendar-check"></i>
-        </div>
-        <div>
-          <span>Upcoming Events</span>
-          <h4>32</h4>
-          <small>Future bookings</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="booking-stat-card">
-        <div class="stat-icon orange">
-          <i class="bi bi-clock-history"></i>
-        </div>
-        <div>
-          <span>Today's Events</span>
-          <h4>04</h4>
-          <small>Scheduled for today</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="booking-stat-card">
-        <div class="stat-icon blue">
-          <i class="bi bi-hourglass-split"></i>
-        </div>
-        <div>
-          <span>Pending Confirmation</span>
-          <h4>08</h4>
-          <small>Awaiting confirmation</small>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
   <!-- Calendar Layout -->
   <div class="row g-4">
 
     <!-- Main Calendar -->
     <div class="col-xl-9 col-lg-8">
-
       <div class="calendar-card">
 
         <div class="calendar-topbar">
@@ -98,7 +40,6 @@
         </div>
 
       </div>
-
     </div>
 
     <!-- Right Side -->
@@ -173,9 +114,425 @@
         </button>
 
       </div>
- 
 
     </div>
+  </div>
+</div>
+
+
+<!-- =====================================
+     NEW EVENT BOOKING DIALOG
+===================================== -->
+
+ 
+<!-- Booking Dialog -->
+<div class="booking-modal-backdrop"
+     *ngIf="isBookingDialogOpen"
+     (click)="closeBooking()">
+
+  <div class="booking-modal"
+       (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="booking-modal-header">
+      <div>
+        <h4 class="mb-1">Create New Booking</h4>
+        <p class="mb-0">Add customer and event booking details</p>
+      </div>
+
+      <button type="button"
+              class="modal-close-btn"
+              (click)="closeBooking()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="booking-modal-body">
+
+      <form [formGroup]="bookingForm"
+            (ngSubmit)="submitBooking()"
+            novalidate>
+
+        <div class="booking-form-grid">
+
+          <!-- LEFT COLUMN -->
+          <div class="booking-form-column">
+
+            <!-- Customer Details -->
+            <section class="booking-form-section">
+
+              <div class="booking-section-heading">
+                <div class="section-icon">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div>
+                  <h6>Customer Details</h6>
+                  <p>Basic customer information</p>
+                </div>
+              </div>
+              <div class="row">
+              <div class=" col-md-6 mb-3">
+                <label class="form-label">
+                  Customer Name <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       formControlName="customerName"
+                       placeholder="Enter customer name">
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('customerName')">
+                  Customer name is required.
+                </small>
+              </div>
+
+              <div class="col-md-6  mb-3">
+                <label class="form-label">
+                  Phone Number <span class="text-danger">*</span>
+                </label>
+
+                <input type="tel"
+                       class="form-control"
+                       formControlName="customerPhone"
+                       placeholder="Enter phone number"
+                       maxlength="15">
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('customerPhone')">
+                  Enter a valid phone number.
+                </small>
+              </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email Address</label>
+
+                <input type="email"
+                       class="form-control"
+                       formControlName="customerEmail"
+                       placeholder="Enter email address">
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('customerEmail')">
+                  Enter a valid email address.
+                </small>
+              </div>
+
+            </section>
+
+            <!-- Event Details -->
+            <section class="booking-form-section">
+
+              <div class="booking-section-heading">
+                <div class="section-icon">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+                <div>
+                  <h6>Event Details</h6>
+                  <p>Event name and schedule</p>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">
+                  Event Name <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       formControlName="eventName"
+                       placeholder="Eg. Rahul Wedding">
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('eventName')">
+                  Event name is required.
+                </small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">
+                  Event Type <span class="text-danger">*</span>
+                </label>
+
+                <select class="form-select"
+                        formControlName="eventType">
+
+                  <option value="">Select event type</option>
+                  <option value="WEDDING">Wedding</option>
+                  <option value="ENGAGEMENT">Engagement</option>
+                  <option value="BIRTHDAY">Birthday</option>
+                  <option value="RECEPTION">Reception</option>
+                  <option value="PRE_WEDDING">Pre Wedding</option>
+                  <option value="OTHER">Other</option>
+
+                </select>
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('eventType')">
+                  Select an event type.
+                </small>
+              </div>
+
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label">
+                    Start Date <span class="text-danger">*</span>
+                  </label>
+
+                  <input type="date"
+                         class="form-control"
+                         formControlName="eventStartDate">
+
+                  <small class="text-danger"
+                         *ngIf="isInvalid('eventStartDate')">
+                    Required.
+                  </small>
+                </div>
+
+                <div class="col-6 mb-3">
+                  <label class="form-label">
+                    End Date <span class="text-danger">*</span>
+                  </label>
+
+                  <input type="date"
+                         class="form-control"
+                         formControlName="eventEndDate"
+                         [min]="bookingForm.get('eventStartDate')?.value">
+
+                  <small class="text-danger"
+                         *ngIf="isInvalid('eventEndDate')">
+                    Required.
+                  </small>
+                </div>
+              </div>
+
+              <small class="text-danger"
+                     *ngIf="bookingForm.hasError('invalidDateRange')
+                            && bookingForm.touched">
+                End date cannot be earlier than start date.
+              </small>
+
+            </section>
+
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="booking-form-column">
+
+            <!-- Venue Details -->
+            <section class="booking-form-section">
+
+              <div class="booking-section-heading">
+                <div class="section-icon">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div>
+                  <h6>Venue Details</h6>
+                  <p>Where the event takes place</p>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">
+                  Venue Name <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       formControlName="venue"
+                       placeholder="Enter venue name">
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('venue')">
+                  Venue name is required.
+                </small>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Address</label>
+
+                <textarea class="form-control"
+                          formControlName="address"
+                          rows="3"
+                          placeholder="Enter complete address"></textarea>
+              </div>
+
+            </section>
+
+            <!-- Payment Details -->
+            <section class="booking-form-section">
+
+              <div class="booking-section-heading">
+                <div class="section-icon">
+                  <i class="bi bi-wallet2"></i>
+                </div>
+                <div>
+                  <h6>Payment Details</h6>
+                  <p>Booking amount and advance payment</p>
+                </div>
+              </div>
+              <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">
+                  Total Event Amount <span class="text-danger">*</span>
+                </label>
+
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+
+                  <input type="number"
+                         class="form-control"
+                         formControlName="totalAmount"
+                         placeholder="Enter total amount"
+                         min="0">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('totalAmount')">
+                  Enter a valid total amount.
+                </small>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Advance Amount</label>
+
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+
+                  <input type="number"
+                         class="form-control"
+                         formControlName="advanceAmount"
+                         placeholder="Enter advance amount"
+                         min="0">
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="bookingForm.hasError('advanceExceedsTotal')
+                              && bookingForm.get('advanceAmount')?.touched">
+                  Advance cannot exceed total amount.
+                </small>
+              </div>
+              </div>
+              <!-- Payment Mode -->
+              <div class="mb-3"
+                   *ngIf="(bookingForm.get('advanceAmount')?.value || 0) > 0">
+
+                <label class="form-label">
+                  Payment Mode <span class="text-danger">*</span>
+                </label>
+
+                <div class="payment-mode-options">
+
+                  <label class="payment-mode-option"
+                         [class.active]="bookingForm.get('paymentMode')?.value === 'CASH'">
+
+                    <input type="radio"
+                           formControlName="paymentMode"
+                           value="CASH">
+
+                    <i class="bi bi-cash"></i>
+                    <span>Cash</span>
+                  </label>
+
+                  <label class="payment-mode-option"
+                         [class.active]="bookingForm.get('paymentMode')?.value === 'UPI'">
+
+                    <input type="radio"
+                           formControlName="paymentMode"
+                           value="UPI">
+
+                    <i class="bi bi-phone"></i>
+                    <span>UPI</span>
+                  </label>
+
+                </div>
+
+                <small class="text-danger"
+                       *ngIf="isInvalid('paymentMode')">
+                  Select a payment mode.
+                </small>
+
+              </div>
+
+              <!-- Payment Summary -->
+              <div class="payment-summary">
+
+                <div class="payment-summary-row">
+                  <span>Total Amount</span>
+                  <strong>
+                    ₹{{ bookingForm.get('totalAmount')?.value || 0 }}
+                  </strong>
+                </div>
+
+                <div class="payment-summary-row">
+                  <span>Advance Paid</span>
+                  <strong class="text-success">
+                    ₹{{ bookingForm.get('advanceAmount')?.value || 0 }}
+                  </strong>
+                </div>
+
+                <div class="payment-summary-divider"></div>
+
+                <div class="payment-summary-row balance-row">
+                  <span>Balance Due</span>
+                  <strong>
+                    ₹{{ balanceAmount }}
+                  </strong>
+                </div>
+
+              </div>
+
+            </section>
+
+          </div>
+
+        </div>
+
+        <!-- Additional Notes -->
+        <section class="booking-form-section booking-notes-section">
+
+          <div class="booking-section-heading">
+            <div class="section-icon">
+              <i class="bi bi-card-text"></i>
+            </div>
+            <div>
+              <h6>Additional Notes</h6>
+              <p>Special instructions for this booking</p>
+            </div>
+          </div>
+
+          <textarea class="form-control"
+                    formControlName="notes"
+                    rows="3"
+                    placeholder="Add any additional notes here..."></textarea>
+
+        </section>
+
+        <!-- Footer -->
+        <div class="booking-modal-footer">
+
+          <button type="button"
+                  class="btn btn-light"
+                  (click)="closeBooking()">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="btn btn-primary"
+                  [disabled]="isSubmitting">
+
+            <i class="bi bi-check2-circle me-2"></i>
+            {{ isSubmitting ? 'Saving...' : 'Create Booking' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
   </div>
 
 </div>

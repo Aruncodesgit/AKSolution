@@ -25,7 +25,6 @@
     "@ngx-translate/http-loader": "^18.1.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
-    "fullcalendar": "^7.1.5",
     "jquery": "^4.1.0",
     "rxjs": "~7.8.0",
     "socket.io-client": "^4.8.4",

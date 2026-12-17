@@ -17,3 +17,41 @@ export interface PricingRequest {
   price: number;
   description?: string;
 }
+
+
+// Event booking payload
+export interface EventBooking {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+
+  eventName: string;
+  eventType: string;
+
+  eventStartDate: string;
+  eventEndDate: string;
+
+  venue: string;
+  address?: string;
+  notes?: string;
+
+  totalAmount: number;
+  advanceAmount: number;
+  paymentMode?: 'CASH' | 'UPI';
+}
+
+// Event payment payload
+export interface EventPayment {
+  amount: number;
+  paymentMode: 'CASH' | 'UPI';
+}
+
+// Event list filters
+export interface EventFilters {
+  search?: string;
+  status?: string;
+  paymentStatus?: string;
+  startDate?: string;
+  endDate?: string;
+}
+

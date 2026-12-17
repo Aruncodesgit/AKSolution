@@ -31,29 +31,29 @@ export class PriceSetup {
 
   successData: SuccessDialogData = {
     title: '',
-    message: '',
-    description: '',
+    message: ''
   };
 
   editingPricingId: string | null = null;
   isEditMode = false;
 
-  readonly instantServices = [
-    { value: 'PHOTOGRAPHY', label: 'Photography' },
-    { value: 'PASSPORT', label: 'Passport' },
-    { value: 'STAMP_SIZE', label: 'Stamp Size' },
-    { value: 'FULL_SIZE', label: 'Full Size' },
-    { value: 'FRAMES', label: 'Frames' }
+  readonly instantServices = [ 
+    { value: 'PHOTOGRAPHY', label: 'Photography' }
   ];
 
-  readonly laterServices = [
-    { value: 'PHOTOGRAPHY', label: 'Photography' },
-    { value: 'PASSPORT', label: 'Passport' },
-    { value: 'STAMP_SIZE', label: 'Stamp Size' },
-    { value: 'FULL_SIZE', label: 'Full Size' },
+  readonly laterServices = [ 
+   { value: 'PHOTOGRAPHY', label: 'Photography' }
+  ];
+
+  readonly GiftServices = [ 
+    { value: 'CUP', label: 'Cup' }, 
+    { value: 'TSHIRT', label: 'T-Shirt' }
+  ];
+
+  readonly OtherServices = [  
     { value: 'FRAMES', label: 'Frames' },
-    { value: 'GIFTS', label: 'Gifts' },
-    { value: 'PRINTS', label: 'Prints' }
+    { value: 'LAMINATION', label: 'Lamination' },  
+    { value: 'AlBUM', label: 'Album' },  
   ];
 
   priceForm = this.fb.group({
@@ -61,7 +61,7 @@ export class PriceSetup {
     serviceType: ['', Validators.required],
     itemName: ['', Validators.required],
     price: [null as number | null, [Validators.required, Validators.min(0)]],
-    description: [''],
+    noOfCopies: [''],
     isActive: [true]
   });
 
@@ -74,6 +74,14 @@ export class PriceSetup {
 
     if (deliveryType === 'LATER') {
       return this.laterServices;
+    }
+
+    if (deliveryType === 'GIFTS') {
+      return this.GiftServices;
+    }
+
+    if (deliveryType === 'OTHERS') {
+      return this.OtherServices;
     }
 
     return [];
@@ -117,7 +125,7 @@ export class PriceSetup {
       serviceType: formData.serviceType!,
       itemName: formData.itemName!.trim(),
       price: Number(formData.price),
-      description: formData.description || '',
+      noOfCopies: formData.noOfCopies || '',
       isActive: formData.isActive ?? true
     };
 
@@ -149,8 +157,7 @@ export class PriceSetup {
             title: wasEditing ? 'Price Updated!' : 'Price Added!',
             message: wasEditing
               ? 'Pricing item updated successfully.'
-              : 'Pricing item added successfully.',
-            description: 'Your studio price list is now up to date.'
+              : 'Pricing item added successfully.'
           };
 
           this.showSuccessDialog.set(true);
@@ -171,7 +178,7 @@ export class PriceSetup {
       serviceType: '',
       itemName: '',
       price: null,
-      description: '',
+      noOfCopies: '',
       isActive: true
     });
 
@@ -189,7 +196,7 @@ export class PriceSetup {
       serviceType: item.serviceType,
       itemName: item.itemName,
       price: item.price,
-      description: item.description || '',
+      noOfCopies: item.noOfCopies || '',
       isActive: item.isActive
     });
   }

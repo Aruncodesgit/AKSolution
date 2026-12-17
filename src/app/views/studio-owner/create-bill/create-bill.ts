@@ -7,7 +7,7 @@ import { PricingItem } from '../../../models/response/pricing-response.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-type DeliveryType = 'INSTANT' | 'LATER';
+type DeliveryType = 'INSTANT' | 'LATER' | 'GIFTS' | 'OTHERS';
 
 @Component({
   imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule],
@@ -30,22 +30,23 @@ export class CreateBill {
   selectedDeliveryType: DeliveryType | '' = '';
   selectedServiceType: string = '';
 
-  readonly instantServices = [
-    { value: 'PHOTOGRAPHY', label: 'Photography' },
-    { value: 'PASSPORT', label: 'Passport' },
-    { value: 'STAMP_SIZE', label: 'Stamp Size' },
-    { value: 'FULL_SIZE', label: 'Full Size' },
-    { value: 'FRAMES', label: 'Frames' }
+  readonly instantServices = [ 
+    { value: 'PHOTOGRAPHY', label: 'Photography' }
   ];
 
-  readonly laterServices = [
-    { value: 'PHOTOGRAPHY', label: 'Photography' },
-    { value: 'PASSPORT', label: 'Passport' },
-    { value: 'STAMP_SIZE', label: 'Stamp Size' },
-    { value: 'FULL_SIZE', label: 'Full Size' },
+  readonly laterServices = [ 
+   { value: 'PHOTOGRAPHY', label: 'Photography' }
+  ];
+
+  readonly GiftServices = [ 
+    { value: 'CUP', label: 'Cup' }, 
+    { value: 'TSHIRT', label: 'T-Shirt' }
+  ];
+
+  readonly OtherServices = [  
     { value: 'FRAMES', label: 'Frames' },
-    { value: 'GIFTS', label: 'Gifts' },
-    { value: 'PRINTS', label: 'Prints' }
+    { value: 'LAMINATION', label: 'Lamination' },  
+    { value: 'AlBUM', label: 'Album' },  
   ];
 
   get availableServiceTypes() {
@@ -55,6 +56,14 @@ export class CreateBill {
 
     if (this.selectedDeliveryType === 'LATER') {
       return this.laterServices;
+    }
+
+    if (this.selectedDeliveryType === 'GIFTS') {
+      return this.GiftServices;
+    }
+
+    if (this.selectedDeliveryType === 'OTHERS') {
+      return this.OtherServices;
     }
 
     return [];
