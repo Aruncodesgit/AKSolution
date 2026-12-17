@@ -128,31 +128,20 @@
   }
 
   .quantity-control {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 43px;
-    border: 1px solid #e8e5ed;
-    background: #fff;
+  width: 100%;
+
+  .quantity-input {
+    height: 44px;
+    text-align: center;
+    font-weight: 600;
     border-radius: 8px;
-    padding: 4px;
 
-    button {
-      width: 30px;
-      height: 30px;
-      border: none;
-      border-radius: 6px;
-      background: #f3eaff;
-      color: #873fe0;
-      font-size: 15px;
-    }
-
-    span {
-      font-size: 13px;
-      font-weight: 700;
-      color: #332b43;
+    &:focus {
+      border-color: #9670df;
+      box-shadow: 0 0 0 3px rgba(150, 112, 223, 0.12);
     }
   }
+}
 
   .btn-add-item {
     height: 43px;

@@ -6,11 +6,12 @@ import { BillingService } from '../../../core/services/billing.service';
 import { PricingItem } from '../../../models/response/pricing-response.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { KeyboardShortcutDirective } from '../../../directives/keyboard-directive';
 
 type DeliveryType = 'INSTANT' | 'LATER' | 'GIFTS' | 'OTHERS';
 
 @Component({
-  imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule],
+  imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule, KeyboardShortcutDirective],
   selector: 'app-create-bill',
   styleUrl: './create-bill.scss',
   templateUrl: './create-bill.html',
@@ -166,8 +167,8 @@ export class CreateBill {
 
   // Total price
   get totalPrice(): number {
-    return this.selectedPrice * this.selectedQuantity;
-  }
+  return Number(this.selectedPrice) * Number(this.selectedQuantity || 0);
+}
 
   // Selected pricing changed
   onPricingChange(): void {
@@ -185,32 +186,38 @@ export class CreateBill {
   // Add item to bill
   addItem(): void {
 
-    if (!this.selectedPricingId || this.selectedQuantity < 1) {
-      return;
-    }
+  const quantity = Number(this.selectedQuantity);
 
-    const selectedItem = this.pricingList.find(
-      item => item._id === this.selectedPricingId
-    );
-
-    if (!selectedItem) {
-      return;
-    }
-
-    this.selectedItems.push({
-      pricingId: selectedItem._id,
-      itemName: selectedItem.itemName,
-      deliveryType: selectedItem.deliveryType,
-      serviceType: selectedItem.serviceType,
-      quantity: this.selectedQuantity,
-      unitPrice: this.selectedPrice,
-      total: this.totalPrice
-    });
-
-    this.clearSelectedPricing();
-
-    this.isBillVisible = true;
+  if (
+    !this.selectedPricingId ||
+    !Number.isInteger(quantity) ||
+    quantity < 1
+  ) {
+    return;
   }
+
+  const selectedItem = this.pricingList.find(
+    item => item._id === this.selectedPricingId
+  );
+
+  if (!selectedItem) {
+    return;
+  }
+
+  this.selectedItems.push({
+    pricingId: selectedItem._id,
+    itemName: selectedItem.itemName,
+    deliveryType: selectedItem.deliveryType,
+    serviceType: selectedItem.serviceType,
+    quantity,
+    unitPrice: this.selectedPrice,
+    total: this.selectedPrice * quantity
+  });
+
+  this.clearSelectedPricing();
+
+  this.isBillVisible = true;
+}
 
   // Remove item
   removeItem(index: number): void {
