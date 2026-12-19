@@ -24,6 +24,18 @@ export const STUDIO_OWNER_ROUTES: Routes = [
           import('./create-bill/create-bill')
             .then(m => m.CreateBill)
       },
+       {
+        path: 'albumAllbills', 
+        loadComponent: () =>
+          import('./album-all-bills/album-all-bills')
+            .then(m => m.AlbumAllBills)
+      },
+      {
+        path: 'albumbill', 
+        loadComponent: () =>
+          import('./album-billing/album-billing')
+            .then(m => m.AlbumBilling)
+      }, 
       {
         path: 'eventBooking', 
         loadComponent: () =>

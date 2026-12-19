@@ -1,0 +1,644 @@
+
+<div class="album-list-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h4>All Album Orders</h4>
+      <p>Manage album orders, payments and outstanding balances.</p>
+    </div>
+
+    <button class="btn-create" type="button" (click)="createNewBill()">
+      <i class="bi bi-plus-lg"></i> Create New Order
+    </button>
+  </div>
+
+  <div class="listing-card">
+
+    <!-- Toolbar -->
+    <div class="listing-toolbar">
+
+      <div class="status-tabs">
+        <button class="status-tab" [class.active]="selectedStatus === 'ALL'"
+          (click)="filterByStatus('ALL')">
+          All Orders <span>{{ statusCounts.all }}</span>
+        </button>
+
+        <button class="status-tab" [class.active]="selectedStatus === 'PAID'"
+          (click)="filterByStatus('PAID')">
+          Paid <span>{{ statusCounts.paid }}</span>
+        </button>
+
+        <button class="status-tab" [class.active]="selectedStatus === 'PARTIAL'"
+          (click)="filterByStatus('PARTIAL')">
+          Partially Paid <span>{{ statusCounts.partial }}</span>
+        </button>
+
+        <button class="status-tab" [class.active]="selectedStatus === 'UNPAID'"
+          (click)="filterByStatus('UNPAID')">
+          Unpaid <span>{{ statusCounts.unpaid }}</span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input class="form-control"
+          placeholder="Search album number or customer..."
+          [(ngModel)]="searchText"
+          (input)="onSearchChange()">
+      </div>
+
+    </div>
+
+    <!-- Main Loading -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border spinner-border-sm"></div>
+      Loading album orders...
+    </div>
+
+    <div class="error-state" *ngIf="!isLoading && errorMessage">
+      <i class="bi bi-exclamation-circle"></i>
+      {{ errorMessage }}
+      <button type="button" (click)="refreshOrders()">Retry</button>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-responsive" *ngIf="!isLoading && !errorMessage">
+
+      <table class="table album-table">
+
+        <thead>
+          <tr>
+            <th>ORDER NUMBER</th>
+            <th>CUSTOMER</th>
+            <th>ORDER DATE</th>
+            <th>ALBUM DETAILS</th>
+            <th>ESTIMATED TOTAL</th>
+            <th>FINAL TOTAL</th>
+            <th>PAID</th>
+            <th>BALANCE</th>
+            <th>PAYMENT</th>
+            <th>ORDER STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <ng-container *ngFor="let item of paginatedOrders">
+
+            <!-- Main Row -->
+            <tr>
+
+              <td>
+                <strong class="order-number">{{ item.albumNumber }}</strong>
+              </td>
+
+              <td>
+                <div class="customer-info">
+                  <strong>{{ item.customerName }}</strong>
+                  <small>{{ item.customerPhone || 'No mobile number' }}</small>
+                </div>
+              </td>
+
+              <td>
+                <div class="date-info">
+                  <strong>{{ item.createdAt | date:'dd MMM yyyy' }}</strong>
+                  <small>{{ item.createdAt | date:'hh:mm a' }}</small>
+                </div>
+              </td>
+
+              <td>
+                <div class="album-info">
+                  <strong>{{ item.albumSize }}</strong>
+                  <small>
+                    {{ item.photoSource === 'CUSTOMER_PHOTOS'
+                      ? 'Customer Photos' : 'Studio / Outdoor' }}
+                  </small>
+                </div>
+              </td>
+
+              <td>₹{{ item.estimatedTotal | number:'1.2-2' }}</td>
+              <td>₹{{ item.finalTotal | number:'1.2-2' }}</td>
+
+              <td>
+                <strong class="paid-amount">
+                  ₹{{ item.amountPaid | number:'1.2-2' }}
+                </strong>
+              </td>
+
+              <td>
+                <strong [class.balance-amount]="item.balanceDue > 0">
+                  ₹{{ item.balanceDue | number:'1.2-2' }}
+                </strong>
+              </td>
+
+              <td>
+                <span class="status-badge"
+                  [ngClass]="{
+                    'paid': item.paymentStatus === 'PAID',
+                    'partial': item.paymentStatus === 'PARTIAL',
+                    'unpaid': item.paymentStatus === 'PENDING' || item.paymentStatus === 'UNPAID'
+                  }">
+                  <i class="bi bi-circle-fill"></i>
+                  {{ getPaymentStatusLabel(item.paymentStatus) }}
+                </span>
+              </td>
+
+              <td>
+                <span class="order-status"
+                  [ngClass]="item.orderStatus?.toLowerCase()">
+                  {{ item.orderStatus?.replaceAll('_', ' ') }}
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+
+                  <button type="button" class="action-btn view"
+                    title="View Details"
+                    (click)="toggleOrderDetails(item._id)">
+                    <i class="bi"
+                      [ngClass]="expandedOrderId === item._id
+                        ? 'bi-eye-slash' : 'bi-eye'"></i>
+                  </button>
+
+                  <button type="button" class="action-btn payment"
+                    title="Add Payment"
+                    [disabled]="item.balanceDue <= 0 || item.orderStatus === 'CANCELLED'"
+                    (click)="openPaymentDialog(item)">
+                    <i class="bi bi-cash-coin"></i>
+                  </button>
+
+                  <button
+  type="button"
+  class="action-btn edit"
+  title="Update Actual Sheets"
+  [disabled]="item.orderStatus === 'CANCELLED'"
+  (click)="openSheetsDialog(item)">
+  <i class="bi bi-pencil-square"></i>
+</button>
+
+                  <button type="button" class="action-btn print"
+                    title="Print"
+                    (click)="printOrder(item._id)">
+                    <i class="bi bi-printer"></i>
+                  </button>
+                  
+                </div>
+              </td>
+
+            </tr>
+
+            <!-- Expanded Details -->
+            <tr *ngIf="expandedOrderId === item._id">
+              <td colspan="11" class="expanded-cell">
+
+                <div class="expanded-content">
+
+                  <div class="expanded-loading" *ngIf="isDetailLoading">
+                    <div class="spinner-border spinner-border-sm"></div>
+                    Loading order details...
+                  </div>
+
+                  <div class="expanded-error" *ngIf="detailError">
+                    {{ detailError }}
+                    <button type="button" (click)="toggleOrderDetails(item._id)">Retry</button>
+                  </div>
+
+                  <ng-container *ngIf="!isDetailLoading && !detailError && expandedOrder">
+
+                    <!-- Summary -->
+                    <div class="detail-summary-grid">
+
+                      <div class="detail-summary-box">
+                        <span>Estimated Total</span>
+                        <strong>₹{{ expandedOrder.estimatedTotal | number:'1.2-2' }}</strong>
+                      </div>
+
+                      <div class="detail-summary-box">
+                        <span>Final Total</span>
+                        <strong>₹{{ expandedOrder.finalTotal | number:'1.2-2' }}</strong>
+                      </div>
+
+                      <div class="detail-summary-box">
+                        <span>Amount Paid</span>
+                        <strong class="paid">
+                          ₹{{ expandedOrder.amountPaid | number:'1.2-2' }}
+                        </strong>
+                      </div>
+
+                      <div class="detail-summary-box">
+                        <span>Balance Due</span>
+                        <strong class="balance">
+                          ₹{{ expandedOrder.balanceDue | number:'1.2-2' }}
+                        </strong>
+                      </div>
+
+                    </div>
+
+                    <!-- Album Details -->
+                    <div class="expanded-card">
+                      <h6><i class="bi bi-images"></i> Album Details</h6>
+
+                      <div class="expanded-info-grid">
+                        <div>
+                          <small>Album Size</small>
+                          <strong>{{ expandedOrder.albumSize }}</strong>
+                        </div>
+
+                        <div>
+                          <small>Photo Source</small>
+                          <strong>
+                            {{ expandedOrder.photoSource === 'CUSTOMER_PHOTOS'
+                              ? 'Customer Photos' : 'Studio / Outdoor' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <small>Pad Price</small>
+                          <strong>₹{{ expandedOrder.pricingSnapshot?.padPrice }}</strong>
+                        </div>
+
+                        <div>
+                          <small>Regular Sheet Price</small>
+                          <strong>₹{{ expandedOrder.pricingSnapshot?.regularSheetPrice }}</strong>
+                        </div>
+
+                        <div>
+                          <small>Creation Sheet Price</small>
+                          <strong>₹{{ expandedOrder.pricingSnapshot?.creationSheetPrice }}</strong>
+                        </div>
+
+                        <div>
+                          <small>Special Sheet Price</small>
+                          <strong>₹{{ expandedOrder.pricingSnapshot?.specialSheetPrice }}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Sheet Details -->
+                    <div class="expanded-card">
+                      <div class="section-heading">
+                        <h6><i class="bi bi-file-earmark-spreadsheet"></i> Sheet Details</h6>
+
+                        <button type="button" class="btn-update-sheets"
+                          *ngIf="expandedOrder.orderStatus !== 'CANCELLED'"
+                          (click)="openSheetsDialog(expandedOrder)">
+                          <i class="bi bi-pencil-square"></i>
+                          Update Actual Sheets
+                        </button>
+                      </div>
+
+                      <div class="table-responsive">
+                        <table class="table expanded-sheet-table">
+                          <thead>
+                            <tr>
+                              <th>SHEET TYPE</th>
+                              <th>UNIT PRICE</th>
+                              <th>ESTIMATED</th>
+                              <th>ACTUAL</th>
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            <tr>
+                              <td>Regular Sheets</td>
+                              <td>₹{{ expandedOrder.pricingSnapshot?.regularSheetPrice }}</td>
+                              <td>{{ expandedOrder.estimatedSheets?.regularSheets }}</td>
+                              <td>{{ expandedOrder.actualSheets?.regularSheets ?? 0 }}</td>
+                            </tr>
+
+                            <tr>
+                              <td>Creation Sheets</td>
+                              <td>₹{{ expandedOrder.pricingSnapshot?.creationSheetPrice }}</td>
+                              <td>{{ expandedOrder.estimatedSheets?.creationSheets }}</td>
+                              <td>{{ expandedOrder.actualSheets?.creationSheets ?? 0 }}</td>
+                            </tr>
+
+                            <tr>
+                              <td>Special Sheets</td>
+                              <td>₹{{ expandedOrder.pricingSnapshot?.specialSheetPrice }}</td>
+                              <td>{{ expandedOrder.estimatedSheets?.specialSheets }}</td>
+                              <td>{{ expandedOrder.actualSheets?.specialSheets ?? 0 }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Payment History -->
+                    <div class="expanded-card">
+                      <h6><i class="bi bi-wallet2"></i> Payment History</h6>
+
+                      <div class="expanded-payment-list"
+                        *ngIf="expandedOrder.payments?.length; else noPayments">
+
+                        <div class="expanded-payment"
+                          *ngFor="let payment of expandedOrder.payments">
+
+                          <div class="payment-left">
+                            <div class="payment-icon">
+                              <i class="bi"
+                                [ngClass]="payment.paymentMethod === 'UPI'
+                                  ? 'bi-qr-code' : 'bi-cash'"></i>
+                            </div>
+
+                            <div>
+                              <strong>{{ payment.paymentMethod }}</strong>
+                              <small>
+                                {{ (payment.paymentDate || payment.createdAt)
+                                  | date:'dd MMM yyyy, hh:mm a' }}
+                              </small>
+                            </div>
+                          </div>
+
+                          <strong class="payment-amount">
+                            +₹{{ payment.amount | number:'1.2-2' }}
+                          </strong>
+                        </div>
+                      </div>
+
+                      <ng-template #noPayments>
+                        <p class="no-payment-text">No payments received yet.</p>
+                      </ng-template>
+                    </div>
+
+                    <!-- Expanded Footer -->
+                    <div class="expanded-footer">
+                      <div>
+                        Payment Status:
+                        <strong>{{ getPaymentStatusLabel(expandedOrder.paymentStatus) }}</strong>
+                      </div>
+
+                      <button type="button" class="btn-add-payment"
+                        *ngIf="expandedOrder.balanceDue > 0 &&
+                               expandedOrder.orderStatus !== 'CANCELLED'"
+                        (click)="openPaymentDialog(expandedOrder)">
+                        <i class="bi bi-plus-circle"></i>
+                        Add Payment
+                      </button>
+                    </div>
+
+                  </ng-container>
+                </div>
+              </td>
+            </tr>
+
+          </ng-container>
+
+          <tr *ngIf="paginatedOrders.length === 0">
+            <td colspan="11">
+              <div class="empty-state">
+                <i class="bi bi-images"></i>
+                <h6>No Album Orders Found</h6>
+                <p>There are no album orders matching your search.</p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="listing-footer" *ngIf="!isLoading && !errorMessage">
+      <div class="record-info">
+        Showing
+        <strong>
+          {{ filteredOrders.length ? (currentPage - 1) * pageSize + 1 : 0 }}
+          – {{ Math.min(currentPage * pageSize, filteredOrders.length) }}
+        </strong>
+        of <strong>{{ filteredOrders.length }}</strong> orders
+      </div>
+
+      <div class="pagination-controls">
+        <button class="page-btn" type="button"
+          [disabled]="currentPage === 1"
+          (click)="changePage(currentPage - 1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button class="page-number active" type="button">
+          {{ currentPage }}
+        </button>
+
+        <button class="page-btn" type="button"
+          [disabled]="currentPage * pageSize >= filteredOrders.length"
+          (click)="changePage(currentPage + 1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================= -->
+<!-- ADD PAYMENT DIALOG -->
+<!-- ================================================= -->
+
+<div class="dialog-backdrop" *ngIf="activeDialog === 'PAYMENT'"
+  (click)="closeDialog()">
+
+  <div class="payment-dialog" (click)="$event.stopPropagation()">
+
+    <div class="dialog-header">
+      <div>
+        <h5>Add Payment</h5>
+        <p>Record a payment against this album order</p>
+      </div>
+
+      <button type="button" class="dialog-close" (click)="closeDialog()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+
+      <div class="dialog-body">
+
+        <div class="dialog-order-info">
+          <div>
+            <span>Order Number</span>
+            <strong>{{ dialogOrder?.albumNumber }}</strong>
+          </div>
+
+          <div>
+            <span>Customer</span>
+            <strong>{{ dialogOrder?.customerName }}</strong>
+          </div>
+        </div>
+
+        <div class="outstanding-box">
+          <span>Outstanding Balance</span>
+          <strong>₹{{ dialogOrder?.balanceDue | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="dialog-field">
+          <label>Payment Amount <span>*</span></label>
+
+          <div class="amount-input">
+            <span>₹</span>
+            <input type="number" formControlName="amount"
+              min="0.01" step="0.01"
+              [max]="dialogOrder?.balanceDue"
+              placeholder="Enter payment amount">
+          </div>
+
+          <small>
+            Maximum: ₹{{ dialogOrder?.balanceDue | number:'1.2-2' }}
+          </small>
+
+          <div class="field-error"
+            *ngIf="paymentForm.get('amount')?.touched &&
+                   paymentForm.get('amount')?.invalid">
+            Enter a valid payment amount.
+          </div>
+        </div>
+
+        <div class="dialog-field">
+          <label>Payment Method <span>*</span></label>
+
+          <div class="payment-method-options">
+
+            <button type="button"
+              [class.selected]="paymentForm.get('paymentMethod')?.value === 'CASH'"
+              (click)="selectPaymentMethod('CASH')">
+              <i class="bi bi-cash"></i>
+              Cash
+            </button>
+
+            <button type="button"
+              [class.selected]="paymentForm.get('paymentMethod')?.value === 'UPI'"
+              (click)="selectPaymentMethod('UPI')">
+              <i class="bi bi-qr-code"></i>
+              UPI
+            </button>
+
+          </div>
+        </div>
+
+        <div class="remaining-balance">
+          <span>Remaining Balance After Payment</span>
+          <strong>₹{{ paymentRemainingBalance | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="dialog-error" *ngIf="dialogError">
+          {{ dialogError }}
+        </div>
+
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn-dialog-cancel"
+          (click)="closeDialog()">Cancel</button>
+
+        <button type="submit" class="btn-dialog-save"
+          [disabled]="isSubmitting">
+          <i class="bi bi-check-circle"></i>
+          {{ isSubmitting ? 'Saving...' : 'Save Payment' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- ================================================= -->
+<!-- UPDATE ACTUAL SHEETS DIALOG -->
+<!-- ================================================= -->
+
+<div class="dialog-backdrop" *ngIf="activeDialog === 'SHEETS'"
+  (click)="closeDialog()">
+
+  <div class="payment-dialog sheets-dialog" (click)="$event.stopPropagation()">
+
+    <div class="dialog-header">
+      <div>
+        <h5>Update Actual Sheets</h5>
+        <p>Enter the actual sheets used for this album</p>
+      </div>
+
+      <button type="button" class="dialog-close" (click)="closeDialog()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="sheetsForm" (ngSubmit)="submitActualSheets()">
+
+      <div class="dialog-body">
+
+        <div class="dialog-order-info">
+          <div>
+            <span>Order Number</span>
+            <strong>{{ dialogOrder?.albumNumber }}</strong>
+          </div>
+
+          <div>
+            <span>Album Size</span>
+            <strong>{{ dialogOrder?.albumSize }}</strong>
+          </div>
+        </div>
+
+        <div class="sheet-edit-table">
+
+          <div class="sheet-edit-header">
+            <span>Sheet Type</span>
+            <span>Estimated</span>
+            <span>Actual</span>
+          </div>
+
+          <div class="sheet-edit-row">
+            <strong>Regular</strong>
+            <span>{{ dialogOrder?.estimatedSheets?.regularSheets || 0 }}</span>
+            <input type="number" min="0" step="1"
+              formControlName="regularSheets">
+          </div>
+
+          <div class="sheet-edit-row">
+            <strong>Creation</strong>
+            <span>{{ dialogOrder?.estimatedSheets?.creationSheets || 0 }}</span>
+            <input type="number" min="0" step="1"
+              formControlName="creationSheets">
+          </div>
+
+          <div class="sheet-edit-row">
+            <strong>Special</strong>
+            <span>{{ dialogOrder?.estimatedSheets?.specialSheets || 0 }}</span>
+            <input type="number" min="0" step="1"
+              formControlName="specialSheets">
+          </div>
+
+        </div>
+
+        <div class="outstanding-box sheet-total-box">
+          <span>Recalculated Final Total</span>
+          <strong>₹{{ recalculatedFinalTotal | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="remaining-balance">
+          <span>Current Amount Paid</span>
+          <strong>₹{{ dialogOrder?.amountPaid | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="dialog-error" *ngIf="dialogError">
+          {{ dialogError }}
+        </div>
+
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn-dialog-cancel"
+          (click)="closeDialog()">Cancel</button>
+
+        <button type="submit" class="btn-dialog-save"
+          [disabled]="isSubmitting">
+          <i class="bi bi-check-circle"></i>
+          {{ isSubmitting ? 'Updating...' : 'Update Sheets' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

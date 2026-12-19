@@ -1,0 +1,461 @@
+<div class="album-billing-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>Create Album Order</h4>
+      <p>Create and manage customer album billing in one place.</p>
+    </div>
+
+    <button type="button" class="btn-back" (click)="backToBills()">
+      <i class="bi bi-arrow-left"></i>
+      Back to Orders
+    </button>
+  </div>
+
+  <form [formGroup]="albumBillingForm" (ngSubmit)="createOrder()">
+
+    <div class="billing-layout">
+
+      <!-- LEFT SECTION -->
+      <div class="billing-main">
+
+        <!-- Customer Details -->
+        <div class="billing-card">
+
+          <div class="section-heading">
+            <div class="heading-icon">
+              <i class="bi bi-person"></i>
+            </div>
+
+            <div>
+              <h6>Customer Details</h6>
+              <p>Enter customer information for this album order</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">
+                Customer Name <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="customerName"
+                placeholder="Enter customer name"
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">
+                Mobile Number <span>*</span>
+              </label>
+
+              <input
+                type="tel"
+                class="form-control"
+                formControlName="customerPhone"
+                placeholder="Enter mobile number"
+                maxlength="10"
+              >
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Album Details -->
+        <div class="billing-card">
+
+          <div class="section-heading">
+            <div class="heading-icon">
+              <i class="bi bi-images"></i>
+            </div>
+
+            <div>
+              <h6>Album Details</h6>
+              <p>Select album size and enter estimated sheet quantities</p>
+            </div>
+          </div>
+
+          <!-- Album Pricing Selection -->
+          <div class="album-selection">
+
+  <div class="row g-3">
+
+    <!-- Photo Source -->
+    <div class="col-md-6">
+      <label class="form-label">
+        Photo Source <span>*</span>
+      </label>
+
+      <select
+        class="form-select"
+        formControlName="photoSource"
+        (change)="onPhotoSourceChange()"
+      >
+        <option value="">Select photo source</option>
+        <option value="CUSTOMER_PHOTOS">Customer Photos</option>
+        <option value="STUDIO_OUTDOOR">Studio / Outdoor Photos</option>
+      </select>
+    </div>
+
+    <!-- Album Size -->
+    <div class="col-md-6">
+      <label class="form-label">
+        Select Album Size <span>*</span>
+      </label>
+
+      <select
+        class="form-select"
+        formControlName="albumPricingId"
+        (change)="onPricingChange()"
+        [disabled]="!albumSizes.length"
+      >
+        <option value="">Select album size</option>
+
+        <option
+          *ngFor="let item of albumSizes"
+          [value]="item._id"
+        >
+          {{ item.albumSize }}
+        </option>
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Selected Pricing Details -->
+  <div class="pricing-info" *ngIf="selectedPricing">
+
+    <div class="pricing-info-header">
+      <span>
+        <i class="bi bi-info-circle"></i>
+        Selected Album Price Details
+      </span>
+
+      <strong>{{ selectedPricing.albumSize }}</strong>
+    </div>
+
+    <div class="pricing-info-grid">
+
+      <div>
+        <small>Pad Price</small>
+        <strong>₹{{ selectedPricing.padPrice }}</strong>
+      </div>
+
+      <div>
+        <small>Regular Sheet</small>
+        <strong>₹{{ selectedPricing.regularSheetPrice }}</strong>
+      </div>
+
+      <div>
+        <small>Creation Sheet</small>
+        <strong>₹{{ selectedPricing.creationSheetPrice }}</strong>
+      </div>
+
+      <div>
+        <small>Special Sheet</small>
+        <strong>₹{{ selectedPricing.specialSheetPrice }}</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+          <!-- Estimated Sheets -->
+          <div class="sheet-section">
+
+            <div class="sheet-section-title">
+              <div>
+                <h6>Estimated Sheets</h6>
+                <p>Enter the estimated quantity for each sheet type</p>
+              </div>
+            </div>
+
+            <div class="row g-3" formGroupName="estimatedSheets">
+
+              <div class="col-md-4">
+                <div class="sheet-input-card">
+                  <label class="form-label">Regular Sheets</label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="regularSheets"
+                    min="0"
+                    placeholder="0"
+                    (input)="calculateTotal()"
+                  >
+
+                  <small>
+                    ₹{{ selectedPricing?.regularSheetPrice || 0 }} / sheet
+                  </small>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sheet-input-card">
+                  <label class="form-label">Creation Sheets</label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="creationSheets"
+                    min="0"
+                    placeholder="0"
+                    (input)="calculateTotal()"
+                  >
+
+                  <small>
+                    ₹{{ selectedPricing?.creationSheetPrice || 0 }} / sheet
+                  </small>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="sheet-input-card">
+                  <label class="form-label">Special Sheets</label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="specialSheets"
+                    min="0"
+                    placeholder="0"
+                    (input)="calculateTotal()"
+                  >
+
+                  <small>
+                    ₹{{ selectedPricing?.specialSheetPrice || 0 }} / sheet
+                  </small>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Notes -->
+          <div class="notes-section">
+            <label class="form-label">Order Notes</label>
+
+            <textarea
+              class="form-control"
+              rows="3"
+              formControlName="notes"
+              placeholder="Add any special instructions or notes..."
+            ></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SECTION -->
+      <div class="billing-sidebar">
+
+        <div class="summary-card">
+
+          <div class="summary-heading">
+            <div>
+              <h6>Bill Summary</h6>
+              <p>Review your album billing details</p>
+            </div>
+
+            <div class="summary-icon">
+              <i class="bi bi-receipt"></i>
+            </div>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="summary-items">
+
+            <div class="summary-row">
+              <span>Album Pad</span>
+              <strong>
+                ₹{{ selectedPricing?.padPrice || 0 }}
+              </strong>
+            </div>
+
+            <div class="summary-row">
+              <span>
+                Regular Sheets ×
+                {{ albumBillingForm.get('estimatedSheets.regularSheets')?.value || 0 }}
+              </span>
+              <strong>
+                ₹{{ regularSheetTotal || 0 }}
+              </strong>
+            </div>
+
+            <div class="summary-row">
+              <span>
+                Creation Sheets ×
+                {{ albumBillingForm.get('estimatedSheets.creationSheets')?.value || 0 }}
+              </span>
+              <strong>
+                ₹{{ creationSheetTotal || 0 }}
+              </strong>
+            </div>
+
+            <div class="summary-row">
+              <span>
+                Special Sheets ×
+                {{ albumBillingForm.get('estimatedSheets.specialSheets')?.value || 0 }}
+              </span>
+              <strong>
+                ₹{{ specialSheetTotal || 0 }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row subtotal-row">
+            <span>Estimated Total</span>
+            <strong>₹{{ estimatedTotal || 0 }}</strong>
+          </div>
+
+          <!-- Grand Total -->
+          <div class="grand-total">
+            <span>Estimated Grand Total</span>
+            <strong>₹{{ estimatedTotal || 0 }}</strong>
+          </div>
+
+          <!-- Payment -->
+          <div class="payment-section">
+
+            <h6>Advance Payment</h6>
+
+            <label class="form-label">Payment Method</label>
+
+            <div class="payment-methods">
+
+              <label
+                class="payment-option"
+                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'CASH'"
+              >
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="CASH"
+                >
+                <i class="bi bi-cash"></i>
+                Cash
+              </label>
+
+              <label
+                class="payment-option"
+                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'UPI'"
+              >
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="UPI"
+                >
+                <i class="bi bi-qr-code"></i>
+                UPI
+              </label>
+
+              <label
+                class="payment-option"
+                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'CARD'"
+              >
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="CARD"
+                >
+                <i class="bi bi-credit-card"></i>
+                Card
+              </label>
+
+              <label
+                class="payment-option"
+                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'BANK_TRANSFER'"
+              >
+                <input
+                  type="radio"
+                  formControlName="paymentMethod"
+                  value="BANK_TRANSFER"
+                >
+                <i class="bi bi-bank"></i>
+                Bank
+              </label>
+
+            </div>
+
+            <label class="form-label mt-3">
+              Advance Amount (₹)
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="advanceAmount"
+              min="0"
+              placeholder="Enter advance amount"
+              (input)="calculateTotal()"
+            >
+
+          </div>
+
+          <!-- Payment Summary -->
+          <div class="payment-summary">
+
+            <div class="payment-summary-row">
+              <span>Estimated Amount</span>
+              <strong>₹{{ estimatedTotal || 0 }}</strong>
+            </div>
+
+            <div class="payment-summary-row paid">
+              <span>Advance Received</span>
+              <strong>₹{{ advanceAmount || 0 }}</strong>
+            </div>
+
+            <div class="payment-summary-row balance">
+              <span>Balance Due</span>
+              <strong>₹{{ balanceDue || 0 }}</strong>
+            </div>
+
+          </div>
+
+          <!-- Save Button -->
+          <button
+            type="submit"
+            class="btn-save"
+            [disabled]="isSubmitting || albumBillingForm.invalid"
+          >
+            <i class="bi bi-check-circle"></i>
+
+            {{ isSubmitting ? 'Saving...' : 'Create Album Order' }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="backToBills()"
+          >
+            Cancel
+          </button>
+
+          <div class="secure-note">
+            <i class="bi bi-shield-check"></i>
+            Album order details will be saved securely.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>
