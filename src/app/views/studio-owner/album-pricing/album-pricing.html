@@ -1,0 +1,463 @@
+
+<div class="album-pricing-page">
+
+  <!-- Page Header -->
+  <div class="page-header mb-4">
+    <div>
+      <h4>Album Pricing</h4>
+      <p>Manage album sizes and sheet pricing for your studio.</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- LEFT: PRICING LIST -->
+    <div class="col-xl-8 col-lg-7">
+
+      <div class="pricing-list-card">
+
+        <!-- Search & Filter -->
+        <div class="table-toolbar">
+
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search album size..."
+              (input)="onSearchChange($event)"
+            />
+          </div>
+
+          <select
+            class="form-select source-filter"
+            (change)="onPhotoSourceFilterChange($event)"
+          >
+            <option value="">All Photo Sources</option>
+            <option value="CUSTOMER_PHOTOS">Customer Photos</option>
+            <option value="STUDIO_OUTDOOR">Studio Outdoor</option>
+          </select>
+
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-state" *ngIf="isLoading">
+          <div class="spinner-border spinner-border-sm"></div>
+          <span>Loading album pricing...</span>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive" *ngIf="!isLoading">
+
+          <table class="table pricing-table align-middle mb-0">
+
+            <thead>
+              <tr>
+                <th>ALBUM DETAILS</th>
+                <th>PAD PRICE</th>
+                <th>REGULAR</th>
+                <th>CREATION</th>
+                <th>SPECIAL</th>
+                <th>STATUS</th>
+                <th class="text-center">ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let item of filteredPricingList">
+
+                <!-- Album Details -->
+                <td>
+                  <div class="album-info">
+
+                    <div
+                      class="album-icon"
+                      [class.outdoor]="item.photoSource === 'STUDIO_OUTDOOR'"
+                    >
+                      <i
+                        class="bi"
+                        [ngClass]="item.photoSource === 'STUDIO_OUTDOOR'
+                          ? 'bi-camera'
+                          : 'bi-images'"
+                      ></i>
+                    </div>
+
+                    <div>
+                      <h6>{{ item.albumSize }}</h6>
+
+                      <span
+                        class="source-label"
+                        [class.customer]="item.photoSource === 'CUSTOMER_PHOTOS'"
+                        [class.outdoor]="item.photoSource === 'STUDIO_OUTDOOR'"
+                      >
+                        {{ getPhotoSourceLabel(item.photoSource) }}
+                      </span>
+                    </div>
+
+                  </div>
+                </td>
+
+                <!-- Prices -->
+                <td>₹{{ item.padPrice | number:'1.2-2' }}</td>
+                <td>₹{{ item.regularSheetPrice | number:'1.2-2' }}</td>
+                <td>₹{{ item.creationSheetPrice | number:'1.2-2' }}</td>
+                <td>₹{{ item.specialSheetPrice | number:'1.2-2' }}</td>
+
+                <!-- Status -->
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.active]="item.isActive"
+                    [class.inactive]="!item.isActive"
+                  >
+                    {{ item.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <!-- Edit -->
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="action-btn"
+                    title="Edit pricing"
+                    (click)="editPricing(item)"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                </td>
+
+              </tr>
+
+              <!-- Empty State -->
+              <tr *ngIf="filteredPricingList.length === 0">
+                <td colspan="7">
+                  <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+
+                    <h6>No pricing found</h6>
+
+                    <p>
+                      {{
+                        searchText || selectedPhotoSource
+                          ? 'Try changing your search or filter.'
+                          : 'Add your first album pricing configuration.'
+                      }}
+                    </p>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- Table Footer -->
+        <div class="table-footer">
+          Showing {{ filteredPricingList.length }} of
+          {{ pricingList.length }} pricing configurations
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- RIGHT: ADD / EDIT FORM -->
+    <div class="col-xl-4 col-lg-5">
+
+      <div class="pricing-form-card">
+
+        <!-- Form Header -->
+        <div class="form-card-header">
+
+          <div class="form-header-icon">
+            <i class="bi" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-tags'"></i>
+          </div>
+
+          <div>
+            <h5>{{ isEditMode ? 'Update Album Pricing' : 'Add New Pricing' }}</h5>
+            <p>
+              {{
+                isEditMode
+                  ? 'Update your album pricing configuration.'
+                  : 'Configure album size and sheet prices.'
+              }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- Success Message -->
+        <div class="alert alert-success py-2 small" *ngIf="successMessage">
+          <i class="bi bi-check-circle me-1"></i>
+          {{ successMessage }}
+        </div>
+
+        <!-- Error Message -->
+        <div class="alert alert-danger py-2 small" *ngIf="errorMessage">
+          <i class="bi bi-exclamation-circle me-1"></i>
+          {{ errorMessage }}
+        </div>
+
+        <form [formGroup]="pricingForm" (ngSubmit)="savePricing()">
+
+          <!-- Album Size -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Album Size <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="albumSize"
+              placeholder="e.g. 12x36"
+            />
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('albumSize')?.touched &&
+                     pricingForm.get('albumSize')?.hasError('required')"
+            >
+              Album size is required.
+            </small>
+
+          </div>
+
+
+          <!-- Photo Source -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Photo Source <span>*</span>
+            </label>
+
+            <select
+              class="form-select"
+              formControlName="photoSource"
+            >
+              <option value="">Select Photo Source</option>
+              <option value="CUSTOMER_PHOTOS">Customer Photos</option>
+              <option value="STUDIO_OUTDOOR">Studio Outdoor</option>
+            </select>
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('photoSource')?.touched &&
+                     pricingForm.get('photoSource')?.hasError('required')"
+            >
+              Please select photo source.
+            </small>
+
+          </div>
+
+
+          <!-- Pad Price -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Pad Price (₹) <span>*</span>
+            </label>
+
+            <div class="price-input">
+              <span>₹</span>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="padPrice"
+                placeholder="Enter pad price"
+                min="0"
+              />
+            </div>
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('padPrice')?.touched &&
+                     pricingForm.get('padPrice')?.invalid"
+            >
+              Enter a valid pad price.
+            </small>
+
+          </div>
+
+
+          <!-- Regular Sheet Price -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Regular Sheet Price (₹) <span>*</span>
+            </label>
+
+            <div class="price-input">
+              <span>₹</span>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="regularSheetPrice"
+                placeholder="Enter regular sheet price"
+                min="0"
+              />
+            </div>
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('regularSheetPrice')?.touched &&
+                     pricingForm.get('regularSheetPrice')?.invalid"
+            >
+              Enter a valid regular sheet price.
+            </small>
+
+          </div>
+
+
+          <!-- Creation Sheet Price -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Creation Sheet Price (₹) <span>*</span>
+            </label>
+
+            <div class="price-input">
+              <span>₹</span>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="creationSheetPrice"
+                placeholder="Enter creation sheet price"
+                min="0"
+              />
+            </div>
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('creationSheetPrice')?.touched &&
+                     pricingForm.get('creationSheetPrice')?.invalid"
+            >
+              Enter a valid creation sheet price.
+            </small>
+
+          </div>
+
+
+          <!-- Special Sheet Price -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Special Sheet Price (₹) <span>*</span>
+            </label>
+
+            <div class="price-input">
+              <span>₹</span>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="specialSheetPrice"
+                placeholder="Enter special sheet price"
+                min="0"
+              />
+            </div>
+
+            <small
+              class="text-danger"
+              *ngIf="pricingForm.get('specialSheetPrice')?.touched &&
+                     pricingForm.get('specialSheetPrice')?.invalid"
+            >
+              Enter a valid special sheet price.
+            </small>
+
+          </div>
+
+
+          <!-- Description -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Description
+            </label>
+
+            <textarea
+              class="form-control"
+              formControlName="description"
+              rows="2"
+              placeholder="Enter pricing description..."
+            ></textarea>
+
+          </div>
+
+
+          <!-- Active Status -->
+          <div class="active-status-box mb-4">
+
+            <div>
+              <h6>Active Status</h6>
+              <p>Allow this pricing to be used in album billing.</p>
+            </div>
+
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                formControlName="isActive"
+              />
+            </div>
+
+          </div>
+
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="btn btn-clear"
+              (click)="clearForm()"
+              [disabled]="isSubmitting"
+            >
+              Clear
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-save"
+              [disabled]="isSubmitting"
+            >
+              <span
+                class="spinner-border spinner-border-sm me-1"
+                *ngIf="isSubmitting"
+              ></span>
+
+              <i
+                class="bi me-1"
+                [ngClass]="isEditMode ? 'bi-check2-circle' : 'bi-check2'"
+                *ngIf="!isSubmitting"
+              ></i>
+
+              {{
+                isSubmitting
+                  ? 'Please wait...'
+                  : isEditMode
+                    ? 'Update Pricing'
+                    : 'Save Pricing'
+              }}
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -55,6 +55,12 @@ export const STUDIO_OWNER_ROUTES: Routes = [
             .then(m => m.PricingPlan)
       },
       {
+        path: 'albumPrice', 
+        loadComponent: () =>
+          import('./album-pricing/album-pricing')
+            .then(m => m.AlbumPricingComponent)
+      }, 
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'

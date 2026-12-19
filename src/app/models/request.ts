@@ -55,3 +55,13 @@ export interface EventFilters {
   endDate?: string;
 }
 
+export interface AlbumPricingRequest {
+  albumSize: string;
+  photoSource: 'CUSTOMER_PHOTOS' | 'STUDIO_OUTDOOR';
+  padPrice: number;
+  regularSheetPrice: number;
+  creationSheetPrice: number;
+  specialSheetPrice: number;
+  description: string;
+  isActive: boolean;
+}
