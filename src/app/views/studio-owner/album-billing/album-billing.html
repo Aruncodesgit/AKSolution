@@ -260,8 +260,8 @@
       <!-- RIGHT SECTION -->
       <div class="billing-sidebar">
 
-        <div class="summary-card">
-
+        <div class="summary-card" >
+          <ng-container *ngIf="!isBillSuccessFull">
           <div class="summary-heading">
             <div>
               <h6>Bill Summary</h6>
@@ -449,9 +449,44 @@
             <i class="bi bi-shield-check"></i>
             Album order details will be saved securely.
           </div>
+          </ng-container>
 
+          <ng-container *ngIf="isBillSuccessFull && billNumber">
+          <div class="booking-success">
+              <div class="success-inner">
+
+                <!-- Success Animation -->
+                <div class="success-icon-wrapper">
+                  <div class="success-icon-circle">
+                    <svg viewBox="0 0 52 52" class="success-check">
+                      <path class="check-path" fill="none" d="M14 27 L22 35 L39 17" />
+                    </svg>
+                  </div>
+                  <div class="success-glow"></div>
+                </div>
+
+                <!-- Success Content -->
+                <div class="success-content">
+
+                  <span class="success-label">
+                    <i class="bi bi-check-circle-fill"></i>
+                    SUCCESSFULLY COMPLETED
+                  </span>
+
+                  <h4>{{ billNumber }}</h4>
+
+                  <p class="success-message">
+                    {{ successMessage }}
+                  </p>
+
+                </div>
+
+
+              </div>
+            </div>
+        </ng-container>
         </div>
-
+        
       </div>
 
     </div>

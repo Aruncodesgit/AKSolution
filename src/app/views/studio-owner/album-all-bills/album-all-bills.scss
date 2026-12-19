@@ -1282,3 +1282,119 @@
     cursor: not-allowed;
   }
 }
+
+
+/* Update Status Button */
+.action-btn.status-edit {
+  background: #eaf4ff;
+  color: #3978bd;
+
+  &:hover {
+    background: #3978bd;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+/* Current Status */
+.current-status-box {
+  background: #f8f6fc;
+  border: 1px solid #ece5f5;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+
+  span {
+    display: block;
+    font-size: 11px;
+    color: #898493;
+    margin-bottom: 7px;
+  }
+
+  strong {
+    color: #7548b4;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+/* Status Options */
+.status-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e9e6ee;
+  border-radius: 9px;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  input {
+    display: none;
+  }
+
+  .status-radio {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    border: 1.5px solid #c9c4d0;
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .status-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      color: #393549;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    small {
+      color: #9692a0;
+      font-size: 10px;
+    }
+  }
+
+  &:hover {
+    border-color: #b99cdb;
+    background: #fcfaff;
+  }
+
+  &.selected {
+    border-color: #8050bc;
+    background: #f6f0ff;
+
+    .status-radio {
+      border-color: #8050bc;
+
+      &::after {
+        content: '';
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        background: #8050bc;
+        border-radius: 50%;
+        top: 3px;
+        left: 3px;
+      }
+    }
+
+    .status-option-content strong {
+      color: #7548b4;
+    }
+  }
+}

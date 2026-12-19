@@ -179,6 +179,14 @@
   <i class="bi bi-pencil-square"></i>
 </button>
 
+<button
+  type="button"
+  class="action-btn status-edit"
+  title="Update Order Status"
+  [disabled]="item.orderStatus === 'CANCELLED'"
+  (click)="openStatusDialog(item)">
+  <i class="bi bi-arrow-repeat"></i>
+</button>
                   <button type="button" class="action-btn print"
                     title="Print"
                     (click)="printOrder(item._id)">
@@ -642,3 +650,113 @@
     </form>
   </div>
 </div>
+
+
+
+
+<!-- ================================================= -->
+<!-- UPDATE ORDER STATUS DIALOG -->
+<!-- ================================================= -->
+
+<div class="dialog-backdrop"
+  *ngIf="activeDialog === 'STATUS'"
+  (click)="closeDialog()">
+
+  <div class="payment-dialog status-dialog"
+    (click)="$event.stopPropagation()">
+
+    <div class="dialog-header">
+      <div>
+        <h5>Update Order Status</h5>
+        <p>Change the current progress of this album order</p>
+      </div>
+
+      <button type="button" class="dialog-close"
+        (click)="closeDialog()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form [formGroup]="statusForm" (ngSubmit)="submitOrderStatus()">
+
+      <div class="dialog-body">
+
+        <!-- Order Information -->
+        <div class="dialog-order-info">
+          <div>
+            <span>Order Number</span>
+            <strong>{{ dialogOrder?.albumNumber }}</strong>
+          </div>
+
+          <div>
+            <span>Customer</span>
+            <strong>{{ dialogOrder?.customerName }}</strong>
+          </div>
+        </div>
+
+        <!-- Current Status -->
+        <div class="current-status-box">
+          <span>Current Order Status</span>
+
+          <strong>
+            {{ dialogOrder?.orderStatus?.replaceAll('_', ' ') }}
+          </strong>
+        </div>
+
+        <!-- New Status -->
+        <div class="dialog-field">
+          <label>Select New Status <span>*</span></label>
+
+          <div class="status-options">
+
+            <label class="status-option"
+              *ngFor="let status of orderStatusOptions"
+              [class.selected]="statusForm.get('orderStatus')?.value === status.value">
+
+              <input
+                type="radio"
+                formControlName="orderStatus"
+                [value]="status.value">
+
+              <span class="status-radio"></span>
+
+              <span class="status-option-content">
+                <strong>{{ status.label }}</strong>
+                <small>{{ status.description }}</small>
+              </span>
+
+            </label>
+
+          </div>
+        </div>
+
+        <div class="dialog-error" *ngIf="dialogError">
+          {{ dialogError }}
+        </div>
+
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button"
+          class="btn-dialog-cancel"
+          (click)="closeDialog()">
+          Cancel
+        </button>
+
+        <button type="submit"
+          class="btn-dialog-save"
+          [disabled]="isSubmitting ||
+            statusForm.invalid ||
+            statusForm.get('orderStatus')?.value === dialogOrder?.orderStatus">
+
+          <i class="bi bi-check-circle"></i>
+
+          {{ isSubmitting ? 'Updating...' : 'Update Status' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+

@@ -1,6 +1,6 @@
 
 import { CommonModule, Location } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -46,7 +46,9 @@ albumSizes: AlbumPricingList[] = [];
 
   successMessage = '';
   errorMessage = '';
-
+   isBillSuccessFull = false;
+   billNumber:any;
+    private cdr = inject(ChangeDetectorRef);
   ngOnInit(): void {
     this.initializeForm();
     this.getPricing();
@@ -253,14 +255,17 @@ albumSizes: AlbumPricingList[] = [];
       next: (response) => {
 
         this.isSubmitting = false;
-
+       
         if (response.success) {
-
+           this.isBillSuccessFull = true;
           this.successMessage =
             response.message || 'Album order created successfully.';
-
+           this.billNumber = response.data.albumNumber;
           console.log('Album Order Created:', response.data);
-
+          setTimeout(() => {
+            this.isBillSuccessFull = false; 
+            this.cdr.detectChanges()
+          }, 3000);
            this.albumBillingForm.reset({
 
   customerName: '',

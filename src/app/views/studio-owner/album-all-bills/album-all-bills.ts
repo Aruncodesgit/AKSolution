@@ -54,7 +54,7 @@ export class AlbumAllBills implements OnInit {
   detailError = '';
 
   // Dialog
-  activeDialog: 'PAYMENT' | 'SHEETS' | null = null;
+  activeDialog: 'PAYMENT' | 'SHEETS' | 'STATUS' | null = null;
   dialogOrder: any = null;
   isSubmitting = false;
   dialogError = '';
@@ -62,14 +62,56 @@ export class AlbumAllBills implements OnInit {
   // Forms
   paymentForm!: FormGroup;
   sheetsForm!: FormGroup;
-
+  statusForm!: FormGroup;
   ngOnInit(): void {
     this.initializeForms();
     this.getOrders();
   }
+ 
 
+orderStatusOptions = [
+  {
+    value: 'ORDERED',
+    label: 'Ordered',
+    description: 'Album order has been received'
+  },
+  {
+    value: 'DESIGNING',
+    label: 'Designing',
+    description: 'Album design is currently in progress'
+  },
+  {
+    value: 'DESIGN_COMPLETED',
+    label: 'Design Completed',
+    description: 'Album design work is completed'
+  },
+  {
+    value: 'APPROVED',
+    label: 'Approved',
+    description: 'Customer has approved the album'
+  },
+  {
+    value: 'PRINTING',
+    label: 'Printing',
+    description: 'Album has been sent for printing'
+  },
+  {
+    value: 'DELIVERED',
+    label: 'Delivered',
+    description: 'Album has been delivered to customer'
+  },
+  {
+    value: 'CANCELLED',
+    label: 'Cancelled',
+    description: 'Album order has been cancelled'
+  }
+];
   // Initialize Forms
   initializeForms(): void {
+
+    this.statusForm = this.fb.group({
+  orderStatus: ['', Validators.required]
+});
 
     this.paymentForm = this.fb.group({
       amount: ['', [
@@ -640,6 +682,83 @@ export class AlbumAllBills implements OnInit {
     });
 
   }
+
+  // Open Update Status Dialog
+openStatusDialog(order: any): void {
+
+  this.dialogOrder = order;
+  this.activeDialog = 'STATUS';
+  this.dialogError = '';
+  this.isSubmitting = false;
+
+  this.statusForm.reset({
+    orderStatus: order.orderStatus
+  });
+
+}
+
+// Submit Order Status
+submitOrderStatus(): void {
+
+  this.dialogError = '';
+
+  if (this.statusForm.invalid) {
+    this.statusForm.markAllAsTouched();
+    return;
+  }
+
+  const orderStatus = this.statusForm.get('orderStatus')?.value;
+
+  if (orderStatus === this.dialogOrder?.orderStatus) {
+    this.dialogError = 'Please select a different order status.';
+    return;
+  }
+
+  const orderId = this.dialogOrder._id;
+
+  const requestData = {
+    orderStatus
+  };
+
+  this.isSubmitting = true;
+
+  this.albumBillingService.updateOrderStatus(
+    orderId,
+    requestData
+  ).subscribe({
+
+    next: (response) => {
+
+      if (response?.success === false) {
+        this.dialogError =
+          response.message || 'Unable to update order status.';
+        this.isSubmitting = false;
+        return;
+      }
+
+      this.isSubmitting = false;
+      this.closeDialog();
+
+      this.refreshOrderData(orderId);
+
+    },
+
+    error: (error) => {
+
+      console.error('Update Order Status Error:', error);
+
+      this.isSubmitting = false;
+
+      this.dialogError =
+        error.error?.message || 'Unable to update order status.';
+
+      this.cdr.detectChanges();
+
+    }
+
+  });
+
+}
 
   backToBills(): void {
     this.location.back();
