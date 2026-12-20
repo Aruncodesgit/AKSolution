@@ -1,61 +1,104 @@
 
 <div class="cash-management-page">
 
-  <!-- Header -->
-  <div class="page-header d-flex justify-content-between align-items-center">
+  <!-- Page Header -->
+  <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
       <h4>Cash Management</h4>
-      <p>Manage your studio cash, bank balance and transactions.</p>
+      <p>Manage your studio cash transactions and withdrawals.</p>
     </div>
 
-    <button class="btn btn-light border" (click)="refreshData()">
-      <i class="bi bi-arrow-clockwise me-2"></i> Refresh
-    </button>
+    <div class="header-actions d-flex gap-2">
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#openingBalanceModal">
+
+        <i class="bi bi-wallet2 me-2"></i>
+        Opening Balance
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary new-transaction-btn"
+        data-bs-toggle="modal"
+        data-bs-target="#transactionModal">
+
+        <i class="bi bi-plus-lg me-2"></i>
+        New Transaction
+      </button>
+    </div>
   </div>
- 
 
-  <div class="row g-4">
 
-    <!-- Left Section -->
-    <div class="col-lg-7">
+  <!-- ================================= -->
+  <!-- TRANSACTION MODAL -->
+  <!-- ================================= -->
 
-      <!-- New Transaction -->
-      <div class="content-card">
+  <div
+    class="modal fade"
+    id="transactionModal"
+    tabindex="-1"
+    aria-labelledby="transactionModalLabel"
+    aria-hidden="true">
 
-        <div class="section-heading">
-          <div class="heading-icon">
-            <i class="bi bi-arrow-left-right"></i>
-          </div>
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content custom-modal">
+
+        <div class="modal-header">
+
           <div>
-            <h6>New Transaction</h6>
-            <small>Record cash and bank movements</small>
+            <h5 class="modal-title" id="transactionModalLabel">
+              Add New Transaction
+            </h5>
+            <small>Enter the cash transaction details below.</small>
           </div>
+
+          <button
+            type="button"
+            class="btn-close-custom"
+            data-bs-dismiss="modal"
+            aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+          </button>
+
         </div>
 
-        <form (ngSubmit)="saveTransaction()" #transactionFormRef="ngForm">
+        <form
+          (ngSubmit)="saveTransaction()"
+          #transactionFormRef="ngForm">
 
-          <div class="row g-3">
+          <div class="modal-body">
 
-            <div class="col-md-6">
-              <label class="form-label">Transaction Type <span>*</span></label>
-              <select class="form-select"
+            <div class="mb-3">
+              <label class="form-label">
+                Transaction Type <span>*</span>
+              </label>
+
+              <select
+                class="form-select"
                 name="transactionType"
                 [(ngModel)]="transactionForm.transactionType"
                 (ngModelChange)="onTransactionTypeChange()"
                 required>
 
                 <option value="">Select transaction</option>
-                <option value="CASH_TO_BANK">Cash to Bank</option>
-                <option value="BANK_TO_CASH">Bank to Cash</option>
                 <option value="OWNER_WITHDRAWAL">Owner Withdrawal</option>
                 <option value="CASH_ADJUSTMENT">Cash Adjustment</option>
-                <option value="BANK_ADJUSTMENT">Bank Adjustment</option>
+
               </select>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Amount (₹) <span>*</span></label>
-              <input type="number"
+
+            <div class="mb-3">
+              <label class="form-label">
+                Amount (₹) <span>*</span>
+              </label>
+
+              <input
+                type="number"
                 class="form-control"
                 name="amount"
                 [(ngModel)]="transactionForm.amount"
@@ -65,130 +108,137 @@
                 required>
             </div>
 
-            <div class="col-md-6"
-              *ngIf="transactionForm.transactionType === 'CASH_TO_BANK' ||
-                     transactionForm.transactionType === 'BANK_TO_CASH'">
 
-              <label class="form-label">From Account</label>
-              <input class="form-control"
-                [value]="transactionForm.transactionType === 'CASH_TO_BANK' ? 'Cash' : 'Bank'"
-                readonly>
-            </div>
+            <div
+              class="mb-3"
+              *ngIf="transactionForm.transactionType === 'CASH_ADJUSTMENT'">
 
-            <div class="col-md-6"
-              *ngIf="transactionForm.transactionType === 'CASH_TO_BANK' ||
-                     transactionForm.transactionType === 'BANK_TO_CASH'">
+              <label class="form-label">
+                Adjustment Type <span>*</span>
+              </label>
 
-              <label class="form-label">To Account</label>
-              <input class="form-control"
-                [value]="transactionForm.transactionType === 'CASH_TO_BANK' ? 'Bank' : 'Cash'"
-                readonly>
-            </div>
-
-            <div class="col-md-6"
-              *ngIf="transactionForm.transactionType === 'OWNER_WITHDRAWAL'">
-
-              <label class="form-label">Withdrawal From</label>
-              <input class="form-control" value="Cash" readonly>
-            </div>
-
-            <div class="col-md-6"
-              *ngIf="transactionForm.transactionType === 'CASH_ADJUSTMENT' ||
-                     transactionForm.transactionType === 'BANK_ADJUSTMENT'">
-
-              <label class="form-label">Account</label>
-              <input class="form-control"
-                [value]="transactionForm.transactionType === 'CASH_ADJUSTMENT' ? 'Cash' : 'Bank'"
-                readonly>
-            </div>
-
-            <div class="col-md-6"
-              *ngIf="transactionForm.transactionType === 'CASH_ADJUSTMENT' ||
-                     transactionForm.transactionType === 'BANK_ADJUSTMENT'">
-
-              <label class="form-label">Adjustment Type <span>*</span></label>
-              <select class="form-select"
+              <select
+                class="form-select"
                 name="adjustmentType"
                 [(ngModel)]="transactionForm.adjustmentType"
                 required>
+
                 <option value="">Select adjustment</option>
                 <option value="INCREASE">Increase</option>
                 <option value="DECREASE">Decrease</option>
+
               </select>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Transaction Date <span>*</span></label>
-              <input type="date"
+
+            <div class="mb-3">
+              <label class="form-label">
+                Transaction Date <span>*</span>
+              </label>
+
+              <input
+                type="date"
                 class="form-control"
                 name="transactionDate"
                 [(ngModel)]="transactionForm.transactionDate"
                 required>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Bank Name</label>
-              <input type="text"
-                class="form-control"
-                name="bankName"
-                [(ngModel)]="transactionForm.bankName"
-                placeholder="Enter bank name">
-            </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Account Number</label>
-              <input type="text"
-                class="form-control"
-                name="accountNumber"
-                [(ngModel)]="transactionForm.accountNumber"
-                placeholder="Enter account number">
-            </div>
+            <div class="mb-2">
+              <label class="form-label">Description</label>
 
-            <div class="col-12">
-              <label class="form-label">Description / Notes</label>
-              <textarea class="form-control"
+              <textarea
+                class="form-control"
                 rows="3"
                 name="description"
                 [(ngModel)]="transactionForm.description"
-                placeholder="Enter transaction details..."></textarea>
-            </div>
-
-            <div class="col-12">
-              <button type="submit"
-                class="btn btn-primary save-btn"
-                [disabled]="saving || transactionFormRef.invalid">
-
-                <span *ngIf="saving"
-                  class="spinner-border spinner-border-sm me-2"></span>
-
-                <i *ngIf="!saving" class="bi bi-check-circle me-2"></i>
-
-                {{ saving ? 'Saving...' : 'Save Transaction' }}
-              </button>
+                placeholder="Add any additional details...">
+              </textarea>
             </div>
 
           </div>
+
+
+          <div class="modal-footer">
+
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-save"
+              [disabled]="saving || transactionFormRef.invalid">
+
+              <span
+                *ngIf="saving"
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              <i
+                *ngIf="!saving"
+                class="bi bi-check-lg me-2">
+              </i>
+
+              {{ saving ? 'Saving...' : 'Save Transaction' }}
+
+            </button>
+
+          </div>
+
         </form>
+
       </div>
+    </div>
+  </div>
 
-      <!-- Opening Balance -->
-      <div class="content-card mt-4">
 
-        <div class="section-heading">
-          <div class="heading-icon">
-            <i class="bi bi-wallet"></i>
-          </div>
+  <!-- ================================= -->
+  <!-- OPENING BALANCE MODAL -->
+  <!-- ================================= -->
+
+  <div
+    class="modal fade"
+    id="openingBalanceModal"
+    tabindex="-1"
+    aria-labelledby="openingBalanceModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content custom-modal">
+
+        <div class="modal-header">
+
           <div>
-            <h6>Opening Balance</h6>
-            <small>Set your initial cash or bank balance</small>
+            <h5 class="modal-title" id="openingBalanceModalLabel">
+              Set Opening Balance
+            </h5>
+            <small>Enter your initial studio cash balance.</small>
           </div>
+
+          <button
+            type="button"
+            class="btn-close-custom"
+            data-bs-dismiss="modal"
+            aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+          </button>
+
         </div>
 
-        <form (ngSubmit)="saveOpeningBalance()" #openingFormRef="ngForm">
 
-          <div class="row g-3">
+        <form
+          (ngSubmit)="saveOpeningBalance()"
+          #openingFormRef="ngForm">
 
-            <div class="col-md-6">
+          <div class="modal-body">
+
+           <div class="mb-3">
               <label class="form-label">Account Type <span>*</span></label>
               <select class="form-select"
                 name="accountType"
@@ -200,9 +250,14 @@
               </select>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Opening Amount (₹) <span>*</span></label>
-              <input type="number"
+
+            <div class="mb-3">
+              <label class="form-label">
+                Opening Amount (₹) <span>*</span>
+              </label>
+
+              <input
+                type="number"
                 class="form-control"
                 name="openingAmount"
                 [(ngModel)]="openingForm.amount"
@@ -212,135 +267,227 @@
                 required>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label">Transaction Date <span>*</span></label>
-              <input type="date"
+
+            <div class="mb-3">
+              <label class="form-label">
+                Transaction Date <span>*</span>
+              </label>
+
+              <input
+                type="date"
                 class="form-control"
                 name="openingDate"
                 [(ngModel)]="openingForm.transactionDate"
                 required>
             </div>
 
-            <div class="col-md-6"
-              *ngIf="openingForm.accountType === 'BANK'">
-              <label class="form-label">Bank Name</label>
-              <input type="text"
-                class="form-control"
-                name="openingBankName"
-                [(ngModel)]="openingForm.bankName"
-                placeholder="Enter bank name">
-            </div>
 
-            <div class="col-md-6"
-              *ngIf="openingForm.accountType === 'BANK'">
-              <label class="form-label">Account Number</label>
-              <input type="text"
-                class="form-control"
-                name="openingAccountNumber"
-                [(ngModel)]="openingForm.accountNumber"
-                placeholder="Enter account number">
-            </div>
-
-            <div class="col-12">
+            <div class="mb-2">
               <label class="form-label">Description</label>
-              <textarea class="form-control"
-                rows="2"
+
+              <textarea
+                class="form-control"
+                rows="3"
                 name="openingDescription"
                 [(ngModel)]="openingForm.description"
-                placeholder="Enter notes..."></textarea>
-            </div>
-
-            <div class="col-12">
-              <button type="submit"
-                class="btn btn-outline-primary"
-                [disabled]="savingOpening || openingFormRef.invalid">
-
-                <span *ngIf="savingOpening"
-                  class="spinner-border spinner-border-sm me-2"></span>
-
-                <i *ngIf="!savingOpening" class="bi bi-plus-circle me-2"></i>
-
-                {{ savingOpening ? 'Saving...' : 'Save Opening Balance' }}
-              </button>
+                placeholder="Add any additional details...">
+              </textarea>
             </div>
 
           </div>
+
+
+          <div class="modal-footer">
+
+            <button
+              type="button"
+              class="btn btn-cancel"
+              data-bs-dismiss="modal">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-save"
+              [disabled]="savingOpening || openingFormRef.invalid">
+
+              <span
+                *ngIf="savingOpening"
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              <i
+                *ngIf="!savingOpening"
+                class="bi bi-check-lg me-2">
+              </i>
+
+              {{ savingOpening ? 'Saving...' : 'Save Opening Balance' }}
+
+            </button>
+
+          </div>
+
         </form>
+
       </div>
+    </div>
+  </div>
+
+
+  <!-- ================================= -->
+  <!-- TRANSACTION HISTORY TABLE -->
+  <!-- ================================= -->
+
+  <div class="content-card transaction-table-card">
+
+    <div class="table-heading"> 
+
+      <button
+        type="button"
+        class="btn btn-light refresh-btn"
+        (click)="refreshData()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+        Refresh
+      </button>
 
     </div>
 
-    <!-- Right Section -->
-    <div class="col-lg-5">
 
-      <!-- Transaction History -->
-      <div class="content-card">
+    <div class="table-responsive">
 
-        <div class="section-heading">
-          <div class="heading-icon">
-            <i class="bi bi-clock-history"></i>
-          </div>
-          <div>
-            <h6>Recent Transactions</h6>
-            <small>Latest cash and bank movements</small>
-          </div>
-        </div>
+      <table class="table transaction-table align-middle">
 
-        <div *ngIf="transactions.length === 0"
-          class="empty-state">
-          <i class="bi bi-inbox"></i>
-          <p>No transactions found.</p>
-        </div>
+        <thead>
+          <tr>
+            <th>TRANSACTION</th>
+            <th>TRANSACTION DATE</th>
+            <th>DESCRIPTION</th>
+            <th>ACCOUNT</th>
+            <th class="text-end">AMOUNT</th>
+          </tr>
+        </thead>
 
-        <div class="transaction-list">
+        <tbody>
 
-          <div class="transaction-item"
-            *ngFor="let item of transactions">
+          <tr *ngFor="let item of transactions">
 
-            <div class="transaction-icon">
-              <i [class]="'bi ' + getTransactionIcon(item.transactionType)"></i>
-            </div>
+            <td>
+              <div class="transaction-name">
 
-            <div class="transaction-info">
-              <h6>{{ getTransactionLabel(item.transactionType) }}</h6>
-              <small>{{ formatDate(item.transactionDate) }}</small>
-            </div>
+                <div class="transaction-icon">
+                  <i [class]="'bi ' + getTransactionIcon(item.transactionType)"></i>
+                </div>
 
-            <div class="transaction-amount">
-              <strong>{{ formatCurrency(item.amount) }}</strong>
-              <small>
-                {{ item.accountType || item.fromAccount || 'Transaction' }}
-              </small>
-            </div>
+                <div>
+                  <strong>{{ getTransactionLabel(item.transactionType) }}</strong>
 
-          </div>
+                  <small *ngIf="item.adjustmentType">
+                    {{ item.adjustmentType }}
+                  </small>
+                </div>
 
-        </div>
+              </div>
+            </td>
 
-        <div class="pagination-area"
-          *ngIf="totalPages > 1">
+            <td>
+              <span class="date-text">
+                {{ formatDate(item.transactionDate) }}
+              </span>
+            </td>
 
-          <button class="btn btn-light btn-sm"
-            [disabled]="currentPage === 1"
-            (click)="changePage(currentPage - 1)">
-            Previous
-          </button>
+            <td>
+              <span class="description-text">
+                {{ item.description || '-' }}
+              </span>
+            </td>
 
-          <span>Page {{ currentPage }} of {{ totalPages }}</span>
+            <td>
+              <span class="account-badge">
+                <i class="bi bi-wallet2 me-1"></i>
+                CASH
+              </span>
+            </td>
 
-          <button class="btn btn-light btn-sm"
-            [disabled]="currentPage === totalPages"
-            (click)="changePage(currentPage + 1)">
-            Next
-          </button>
+            <td class="text-end">
+              <strong class="transaction-amount">
+                {{ formatCurrency(item.amount) }}
+              </strong>
+            </td>
 
-        </div>
+          </tr>
 
-        <small class="total-records">
-          {{ totalTransactions }} total transactions
-        </small>
 
-      </div>
+          <tr *ngIf="transactions.length === 0">
+
+            <td colspan="5">
+
+              <div class="empty-state">
+
+                <div class="empty-icon">
+                  <i class="bi bi-receipt"></i>
+                </div>
+
+                <h6>No transactions found</h6>
+                <p>Your cash transactions will appear here.</p>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="table-footer">
+
+      <div class="showing-info">
+        Showing
+        <strong>
+          {{ totalTransactions === 0 ? 0 : (currentPage - 1) * 10 + 1 }}
+        </strong>
+        -
+        <strong>
+          {{ currentPage * 10 > totalTransactions ? totalTransactions : currentPage * 10 }}
+        </strong>
+        of
+        <strong>{{ totalTransactions }}</strong>
+        transactions
+      </div> 
+
+
+
+      <div class="pagination">
+
+    <button
+      type="button"
+      class="pagination-btn"
+      [disabled]="currentPage === 1"
+      (click)="changePage(currentPage - 1)">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pagination-btn active">
+      {{ currentPage }}
+    </button>
+
+    <button
+      type="button"
+      class="pagination-btn"
+      [disabled]="currentPage === totalPages || totalPages === 0"
+      (click)="changePage(currentPage + 1)">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+  </div>
 
     </div>
 

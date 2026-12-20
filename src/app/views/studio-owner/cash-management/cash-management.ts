@@ -14,7 +14,7 @@ import {
 import {
   CashManagementTransaction,
   CashSummary
-} from '../../../models/response/cash-management-response.model';
+} from '../../../models/response/cash-management-response.model'; 
 import { CashManagementService } from '../../../core/services/cashManagement.service';
 
 @Component({
@@ -41,13 +41,9 @@ export class CashManagement implements OnInit {
   transactionForm = {
     transactionType: '' as CashTransactionType | '',
     amount: 0,
-    transactionDate: this.getTodayDate(),
-    fromAccount: '' as CashAccountType | '',
-    toAccount: '' as CashAccountType | '',
+    transactionDate: this.getTodayDate(), 
     accountType: '' as CashAccountType | '',
-    adjustmentType: '' as 'INCREASE' | 'DECREASE' | '',
-    bankName: '',
-    accountNumber: '',
+    adjustmentType: '' as 'INCREASE' | 'DECREASE' | '', 
     description: ''
   };
 
@@ -55,9 +51,7 @@ export class CashManagement implements OnInit {
   openingForm = {
     accountType: '' as CashAccountType | '',
     amount: 0,
-    transactionDate: this.getTodayDate(),
-    bankName: '',
-    accountNumber: '',
+    transactionDate: this.getTodayDate(), 
     description: ''
   };
 
@@ -114,13 +108,9 @@ export class CashManagement implements OnInit {
 
   // Transaction type selection
   onTransactionTypeChange(): void {
-
-    this.transactionForm.fromAccount = '';
-    this.transactionForm.toAccount = '';
+ 
     this.transactionForm.accountType = '';
-    this.transactionForm.adjustmentType = '';
-    this.transactionForm.bankName = '';
-    this.transactionForm.accountNumber = '';
+    this.transactionForm.adjustmentType = ''; 
   }
 
   // Save cash transaction
@@ -145,16 +135,7 @@ export class CashManagement implements OnInit {
       description: this.transactionForm.description.trim() || undefined
     };
 
-    if (type === 'CASH_TO_BANK') {
-      request.fromAccount = 'CASH';
-      request.toAccount = 'BANK';
-    }
-
-    if (type === 'BANK_TO_CASH') {
-      request.fromAccount = 'BANK';
-      request.toAccount = 'CASH';
-    }
-
+   
     if (type === 'OWNER_WITHDRAWAL') {
       request.accountType = 'CASH';
     }
@@ -163,29 +144,7 @@ export class CashManagement implements OnInit {
       request.accountType = 'CASH';
       request.adjustmentType =
         this.transactionForm.adjustmentType as 'INCREASE' | 'DECREASE';
-    }
-
-    if (type === 'BANK_ADJUSTMENT') {
-      request.accountType = 'BANK';
-      request.adjustmentType =
-        this.transactionForm.adjustmentType as 'INCREASE' | 'DECREASE';
-    }
-
-    if (this.transactionForm.bankName.trim()) {
-      request.bankName = this.transactionForm.bankName.trim();
-    }
-
-    if (this.transactionForm.accountNumber.trim()) {
-      request.accountNumber = this.transactionForm.accountNumber.trim();
-    }
-
-    if (
-      (type === 'CASH_ADJUSTMENT' || type === 'BANK_ADJUSTMENT') &&
-      !request.adjustmentType
-    ) {
-      alert('Please select adjustment type.');
-      return;
-    }
+    } 
 
     this.saving = true;
 
@@ -231,9 +190,7 @@ export class CashManagement implements OnInit {
     const request: OpeningBalanceRequest = {
       accountType: this.openingForm.accountType,
       amount: Number(this.openingForm.amount),
-      transactionDate: this.openingForm.transactionDate,
-      bankName: this.openingForm.bankName.trim() || undefined,
-      accountNumber: this.openingForm.accountNumber.trim() || undefined,
+      transactionDate: this.openingForm.transactionDate, 
       description: this.openingForm.description.trim() || undefined
     };
 
@@ -272,13 +229,9 @@ export class CashManagement implements OnInit {
     this.transactionForm = {
       transactionType: '',
       amount: 0,
-      transactionDate: this.getTodayDate(),
-      fromAccount: '',
-      toAccount: '',
+      transactionDate: this.getTodayDate(), 
       accountType: '',
-      adjustmentType: '',
-      bankName: '',
-      accountNumber: '',
+      adjustmentType: '', 
       description: ''
     };
   }
@@ -289,9 +242,7 @@ export class CashManagement implements OnInit {
     this.openingForm = {
       accountType: '',
       amount: 0,
-      transactionDate: this.getTodayDate(),
-      bankName: '',
-      accountNumber: '',
+      transactionDate: this.getTodayDate(), 
       description: ''
     };
   }
@@ -304,13 +255,9 @@ export class CashManagement implements OnInit {
   // Transaction display label
   getTransactionLabel(type: CashTransactionType): string {
 
-    const labels: Record<CashTransactionType, string> = {
-      OPENING_BALANCE: 'Opening Balance',
-      CASH_TO_BANK: 'Cash to Bank',
-      BANK_TO_CASH: 'Bank to Cash',
+    const labels: Record<CashTransactionType, string> = { 
       OWNER_WITHDRAWAL: 'Owner Withdrawal',
-      CASH_ADJUSTMENT: 'Cash Adjustment',
-      BANK_ADJUSTMENT: 'Bank Adjustment'
+      CASH_ADJUSTMENT: 'Cash Adjustment', 
     };
 
     return labels[type] || type;
@@ -319,13 +266,9 @@ export class CashManagement implements OnInit {
   // Transaction icon
   getTransactionIcon(type: CashTransactionType): string {
 
-    const icons: Record<CashTransactionType, string> = {
-      OPENING_BALANCE: 'bi-wallet',
-      CASH_TO_BANK: 'bi-arrow-up-right',
-      BANK_TO_CASH: 'bi-arrow-down-left',
+    const icons: Record<CashTransactionType, string> = { 
       OWNER_WITHDRAWAL: 'bi-person-dash',
-      CASH_ADJUSTMENT: 'bi-cash-coin',
-      BANK_ADJUSTMENT: 'bi-bank'
+      CASH_ADJUSTMENT: 'bi-cash-coin', 
     };
 
     return icons[type] || 'bi-arrow-left-right';

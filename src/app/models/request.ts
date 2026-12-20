@@ -73,13 +73,9 @@ export interface AlbumPricingRequest {
 
 export type CashAccountType = 'CASH' | 'BANK';
 
-export type CashTransactionType =
-  | 'OPENING_BALANCE'
-  | 'CASH_TO_BANK'
-  | 'BANK_TO_CASH'
+export type CashTransactionType = 
   | 'OWNER_WITHDRAWAL'
-  | 'CASH_ADJUSTMENT'
-  | 'BANK_ADJUSTMENT';
+  | 'CASH_ADJUSTMENT' 
 
 export interface OpeningBalanceRequest {
   accountType: CashAccountType;
