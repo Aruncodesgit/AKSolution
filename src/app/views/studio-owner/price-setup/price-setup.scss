@@ -1,24 +1,27 @@
 
-.pricing-page {
-  padding:0px 24px;
+.pricing-page { 
   min-height: 100%;
   background: #f8f7fb;
 
   .page-header {
-    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
 
-    h3 {
-      font-size: 23px;
-      font-weight: 700;
-      color: #292536;
-      margin: 0 0 5px;
+    h4 {
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      font-size: 13px;
-      color: #5d5868;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
   }
 
   .pricing-card,

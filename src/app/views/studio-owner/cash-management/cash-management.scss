@@ -1,23 +1,27 @@
-.cash-management-page {
-  padding: 0 24px;
+.cash-management-page { 
   background: #f7f7fb;
   min-height: 100vh;
   color: #292b42;
 
-  .page-header {
-    margin-bottom: 25px;
+   .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 5px;
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      color: #9293a3;
-      font-size: 13px;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
   }
 
   .header-actions {

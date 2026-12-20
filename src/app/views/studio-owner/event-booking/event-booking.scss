@@ -1,29 +1,28 @@
 
-.event-booking-page {
-  padding: 0px 24px;
+.event-booking-page { 
   background: #f8f7fb;
   min-height: 100%;
 
   // Header
-  .page-header {
+   .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 22px;
+      font-size: 17px;
       font-weight: 750;
-      color: #302a40;
-      margin-bottom: 5px;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      color: #55515e;
-      font-size: 12px;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
   }
 
   .add-booking-btn {

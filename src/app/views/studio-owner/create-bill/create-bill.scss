@@ -1,25 +1,25 @@
 
-.create-bill-page {
-  padding: 0px 24px;
+.create-bill-page { 
   background: #f7f7fb;
   min-height: 100%;
 
-  .page-header {
+    .page-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #241b3d;
-      margin-bottom: 5px;
+      font-size: 17px;
+      font-weight: 750;
+      color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      color: #92909e;
-      font-size: 13px;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
     }
 

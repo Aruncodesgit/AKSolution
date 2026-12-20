@@ -1,25 +1,28 @@
 
-.income-ledger-page {
-  padding:0px 24px;
+.income-ledger-page { 
   min-height: 100vh;
   background: #f7f8fc;
   color: #263247;
 
-  .page-header {
-    margin-bottom: 24px;
+   .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #253147;
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      color: #8992a3;
-      font-size: 13px;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
   } 
   // Collection breakdown
 

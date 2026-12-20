@@ -1,24 +1,27 @@
 
-.studio-profile-page {
-  padding:0px 24px;
+.studio-profile-page { 
   background: #f7f8fc;
   min-height: 100%;
 
-  .page-heading {
-    margin-bottom: 22px;
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 21px;
-      font-weight: 700;
-      color: #25243a;
-      margin-bottom: 5px;
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      font-size: 13px;
-      color: #9292a3;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
   }
 
   .profile-card {

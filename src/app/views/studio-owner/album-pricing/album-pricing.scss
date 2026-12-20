@@ -1,22 +1,27 @@
 
-.album-pricing-page {
-  padding: 0px 24px;
+.album-pricing-page {  
   background: #f7f7fb;
   min-height: 100vh;
 
-  .page-header {
+ .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
+
     h4 {
-      font-size: 23px;
-      font-weight: 700;
-      color: #29263d;
-      margin-bottom: 5px;
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      font-size: 13px;
-      color: #777487;
-      margin-bottom: 0;
-    }
+      color: #555556;
+      font-size: 11px;
+      margin: 0;
+    } 
   }
 }
 

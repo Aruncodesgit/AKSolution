@@ -1,5 +1,4 @@
-.album-billing-page {
-  padding: 22px;
+.album-billing-page { 
   background: #f7f7fb;
   min-height: 100%;
 
@@ -7,20 +6,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    gap: 15px;
+    margin-bottom: 10px;
 
     h4 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #29263d;
-      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 750;
+       color: #2e2e2e;
+      margin-bottom:0px;
     }
 
     p {
-      font-size: 13px;
-      color: #92909e;
+      color: #555556;
+      font-size: 11px;
       margin: 0;
-    }
+    } 
 
     .btn-back {
       background: #fff;
