@@ -1,6 +1,6 @@
 
 .income-ledger-page {
-  padding: 22px;
+  padding:0px 24px;
   min-height: 100vh;
   background: #f7f8fc;
   color: #263247;
@@ -20,78 +20,7 @@
       font-size: 13px;
       margin: 0;
     }
-  }
-
-  // Summary cards
-
-  .summary-row {
-    margin-bottom: 22px;
-  }
-
-  .summary-card {
-    background: #fff;
-    border: 1px solid #edf0f5;
-    border-radius: 11px;
-    padding: 19px;
-    height: 100%;
-    box-shadow: 0 3px 12px rgba(35, 45, 65, 0.025);
-
-    .summary-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 17px;
-
-      span {
-        font-size: 12px;
-        color: #7f899a;
-        font-weight: 600;
-      }
-    }
-
-    .summary-icon {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 9px;
-      font-size: 17px;
-    }
-
-    h4 {
-      font-size: 23px;
-      font-weight: 700;
-      color: #28354a;
-      margin-bottom: 6px;
-    }
-
-    small {
-      font-size: 11px;
-      color: #a0a8b5;
-    }
-
-    &.total-card .summary-icon {
-      color: #7656c9;
-      background: #f0eaff;
-    }
-
-    &.cash-card .summary-icon {
-      color: #239968;
-      background: #e7f7ee;
-    }
-
-    &.upi-card .summary-icon {
-      color: #3983c8;
-      background: #eaf3ff;
-    }
-
-    &.transaction-card .summary-icon {
-      color: #d58b3d;
-      background: #fff2e4;
-    }
-  }
-
+  } 
   // Collection breakdown
 
   .collection-breakdown {

@@ -206,32 +206,24 @@
           </span>
         </a>
 
-         <a class="nav-link" routerLink="/studio-owner/cash-manage" routerLinkActive="active">
-          <span class="nav-icon">
-            <i class="bi bi-camera"></i>
-          </span>
-          <span class="nav-text">
-            {{ sideNavigationLabels?.menu?.cashManage }}
-          </span>
-        </a>
-
-         <a class="nav-link" routerLink="/studio-owner/expense"  routerLinkActive="active">
-          <span class="nav-icon">
-            <i class="bi bi-camera"></i>
-          </span>
-          <span class="nav-text">
-            {{ sideNavigationLabels?.menu?.expense }}
-          </span>
-        </a>
-
-        <a class="nav-link" routerLink="/studio-owner/cash-close"  routerLinkActive="active">
-          <span class="nav-icon">
-            <i class="bi bi-camera"></i>
-          </span>
-          <span class="nav-text">
-            {{ sideNavigationLabels?.menu?.cashClosing }}
-          </span>
-        </a>
+         <div class="nav-group">
+          <a class="nav-link" data-bs-toggle="collapse" href="#cashManage" role="button" aria-expanded="true"
+            aria-controls="cashManage">
+            <span class="nav-icon">
+              <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-text"> {{ sideNavigationLabels?.menu?.cashManage }}</span>
+            <i class="bi bi-chevron-right nav-arrow"></i>
+          </a>
+          <div class="collapse" id="cashManage">
+            <div class="submenu">
+              <a routerLink="/studio-owner/cash-manage" routerLinkActive="active" class="submenu-link">{{ sideNavigationLabels?.menu?.addCash
+                }}</a>
+              <a routerLink="/studio-owner/expense" routerLinkActive="active" class="submenu-link"> {{ sideNavigationLabels?.menu?.expense }}</a>
+              <a routerLink="/studio-owner/cash-close" routerLinkActive="active" class="submenu-link"> {{ sideNavigationLabels?.menu?.cashClosing }}</a>
+            </div>
+          </div>
+        </div> 
 
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#galleryMenu" role="button" aria-expanded="true"
@@ -262,9 +254,9 @@
           </a>
           <div class="collapse" id="albumMenu">
             <div class="submenu">
-              <a routerLink="/studio-owner/dashboard" class="submenu-link">{{ sideNavigationLabels?.menu?.albumAdd
+              <a routerLink="/studio-owner/dashboard" routerLinkActive="active" class="submenu-link">{{ sideNavigationLabels?.menu?.albumAdd
                 }}</a>
-              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.albumList}}</a>
+              <a class="submenu-link"> {{ sideNavigationLabels?.menu?.albumList}}</a>
             </div>
           </div>
         </div> 
