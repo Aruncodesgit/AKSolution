@@ -9,7 +9,7 @@ import {
   CreateExpenseRequest,
   ExpenseFilters
 } from '../../../models/request';
-import { Expense, ExpenseSummary } from '../../../models/response/expense.response.model';
+import { Expense  } from '../../../models/response/expense.response.model';
  
 
 @Component({
@@ -23,14 +23,7 @@ export class ExpenseList implements OnInit {
 
   private expenseService = inject(ExpenseService);
   private cdr = inject(ChangeDetectorRef);
-  expenses: Expense[] = [];
-
-  summary: ExpenseSummary = {
-    totalExpenses: 0,
-    cashExpenses: 0,
-    upiExpenses: 0,
-    todayExpenses: 0
-  };
+  expenses: Expense[] = []; 
 
   loading = false;
   summaryLoading = false;
@@ -57,8 +50,7 @@ export class ExpenseList implements OnInit {
 
   expenseForm: CreateExpenseRequest = this.getEmptyForm();
 
-  ngOnInit(): void {
-    this.loadExpenseSummary();
+  ngOnInit(): void { 
     this.loadExpenses();
   }
 
@@ -75,25 +67,7 @@ export class ExpenseList implements OnInit {
   // =====================================
   // LOAD SUMMARY
   // =====================================
-
-  loadExpenseSummary(): void {
-
-    this.summaryLoading = true;
-
-    this.expenseService.getExpenseSummary()
-      .pipe(finalize(() => this.summaryLoading = false))
-      .subscribe({
-        next: (res) => {
-          if (res.success && res.data) {
-            this.summary = res.data;
-            this.cdr.detectChanges()
-          }
-        },
-        error: (error) => {
-          console.error('Expense summary error:', error);
-        }
-      });
-  }
+ 
 
   trackByExpenseId(index: number, expense: Expense): string {
   return expense._id;
@@ -255,8 +229,7 @@ export class ExpenseList implements OnInit {
 
             this.currentPage = 1;
 
-            this.loadExpenses();
-            this.loadExpenseSummary();
+            this.loadExpenses(); 
 
             setTimeout(() => {
               this.successMessage = '';

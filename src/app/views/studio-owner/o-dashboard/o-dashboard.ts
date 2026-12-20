@@ -15,11 +15,20 @@ import { BillingService } from '../../../core/services/billing.service';
 import { SocketService } from '../../../core/services/socket.service';
 
 import { DashboardSummaryResponse } from '../../../models/response/dashboard-summary-response.model';
+import { BaseChartDirective } from 'ng2-charts';
+import {
+  Chart,
+  ChartData,
+  ChartOptions,
+  registerables
+} from 'chart.js';
+
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-o-dashboard',
   standalone: true,
-  imports: [CommonModule, WelcomeNote],
+  imports: [BaseChartDirective, CommonModule, WelcomeNote],
   templateUrl: './o-dashboard.html',
   styleUrl: './o-dashboard.scss'
 })
@@ -37,7 +46,81 @@ export class ODashboard implements OnInit, OnDestroy {
   dashboardSummary: DashboardSummaryResponse['data'] | null = null;
 
   loading = false;
+  
+  public salesChartOptions: ChartOptions<'doughnut'> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '72%',
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        enabled: true
+      }
+    }
+  };
 
+  public collectionExpenseChartData: ChartData<'bar'> = {
+    labels: ['Net Operating', 'Out Standing'],
+    datasets: [
+      {
+        label: 'Amount',
+        data: [0, 0],
+        backgroundColor: [
+          '#6579D5',
+          '#E5AA50'
+        ],
+        borderRadius: 8,
+        borderSkipped: false,
+        barThickness: 45
+      }
+    ]
+  };
+
+  public collectionExpenseChartOptions: ChartOptions<'bar'> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        callbacks: {
+          label: (context) => {
+            return '₹' + Number(context.raw ?? 0).toLocaleString('en-IN');
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: false
+        },
+        border: {
+          display: false
+        }
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: '#EEEEF3'
+        },
+        border: {
+          display: false
+        },
+        ticks: {
+          callback: (value) => {
+            return '₹' + Number(value).toLocaleString('en-IN');
+          }
+        }
+      }
+    }
+  };
+
+  salesChartData: any;
+  isChartVisible: boolean = true;
   // Socket unsubscribe callbacks
   private removeBillCreatedListener?: () => void;
   private removePaymentUpdatedListener?: () => void;
@@ -51,7 +134,7 @@ export class ODashboard implements OnInit, OnDestroy {
   private removeExpenseCreatedListener?: () => void;
   private removeCashTransactionListener?: () => void;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
 
@@ -107,6 +190,104 @@ export class ODashboard implements OnInit, OnDestroy {
       });
   }
 
+  updateSalesChart(): void { 
+    this.salesChartData = {
+      labels: [
+        'Cash',
+        'UPI',
+        'Today'
+      ],
+      datasets: [
+        {
+          data: [
+            this.collectionCash,
+            this.collectionUPI,
+            this.collectionToday
+          ],
+          backgroundColor: [
+            '#6579D5',
+            '#A77BD0',
+            '#E5AA50'
+          ],
+          borderWidth: 0,
+          hoverOffset: 6
+        }
+      ]
+    };
+  }
+
+  updateCollectionExpenseChart(): void {
+
+    this.collectionExpenseChartData = {
+      labels: ['Net Operating', 'Out'],
+      datasets: [
+        {
+          label: 'Amount',
+          data: [
+            this.netOperatingBalance,
+            this.outstandingAmount
+          ],
+          backgroundColor: [
+            '#6579D5',
+            '#E5AA50'
+          ],
+          borderRadius: 8,
+          borderSkipped: false,
+          barThickness: 45
+        }
+      ]
+    };
+  }
+
+
+  public salesTrendChartData: ChartData<'line'> = {
+    labels: ['Cash', 'UPI'],
+    datasets: [
+      {
+        label: 'Sales',
+        data: [this.collectionCash, this.collectionUPI],
+        borderColor: '#8B50C7',
+        backgroundColor: 'rgba(139, 80, 199, 0.12)',
+        pointBackgroundColor: '#8B50C7',
+        pointRadius: 6,
+        tension: 0.4
+      }
+    ]
+  };
+
+  public salesTrendChartOptions: ChartOptions<'line'> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { enabled: true }
+    },
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    }
+  };
+
+  updateSalesTrendChart(): void {
+    this.salesTrendChartData = {
+      labels: ['Cash', 'UPI'],
+      datasets: [
+        {
+          label: 'Sales',
+          data: [this.collectionCash, this.collectionUPI],
+          borderColor: '#8B50C7',
+          backgroundColor: 'rgba(139, 80, 199, 0.12)',
+          pointBackgroundColor: '#8B50C7',
+          pointRadius: 6,
+          tension: 0.4
+        }
+      ]
+    };
+  }
+
+
+
   // =====================================
   // DASHBOARD SUMMARY
   // =====================================
@@ -120,6 +301,9 @@ export class ODashboard implements OnInit, OnDestroy {
 
         if (response.success && response.data) {
           this.dashboardSummary = response.data;
+          this.updateSalesChart();
+          this.updateCollectionExpenseChart();
+          this.updateSalesTrendChart()
           console.log('Dashboard summary:', this.dashboardSummary);
         }
 
@@ -141,6 +325,12 @@ export class ODashboard implements OnInit, OnDestroy {
 
   get collectionTotal(): number {
     return this.dashboardSummary?.collection?.total ?? 0;
+  }
+  get collectionCash(): number {
+    return this.dashboardSummary?.collection?.cash ?? 0;
+  }
+  get collectionUPI(): number {
+    return this.dashboardSummary?.collection?.upi ?? 0;
   }
 
   get collectionToday(): number {

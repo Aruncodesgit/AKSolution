@@ -45,60 +45,7 @@
     color: #fff;
   }
 }
-
-// SUMMARY CARDS
-.summary-section {
-  margin-bottom: 25px;
-}
-
-.summary-card {
-  background: #fff;
-  border: 1px solid #eceef4;
-  border-radius: 12px;
-  padding: 20px;
-  height: 100%;
-  transition: 0.2s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(35, 40, 70, 0.06);
-  }
-
-  .summary-top {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 17px;
-  }
-
-  .summary-icon {
-    width: 39px;
-    height: 39px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  .summary-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: #777f92;
-  }
-
-  h3 {
-    font-size: 23px;
-    font-weight: 700;
-    margin: 0 0 5px;
-    color: #252b3b;
-  }
-
-  small {
-    color: #a0a6b5;
-    font-size: 11px;
-  }
-}
+ 
 
 .total-card .summary-icon {
   background: #f0edff;

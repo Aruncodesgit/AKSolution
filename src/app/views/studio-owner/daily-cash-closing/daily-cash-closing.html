@@ -292,6 +292,7 @@
             <th>Expected Cash</th>
             <th>Actual Cash</th>
             <th>Difference</th>
+            <th>Closed By</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -342,6 +343,15 @@
                 {{ formatCurrency(item.difference) }}
               </span>
             </td>
+
+            <td>
+            <div class="recorded-user">
+              <span class="user-avatar">
+                {{ item.closedBy?.name?.charAt(0) || 'U' }}
+              </span>
+              <span>{{ item.closedBy?.name || '—' }}</span>
+            </div>
+          </td>
 
             <td>
               <button

@@ -18,13 +18,7 @@ export interface Expense {
   createdAt: string;
   updatedAt: string;
 }
-
-export interface ExpenseSummary {
-  totalExpenses: number;
-  cashExpenses: number;
-  upiExpenses: number;
-  todayExpenses: number;
-}
+ 
 
 export interface ExpenseResponse<T> {
   success: boolean;
@@ -37,10 +31,4 @@ export interface ExpenseResponse<T> {
     limit: number;
     totalPages: number;
   };
-}
-
-export interface ExpenseSummaryResponse {
-  success: boolean;
-  message?: string;
-  data: ExpenseSummary;
-}
+} 

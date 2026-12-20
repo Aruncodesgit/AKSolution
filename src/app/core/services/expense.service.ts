@@ -5,7 +5,7 @@ import {
   CreateExpenseRequest,
   ExpenseFilters
 } from '../../models/request';
-import { ExpenseResponse, ExpenseSummaryResponse } from '../../models/response/expense.response.model';
+import { ExpenseResponse   } from '../../models/response/expense.response.model';
  
 
 @Injectable({
@@ -54,9 +54,5 @@ export class ExpenseService {
     );
   }
 
-  getExpenseSummary() {
-    return this.api.get<ExpenseSummaryResponse>(
-      'expense/getExpenseSummary'
-    );
-  }
+ 
 }

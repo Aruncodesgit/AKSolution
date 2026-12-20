@@ -20,75 +20,7 @@
       {{ successMessage }}
     </div>
   }
-
-  <!-- Summary Cards -->
-  <div class="row g-3 summary-section">
-
-    <div class="col-xl-3 col-md-6">
-      <div class="summary-card total-card">
-        <div class="summary-top">
-          <div class="summary-icon">
-            <i class="bi bi-wallet2"></i>
-          </div>
-          <span class="summary-label">Total Expenses</span>
-        </div>
-
-        <h3>
-          ₹{{ formatAmount(summary.totalExpenses) }}
-        </h3>
-        <small>All recorded expenses</small>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="summary-card cash-card">
-        <div class="summary-top">
-          <div class="summary-icon">
-            <i class="bi bi-cash-stack"></i>
-          </div>
-          <span class="summary-label">Cash Expenses</span>
-        </div>
-
-        <h3>
-          ₹{{ formatAmount(summary.cashExpenses) }}
-        </h3>
-        <small>Paid through cash</small>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="summary-card upi-card">
-        <div class="summary-top">
-          <div class="summary-icon">
-            <i class="bi bi-bank"></i>
-          </div>
-          <span class="summary-label">UPI Expenses</span>
-        </div>
-
-        <h3>
-          ₹{{ formatAmount(summary.upiExpenses) }}
-        </h3>
-        <small>Paid through UPI</small>
-      </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-      <div class="summary-card today-card">
-        <div class="summary-top">
-          <div class="summary-icon">
-            <i class="bi bi-calendar-check"></i>
-          </div>
-          <span class="summary-label">Today's Expenses</span>
-        </div>
-
-        <h3>
-          ₹{{ formatAmount(summary.todayExpenses) }}
-        </h3>
-        <small>Expenses recorded today</small>
-      </div>
-    </div>
-
-  </div>
+ 
 
   <!-- Expense List -->
   <div class="expense-content">
