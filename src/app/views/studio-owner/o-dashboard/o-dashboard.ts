@@ -1,13 +1,23 @@
 
-import { Component, inject, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { Cards } from '../../shared/cards/cards';
 import { WelcomeNote } from '../../welcome-note/welcome-note';
 import { CommonModule } from '@angular/common';
+
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { BillingService } from '../../../core/services/billing.service';
 import { SocketService } from '../../../core/services/socket.service';
+
 import { BillingSummary } from '../../../models/response/billing-summary-response.model';
+import { DashboardSummaryResponse } from '../../../models/response/dashboard-summary-response.model';
 
 @Component({
   imports: [CommonModule, WelcomeNote, Cards],
@@ -20,46 +30,93 @@ export class ODashboard implements OnInit, OnDestroy {
   authServiceData = inject(AuthService);
   private billingService = inject(BillingService);
   private socketService = inject(SocketService);
+  private cdr = inject(ChangeDetectorRef);
 
   planType = 'TRIAL';
   progressPercent = 10;
 
   billingSummary: BillingSummary | null = null;
 
+  dashboardSummary: DashboardSummaryResponse['data'] | null = null;
+
+  dashboardCards: any[] = [];
+
   private removeBillCreatedListener: (() => void) | null = null;
   private removePaymentUpdatedListener: (() => void) | null = null;
 
-  dashboardCards:any[] = []
-  private cdr = inject(ChangeDetectorRef);
-  constructor(private router: Router) { }
+  private removeAlbumCreatedListener: (() => void) | null = null;
+  private removeAlbumPaymentUpdatedListener: (() => void) | null = null;
+
+  private removeEventCreatedListener: (() => void) | null = null;
+  private removeEventPaymentUpdatedListener: (() => void) | null = null;
+
+  private removeExpenseCreatedListener: (() => void) | null = null;
+
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
+
     this.getTrialProgress();
 
-    // Initial billing summary
+    // Initial API calls
     this.loadBillingSummary();
+    this.loadDashboardSummary();
 
-    // Listen for newly created bills
+    // Studio billing - new bill
     this.removeBillCreatedListener =
-      this.socketService.onBillCreated((data) => {
-        console.log('New bill received:', data.billNumber);
+      this.socketService.onBillCreated(() => {
         this.loadBillingSummary();
+        this.loadDashboardSummary();
       });
 
-    // Listen for payment updates
+    // Studio billing - payment updated
     this.removePaymentUpdatedListener =
-      this.socketService.onBillPaymentUpdated((data) => {
-        console.log('Payment updated:', data.billId);
+      this.socketService.onBillPaymentUpdated(() => {
         this.loadBillingSummary();
+        this.loadDashboardSummary();
+      });
+
+    // Album billing - new album
+    this.removeAlbumCreatedListener =
+      this.socketService.onAlbumCreated(() => {
+        this.loadDashboardSummary();
+      });
+
+    // Album billing - payment updated
+    this.removeAlbumPaymentUpdatedListener =
+      this.socketService.onAlbumPaymentUpdated(() => {
+        this.loadDashboardSummary();
+      });
+
+    // Event booking - new booking
+    this.removeEventCreatedListener =
+      this.socketService.onEventCreated(() => {
+        this.loadDashboardSummary();
+      });
+
+    // Event booking - payment updated
+    this.removeEventPaymentUpdatedListener =
+      this.socketService.onEventPaymentUpdated(() => {
+        this.loadDashboardSummary();
+      });
+
+    // Expense created
+    this.removeExpenseCreatedListener =
+      this.socketService.onExpenseCreated(() => {
+        this.loadDashboardSummary();
       });
   }
 
-  // Fetch billing summary
-  loadBillingSummary(): void { 
+  // Existing billing summary
+  loadBillingSummary(): void {
+
     this.billingService.getBillingSummary().subscribe({
-      next: (response) => { 
-        if (!response.success || !response.data) return; 
-        this.billingSummary = response.data;  
+      next: (response) => {
+
+        if (!response.success || !response.data) return;
+
+        this.billingSummary = response.data;
+
         this.updateDashboardCards(response.data);
       },
       error: (error) => {
@@ -68,9 +125,27 @@ export class ODashboard implements OnInit, OnDestroy {
     });
   }
 
-  // Update dashboard cards
+  // Overall dashboard summary
+  loadDashboardSummary(): void {
+
+    this.billingService.getDashboardSummary().subscribe({
+      next: (response) => {
+
+        if (!response.success || !response.data) return;
+
+        this.dashboardSummary = response.data;
+        console.log(this.dashboardSummary)
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Dashboard summary loading failed:', error);
+      }
+    });
+  }
+
+  // Existing billing cards
   private updateDashboardCards(summary: BillingSummary): void {
-     
+
     const formatCurrency = (amount: number) =>
       '₹' + amount.toLocaleString('en-IN');
 
@@ -99,9 +174,15 @@ export class ODashboard implements OnInit, OnDestroy {
         icon: 'bi bi-cash-stack',
         color: '#ffe5eb'
       }
-      
     ];
-     this.cdr.detectChanges()
+
+    this.cdr.detectChanges();
+  }
+
+  // Currency formatting for HTML
+  formatCurrency(amount: number | null | undefined): string {
+
+    return '₹' + (amount ?? 0).toLocaleString('en-IN');
   }
 
   getRemainingDays(endDate: string | null | undefined): number {
@@ -159,8 +240,19 @@ export class ODashboard implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
 
-    // Remove Socket.IO listeners
+    // Remove Studio Billing listeners
     this.removeBillCreatedListener?.();
     this.removePaymentUpdatedListener?.();
+
+    // Remove Album Billing listeners
+    this.removeAlbumCreatedListener?.();
+    this.removeAlbumPaymentUpdatedListener?.();
+
+    // Remove Event Booking listeners
+    this.removeEventCreatedListener?.();
+    this.removeEventPaymentUpdatedListener?.();
+
+    // Remove Expense listener
+    this.removeExpenseCreatedListener?.();
   }
 }

@@ -144,6 +144,20 @@
 
       </form>
 
+     @if (successMessage) {
+  <div class="register-success">
+    <i class="bi bi-check-circle-fill"></i>
+    <span>{{ successMessage }}</span>
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="login-error">
+    <i class="bi bi-exclamation-circle-fill"></i>
+    <span>{{ errorMessage }}</span>
+  </div>
+}
+
       <div class="login-link">
         Already have an account?
         <a routerLink="/login">Sign in</a>

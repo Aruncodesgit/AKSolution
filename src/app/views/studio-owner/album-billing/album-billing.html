@@ -329,9 +329,7 @@
           </div>
 
           <!-- Payment -->
-          <div class="payment-section">
-
-            <h6>Advance Payment</h6>
+          <div class="payment-section"> 
 
             <label class="form-label">Payment Method</label>
 
@@ -361,33 +359,7 @@
                 >
                 <i class="bi bi-qr-code"></i>
                 UPI
-              </label>
-
-              <label
-                class="payment-option"
-                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'CARD'"
-              >
-                <input
-                  type="radio"
-                  formControlName="paymentMethod"
-                  value="CARD"
-                >
-                <i class="bi bi-credit-card"></i>
-                Card
-              </label>
-
-              <label
-                class="payment-option"
-                [class.active]="albumBillingForm.get('paymentMethod')?.value === 'BANK_TRANSFER'"
-              >
-                <input
-                  type="radio"
-                  formControlName="paymentMethod"
-                  value="BANK_TRANSFER"
-                >
-                <i class="bi bi-bank"></i>
-                Bank
-              </label>
+              </label> 
 
             </div>
 

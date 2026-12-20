@@ -1,0 +1,354 @@
+
+<div class="income-ledger-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>Income Ledger</h4>
+      <p>Track all payments received from your studio operations.</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 summary-row">
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card total-card">
+        <div class="summary-top">
+          <span>Total Collection</span>
+          <div class="summary-icon">
+            <i class="bi bi-wallet2"></i>
+          </div>
+        </div>
+        <h4 *ngIf="!summaryLoading">
+          {{ formatCurrency(summary?.totalCollection) }}
+        </h4>
+        <div *ngIf="summaryLoading" class="placeholder-glow">
+          <span class="placeholder col-7"></span>
+        </div>
+        <small>All payment collections</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card cash-card">
+        <div class="summary-top">
+          <span>Cash Collection</span>
+          <div class="summary-icon">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+        </div>
+        <h4 *ngIf="!summaryLoading">
+          {{ formatCurrency(summary?.cashCollection) }}
+        </h4>
+        <div *ngIf="summaryLoading" class="placeholder-glow">
+          <span class="placeholder col-7"></span>
+        </div>
+        <small>Payments received in cash</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card upi-card">
+        <div class="summary-top">
+          <span>UPI Collection</span>
+          <div class="summary-icon">
+            <i class="bi bi-qr-code-scan"></i>
+          </div>
+        </div>
+        <h4 *ngIf="!summaryLoading">
+          {{ formatCurrency(summary?.upiCollection) }}
+        </h4>
+        <div *ngIf="summaryLoading" class="placeholder-glow">
+          <span class="placeholder col-7"></span>
+        </div>
+        <small>Payments received through UPI</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card transaction-card">
+        <div class="summary-top">
+          <span>Total Transactions</span>
+          <div class="summary-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+        </div>
+        <h4 *ngIf="!summaryLoading">
+          {{ summary?.totalTransactions || 0 }}
+        </h4>
+        <div *ngIf="summaryLoading" class="placeholder-glow">
+          <span class="placeholder col-7"></span>
+        </div>
+        <small>Total recorded payments</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Collection Breakdown -->
+  <div class="collection-breakdown">
+
+    <div class="breakdown-header">
+      <div>
+        <h5>Collection Breakdown</h5>
+        <p>Income collected from different studio operations.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-lg-4">
+        <div class="breakdown-item studio-breakdown">
+          <div class="breakdown-icon">
+            <i class="bi bi-receipt-cutoff"></i>
+          </div>
+          <div>
+            <span>Studio Billing</span>
+            <h5>{{ formatCurrency(summary?.studioBilling) }}</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="breakdown-item album-breakdown">
+          <div class="breakdown-icon">
+            <i class="bi bi-images"></i>
+          </div>
+          <div>
+            <span>Album Billing</span>
+            <h5>{{ formatCurrency(summary?.albumBilling) }}</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="breakdown-item event-breakdown">
+          <div class="breakdown-icon">
+            <i class="bi bi-calendar-event"></i>
+          </div>
+          <div>
+            <span>Event Booking</span>
+            <h5>{{ formatCurrency(summary?.eventBooking) }}</h5>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="ledger-container">
+
+    <!-- Tabs and Date Filters -->
+    <div class="ledger-toolbar">
+
+      <div class="ledger-tabs">
+
+        <button
+          type="button"
+          class="ledger-tab"
+          *ngFor="let tab of tabs"
+          [class.active]="isTabActive(tab)"
+          (click)="selectTab(tab)"
+        >
+          {{ tab.label }}
+          <span class="tab-count">{{ tab.count }}</span>
+        </button>
+
+      </div>
+
+      <div class="date-filter">
+
+        <div class="date-input">
+          <i class="bi bi-calendar3"></i>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="startDate"
+            (change)="applyDateFilter()"
+            title="From date"
+          />
+        </div>
+
+        <span class="date-separator">to</span>
+
+        <div class="date-input">
+          <i class="bi bi-calendar3"></i>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="endDate"
+            (change)="applyDateFilter()"
+            title="To date"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="clear-date-btn"
+          (click)="clearDateFilter()"
+          title="Clear date filter"
+        >
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+
+      <table class="table income-table align-middle">
+
+        <thead>
+          <tr>
+            <th>REFERENCE NUMBER</th>
+            <th>SOURCE</th>
+            <th>TRANSACTION DATE</th>
+            <th>AMOUNT</th>
+            <th>PAYMENT METHOD</th>
+            <th>RECEIVED BY</th>
+            <th>NOTES</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngIf="loading">
+            <td colspan="7" class="text-center loading-cell">
+              <div class="spinner-border spinner-border-sm"></div>
+              <span>Loading transactions...</span>
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && transactions.length === 0">
+            <td colspan="7" class="empty-state">
+              <i class="bi bi-journal-x"></i>
+              <h6>No transactions found</h6>
+              <p>No income records found for the selected filter.</p>
+            </td>
+          </tr>
+
+          <tr
+            *ngFor="let item of transactions; trackBy: trackByTransaction"
+          >
+
+            <td>
+              <strong class="reference-number">
+                {{ item.referenceNumber }}
+              </strong>
+            </td>
+
+            <td>
+              <span
+                class="source-badge"
+                [ngClass]="getSourceClass(item.sourceModule)"
+              >
+                {{ getSourceLabel(item.sourceModule) }}
+              </span>
+            </td>
+
+            <td>
+              <div class="date-cell">
+                <strong>{{ formatDate(item.transactionDate) }}</strong>
+                <small>{{ formatTime(item.transactionDate) }}</small>
+              </div>
+            </td>
+
+            <td>
+              <strong class="amount-value">
+                {{ formatCurrency(item.amount) }}
+              </strong>
+            </td>
+
+            <td>
+              <span
+                class="payment-badge"
+                [class.cash-payment]="item.paymentMethod === 'CASH'"
+                [class.upi-payment]="item.paymentMethod === 'UPI'"
+              >
+                <i
+                  class="bi"
+                  [class.bi-cash]="item.paymentMethod === 'CASH'"
+                  [class.bi-qr-code]="item.paymentMethod === 'UPI'"
+                ></i>
+                {{ item.paymentMethod }}
+              </span>
+            </td>
+
+            <td>
+              <div class="received-user">
+                <div class="user-avatar">
+                  {{ item.receivedBy?.name?.charAt(0) || 'U' }}
+                </div>
+                <span>{{ item.receivedBy?.name || '-' }}</span>
+              </div>
+            </td>
+
+            <td>
+              <span class="notes-text">
+                {{ item.notes || '-' }}
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-wrapper" *ngIf="!loading && totalRecords > 0">
+
+      <span class="pagination-info">
+        Showing {{ firstRecordNumber }}–{{ lastRecordNumber }}
+        of {{ totalRecords }} transactions
+      </span>
+
+      <div class="pagination-controls">
+
+        <button
+          type="button"
+          class="pagination-btn"
+          [disabled]="currentPage === 1"
+          (click)="changePage(currentPage - 1)"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <ng-container *ngFor="let page of getPaginationPages()">
+
+          <button
+            *ngIf="page !== '...'"
+            type="button"
+            class="page-number"
+            [class.active]="currentPage === page"
+            (click)="changePage(+page)"
+          >
+            {{ page }}
+          </button>
+
+          <span *ngIf="page === '...'" class="page-dots">...</span>
+
+        </ng-container>
+
+        <button
+          type="button"
+          class="pagination-btn"
+          [disabled]="currentPage === totalPages"
+          (click)="changePage(currentPage + 1)"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

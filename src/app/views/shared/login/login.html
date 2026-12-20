@@ -109,7 +109,7 @@
             </button>
           </mat-form-field>
 
-           
+          
         </div>
 
         <!-- REGISTER BUTTON -->
@@ -122,16 +122,21 @@
           <i class="bi bi-arrow-right"></i>
 
         </button>
-
+        
       </form>
-
+       @if (errorMessage) {
+  <div class="login-error">
+    <i class="bi bi-exclamation-circle-fill"></i>
+    <span>{{ errorMessage }}</span>
+  </div>
+}
       <div class="login-link">
         Dont have an account ?
         <a routerLink="/register">Create</a>
       </div>
 
     </div>
-
+    
     <!-- RIGHT FOOTER -->
     <div class="auth-footer">
       <p>© 2026 <span>Company Name</span>. All Rights Reserved.</p>

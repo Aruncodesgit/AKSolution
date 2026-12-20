@@ -14,6 +14,26 @@ export interface BillPaymentUpdatedEvent {
   paymentStatus: 'PAID' | 'PARTIAL' | 'UNPAID';
 }
 
+export interface AlbumCreatedEvent {
+  albumId: string;
+}
+
+export interface AlbumPaymentUpdatedEvent {
+  albumId: string;
+}
+
+export interface EventCreatedEvent {
+  eventId: string;
+}
+
+export interface EventPaymentUpdatedEvent {
+  eventId: string;
+}
+
+export interface ExpenseCreatedEvent {
+  expenseId: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -111,6 +131,68 @@ export class SocketService {
       this.socket?.off('bill:payment-updated', callback);
     };
   }
+
+
+  // Album created
+onAlbumCreated(callback: (data: AlbumCreatedEvent) => void): () => void {
+  if (!this.socket) return () => {};
+
+  this.socket.on('album:created', callback);
+
+  return () => {
+    this.socket?.off('album:created', callback);
+  };
+}
+
+// Album payment updated
+onAlbumPaymentUpdated(
+  callback: (data: AlbumPaymentUpdatedEvent) => void
+): () => void {
+  if (!this.socket) return () => {};
+
+  this.socket.on('album:payment-updated', callback);
+
+  return () => {
+    this.socket?.off('album:payment-updated', callback);
+  };
+}
+
+// Event booking created
+onEventCreated(callback: (data: EventCreatedEvent) => void): () => void {
+  if (!this.socket) return () => {};
+
+  this.socket.on('event:created', callback);
+
+  return () => {
+    this.socket?.off('event:created', callback);
+  };
+}
+
+// Event payment updated
+onEventPaymentUpdated(
+  callback: (data: EventPaymentUpdatedEvent) => void
+): () => void {
+  if (!this.socket) return () => {};
+
+  this.socket.on('event:payment-updated', callback);
+
+  return () => {
+    this.socket?.off('event:payment-updated', callback);
+  };
+}
+
+// Expense created
+onExpenseCreated(
+  callback: (data: ExpenseCreatedEvent) => void
+): () => void {
+  if (!this.socket) return () => {};
+
+  this.socket.on('expense:created', callback);
+
+  return () => {
+    this.socket?.off('expense:created', callback);
+  };
+}
 
   disconnect(): void {
 

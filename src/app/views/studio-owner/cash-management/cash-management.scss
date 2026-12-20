@@ -1,0 +1,304 @@
+
+.cash-management-page {
+  padding: 0px 24px;
+  background: #f7f7fb;
+  min-height: 100vh;
+  color: #292b42;
+
+  .page-header {
+    margin-bottom: 25px;
+
+    h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #9293a3;
+      font-size: 13px;
+      margin: 0;
+    }
+  }
+
+  // Balance Cards
+  .balance-card {
+    background: #fff;
+    border: 1px solid #ededf2;
+    border-radius: 13px;
+    padding: 22px;
+    height: 100%;
+    transition: 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(35, 35, 60, 0.05);
+    }
+
+    .balance-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .balance-label {
+      color: #88899a;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    h3 {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    small {
+      font-size: 11px;
+      color: #a1a1ae;
+    }
+  }
+
+  .cash-card .balance-icon {
+    background: #e5f8ee;
+    color: #239c64;
+  }
+
+  .bank-card .balance-icon {
+    background: #e9eaff;
+    color: #6569d9;
+  }
+
+  .total-card .balance-icon {
+    background: #f4eaff;
+    color: #9854c9;
+  }
+
+  // Content Cards
+  .content-card {
+    background: #fff;
+    border: 1px solid #ededf2;
+    border-radius: 13px;
+    padding: 23px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+
+    .heading-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f3eaff;
+      color: #9251ca;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    h6 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    small {
+      color: #9999a7;
+      font-size: 11px;
+    }
+  }
+
+  // Forms
+  .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #55566a;
+    margin-bottom: 8px;
+
+    span {
+      color: #e45e72;
+    }
+  }
+
+  .form-control,
+  .form-select {
+    height: 43px;
+    border: 1px solid #e5e5eb;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #38394b;
+    box-shadow: none;
+
+    &:focus {
+      border-color: #a66bda;
+      box-shadow: 0 0 0 3px rgba(166, 107, 218, 0.1);
+    }
+
+    &::placeholder {
+      color: #b2b2bd;
+    }
+  }
+
+  textarea.form-control {
+    height: auto;
+    resize: vertical;
+  }
+
+  .save-btn {
+    background: linear-gradient(110deg, #8445d9, #b23eb5);
+    border: none;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  // Bank Details
+  .bank-details {
+    background: #faf9fd;
+    border-radius: 9px;
+    padding: 15px;
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ecebf1;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      span {
+        font-size: 12px;
+        color: #9292a0;
+      }
+
+      strong {
+        font-size: 12px;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+  }
+
+  // Transaction History
+  .transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0eff3;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .transaction-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .deposit {
+      background: #e5f8ee;
+      color: #269b65;
+    }
+
+    .withdrawal {
+      background: #fff0e7;
+      color: #e18b46;
+    }
+
+    .transfer {
+      background: #eeeaff;
+      color: #8660d0;
+    }
+
+    .transaction-info {
+      flex: 1;
+
+      h6 {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      small {
+        color: #a0a0ad;
+        font-size: 10px;
+      }
+    }
+
+    .transaction-amount {
+      text-align: right;
+
+      strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      small {
+        color: #9999a6;
+        font-size: 10px;
+      }
+    }
+  }
+
+  .btn-light {
+    border: 1px solid #ededf2;
+    background: #faf9fc;
+    font-size: 12px;
+    padding: 10px;
+    color: #626276;
+  }
+
+}
+
+// Responsive
+@media (max-width: 767px) {
+  .cash-management-page {
+    padding: 15px;
+
+    .page-header {
+      align-items: flex-start !important;
+      gap: 12px;
+
+      h4 {
+        font-size: 19px;
+      }
+    }
+
+    .content-card {
+      padding: 17px;
+    }
+
+    .balance-card {
+      padding: 17px;
+
+      h3 {
+        font-size: 22px;
+      }
+    }
+
+    .save-btn {
+      width: 100%;
+    }
+  }
+}

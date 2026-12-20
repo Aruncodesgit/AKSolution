@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
 import { BillingSummaryResponse } from '../../models/response/billing-summary-response.model';
 import { GetBillsResponse, SingleBillResponse } from '../../models/response/billing-response.model';
-
+import { DashboardSummaryResponse } from '../../models/response/dashboard-summary-response.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -61,8 +61,14 @@ export class BillingService {
   }
 
   getBillById(id: string) {
-  return this.api.get<SingleBillResponse>(
-    `billing/getBill/${id}`
-  );
-}
+    return this.api.get<SingleBillResponse>(
+      `billing/getBill/${id}`
+    );
+  }
+
+  getDashboardSummary() {
+    return this.api.get<DashboardSummaryResponse>(
+      'dashboard/getDashboardSummary'
+    );
+  }
 }

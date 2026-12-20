@@ -65,3 +65,67 @@ export interface AlbumPricingRequest {
   description: string;
   isActive: boolean;
 }
+
+
+export type CashAccountType = 'CASH' | 'BANK';
+
+export type CashTransactionType =
+  | 'OPENING_BALANCE'
+  | 'CASH_TO_BANK'
+  | 'BANK_TO_CASH'
+  | 'OWNER_WITHDRAWAL'
+  | 'CASH_ADJUSTMENT'
+  | 'BANK_ADJUSTMENT';
+
+export interface OpeningBalanceRequest {
+  accountType: CashAccountType;
+  amount: number;
+  transactionDate: string;
+  bankName?: string;
+  accountNumber?: string;
+  description?: string;
+}
+
+export interface CashTransactionRequest {
+  transactionType: CashTransactionType;
+  accountType?: CashAccountType;
+  amount: number;
+  transactionDate: string;
+  fromAccount?: CashAccountType;
+  toAccount?: CashAccountType;
+  bankName?: string;
+  accountNumber?: string;
+  adjustmentType?: 'INCREASE' | 'DECREASE';
+  description?: string;
+}
+
+export interface CashTransactionsFilterRequest {
+  page?: number;
+  limit?: number;
+  transactionType?: CashTransactionType | '';
+  accountType?: CashAccountType | '';
+}
+
+export interface CreateDailyCashClosingRequest {
+  closingDate: string;
+  actualCash: number;
+  notes?: string;
+}
+
+
+
+export type IncomeSourceModule =
+  | 'STUDIO_BILLING'
+  | 'ALBUM_BILLING'
+  | 'EVENT_BOOKING';
+
+export type IncomePaymentMethod = 'CASH' | 'UPI';
+
+export interface IncomeLedgerFilterRequest {
+  page?: number;
+  limit?: number;
+  sourceModule?: IncomeSourceModule | '';
+  paymentMethod?: IncomePaymentMethod | '';
+  startDate?: string;
+  endDate?: string;
+}

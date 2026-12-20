@@ -203,7 +203,33 @@
             </div>
           </div>
         </div>
+        
+        <a class="nav-link" routerLink="/studio-owner/ledger"  routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.ledger }}
+          </span>
+        </a>
 
+         <a class="nav-link" routerLink="/studio-owner/cash-manage" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.cashManage }}
+          </span>
+        </a>
+
+        <a class="nav-link" routerLink="/studio-owner/cash-close"  routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-camera"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.cashClosing }}
+          </span>
+        </a>
 
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#galleryMenu" role="button" aria-expanded="true"
@@ -241,6 +267,9 @@
           </div>
         </div> 
       </div>
+
+     
+
 
       <!-- PLATFORM MANAGEMENT -->
       <div class="nav-section second-section">

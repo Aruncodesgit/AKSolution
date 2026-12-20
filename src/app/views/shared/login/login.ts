@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MaterialFormModule } from '../../../material/material';
 import { Router, RouterLink } from '@angular/router';
@@ -13,26 +13,41 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class Login {
   showPassword = false;
-   registerData = {
+  errorMessage = '';
+
+  registerData = {
     studioName: '',
     email: '',
     password: ''
   };
-  constructor(private studioService: StudioService, private authService : AuthService,  private router : Router) {}
+
+  constructor(
+    private studioService: StudioService,
+    private authService: AuthService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   onLogin() {
-  this.studioService.login(this.registerData).subscribe({
-    next: (response: any) => {
+    this.errorMessage = '';
 
-      console.log('Login successful', response);
+    this.studioService.login(this.registerData).subscribe({
+      next: (response: any) => {
+        console.log('Login successful', response);
 
-      this.authService.setAuthData(response.data);
-
-      this.router.navigate(['/studio-owner/dashboard']);
-    },
-    error: (error) => {
-      console.error('Login failed', error);
-    }
-  });
-} 
+        this.authService.setAuthData(response.data);
+        if (response.data.studio?.isProfileCompleted === false) {
+          this.router.navigate(['/studio-owner/studioProfileUpdate']);
+        } else {
+          this.router.navigate(['/studio-owner/dashboard']);
+        }
+      },
+      error: (error) => {
+        this.errorMessage = error?.error?.message || 'Unable to login. Please try again.';
+        console.log(this.errorMessage)
+         this.cdr.detectChanges()
+        console.error('Login failed', error);
+      }
+    });
+  }
 }

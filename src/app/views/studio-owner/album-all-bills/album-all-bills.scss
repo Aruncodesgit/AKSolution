@@ -61,7 +61,7 @@
     align-items: center;
     gap: 15px;
     padding: 0 22px;
-    min-height: 65px;
+    min-height: auto;
     border-bottom: 1px solid #eeedf2;
   }
 
@@ -69,7 +69,7 @@
     display: flex;
     align-items: center;
     gap: 25px;
-    height: 65px;
+    height: 50px;
     overflow-x: auto;
 
     .status-tab {
