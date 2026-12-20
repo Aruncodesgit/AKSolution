@@ -1,8 +1,8 @@
 
 .dashboard-welcome {
   position: relative;
-  width: 100%; 
-  padding: 21px 32px;
+  width: 100%;
+  padding: 24px 32px;
   overflow: hidden;
   border-radius: 20px;
   background: linear-gradient(
@@ -17,7 +17,7 @@
 
   .welcome-inner {
     position: relative;
-    z-index: 2; 
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -54,21 +54,27 @@
     background: rgba(255, 255, 255, 0.035);
   }
 
-  // Left section
+  // Left content
   .welcome-content {
     flex: 1;
     min-width: 0;
 
     .welcome-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      margin-bottom: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      margin-bottom: 12px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.8px;
+
+      i {
+        font-size: 11px;
+      }
     }
 
     h2 {
@@ -115,17 +121,17 @@
   .welcome-stats {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     flex-shrink: 0;
 
     .welcome-stat {
-      width: 128px;
-      min-height: 104px;
-      padding: 17px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      width: 205px;
+      min-height: 122px;
+      padding: 15px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.19);
       border-radius: 17px;
       background: rgba(255, 255, 255, 0.13);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       transition: 0.25s;
 
       &:hover {
@@ -133,34 +139,57 @@
         transform: translateY(-3px);
       }
 
+      .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .stat-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        font-size: 17px;
+      }
+
+      .stat-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 8px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.13);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 9px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        i {
+          font-size: 11px;
+        }
+      }
+
       h3 {
         color: #fff;
-        font-size: 19px;
+        font-size: 21px;
         font-weight: 750;
-        margin: 0 0 5px;
+        margin: 0 0 4px;
         white-space: nowrap;
       }
 
-      span {
+      .stat-label {
         display: block;
         color: rgba(255, 255, 255, 0.85);
         font-size: 11px;
-        margin-bottom: 9px;
-        white-space: nowrap;
-      }
-
-      small {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    padding: 5px 18px 5px 8px;
-    border-radius: 4px;
-        background: rgba(255, 255, 255, 0.15);
-        color: #fff;
-        font-size:12px;
-        i {
-    font-size: 13px;
-        }
+        font-weight: 500;
       }
     }
   }
@@ -191,11 +220,11 @@
 
     .welcome-stats {
       width: 100%;
-    }
 
-    .welcome-stats .welcome-stat {
-      flex: 1;
-      width: auto;
+      .welcome-stat {
+        flex: 1;
+        width: auto;
+      }
     }
   }
 }
@@ -203,23 +232,25 @@
 // Mobile
 @media (max-width: 576px) {
   .dashboard-welcome {
-    padding: 24px 18px;
+    padding: 22px 18px;
 
-    .welcome-content h2 {
-      font-size: 21px;
+    .welcome-content {
+      h2 {
+        font-size: 21px;
+      }
     }
 
     .welcome-stats {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 9px;
+      gap: 10px;
 
       .welcome-stat {
         min-height: auto;
-        padding: 13px 15px;
+        padding: 14px 15px;
 
         h3 {
-          font-size: 18px;
+          font-size: 20px;
         }
       }
     }

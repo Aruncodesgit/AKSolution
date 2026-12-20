@@ -15,7 +15,7 @@ import {
   CashManagementTransaction,
   CashSummary
 } from '../../../models/response/cash-management-response.model';
-import { CashManagementService } from '../../../core/services/expense.service';
+import { CashManagementService } from '../../../core/services/cashManagement.service';
 
 @Component({
   selector: 'app-cash-management',

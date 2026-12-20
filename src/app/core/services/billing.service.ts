@@ -40,11 +40,11 @@ export class BillingService {
     );
   }
   // Get billing summary
-  getBillingSummary() {
-    return this.api.get<BillingSummaryResponse>(
-      'billing/getBillingSummary'
-    );
-  }
+  // getBillingSummary() {
+  //   return this.api.get<BillingSummaryResponse>(
+  //     'billing/getBillingSummary'
+  //   );
+  // }
 
   addPayment(
     billId: string,

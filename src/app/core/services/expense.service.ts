@@ -1,64 +1,62 @@
-
 import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
 
 import {
-  OpeningBalanceRequest,
-  CashTransactionRequest,
-  CashTransactionsFilterRequest
+  CreateExpenseRequest,
+  ExpenseFilters
 } from '../../models/request';
-
-import { 
-  CashTransactionsResponse,
-  CashManagementActionResponse
-} from '../../models/response/cash-management-response.model';
+import { ExpenseResponse, ExpenseSummaryResponse } from '../../models/response/expense.response.model';
+ 
 
 @Injectable({
   providedIn: 'root'
 })
-export class CashManagementService {
+export class ExpenseService {
 
   private api = inject(ApiService);
 
-  // Get cash and bank balances 
+  createExpense(payload: CreateExpenseRequest) {
+    return this.api.post<ExpenseResponse<any>>(
+      'expense/createExpense',
+      payload
+    );
+  }
 
-  // Get cash management transactions
-  getCashTransactions(
-    filters: CashTransactionsFilterRequest = {}
-  ) {
+  getExpenses(filters: ExpenseFilters = {}) {
 
-    const params = new URLSearchParams({
-      page: (filters.page ?? 1).toString(),
-      limit: (filters.limit ?? 10).toString()
-    });
+    const params = new URLSearchParams();
 
-    if (filters.transactionType) {
-      params.set('transactionType', filters.transactionType);
+    params.set('page', String(filters.page ?? 1));
+    params.set('limit', String(filters.limit ?? 10));
+
+    if (filters.search) {
+      params.set('search', filters.search);
     }
 
-    if (filters.accountType) {
-      params.set('accountType', filters.accountType);
+    if (filters.category) {
+      params.set('category', filters.category);
     }
 
-    return this.api.get<CashTransactionsResponse>(
-      `cash-management/getCashTransactions?${params.toString()}`
+    if (filters.paymentMethod) {
+      params.set('paymentMethod', filters.paymentMethod);
+    }
+
+    if (filters.startDate) {
+      params.set('startDate', filters.startDate);
+    }
+
+    if (filters.endDate) {
+      params.set('endDate', filters.endDate);
+    }
+
+    return this.api.get<ExpenseResponse<any[]>>(
+      `expense/getExpenses?${params.toString()}`
     );
   }
 
-  // Add opening balance
-  addOpeningBalance(data: OpeningBalanceRequest) {
-    return this.api.post<CashManagementActionResponse>(
-      'cash-management/addOpeningBalance',
-      data
+  getExpenseSummary() {
+    return this.api.get<ExpenseSummaryResponse>(
+      'expense/getExpenseSummary'
     );
   }
-
-  // Create cash management transaction
-  createCashTransaction(data: CashTransactionRequest) {
-    return this.api.post<CashManagementActionResponse>(
-      'cash-management/createCashTransaction',
-      data
-    );
-  }
-
 }

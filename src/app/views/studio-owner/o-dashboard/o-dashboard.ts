@@ -58,21 +58,18 @@ export class ODashboard implements OnInit, OnDestroy {
 
     this.getTrialProgress();
 
-    // Initial API calls
-    this.loadBillingSummary();
+    // Initial API calls 
     this.loadDashboardSummary();
 
     // Studio billing - new bill
     this.removeBillCreatedListener =
-      this.socketService.onBillCreated(() => {
-        this.loadBillingSummary();
+      this.socketService.onBillCreated(() => { 
         this.loadDashboardSummary();
       });
 
     // Studio billing - payment updated
     this.removePaymentUpdatedListener =
-      this.socketService.onBillPaymentUpdated(() => {
-        this.loadBillingSummary();
+      this.socketService.onBillPaymentUpdated(() => { 
         this.loadDashboardSummary();
       });
 
@@ -105,25 +102,29 @@ export class ODashboard implements OnInit, OnDestroy {
       this.socketService.onExpenseCreated(() => {
         this.loadDashboardSummary();
       });
+
+      this.socketService.onCashTransactionCreated(() => {
+  this.loadDashboardSummary();
+});
   }
 
   // Existing billing summary
-  loadBillingSummary(): void {
+  // loadBillingSummary(): void {
 
-    this.billingService.getBillingSummary().subscribe({
-      next: (response) => {
+  //   this.billingService.getBillingSummary().subscribe({
+  //     next: (response) => {
 
-        if (!response.success || !response.data) return;
+  //       if (!response.success || !response.data) return;
 
-        this.billingSummary = response.data;
+  //       this.billingSummary = response.data;
 
-        this.updateDashboardCards(response.data);
-      },
-      error: (error) => {
-        console.error('Billing summary loading failed:', error);
-      }
-    });
-  }
+  //       this.updateDashboardCards(response.data);
+  //     },
+  //     error: (error) => {
+  //       console.error('Billing summary loading failed:', error);
+  //     }
+  //   });
+  // }
 
   // Overall dashboard summary
   loadDashboardSummary(): void {

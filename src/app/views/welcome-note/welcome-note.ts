@@ -16,34 +16,36 @@ export class WelcomeNote implements OnInit {
     private removeBillCreatedListener: (() => void) | null = null;
   private removePaymentUpdatedListener: (() => void) | null = null;
    private cdr = inject(ChangeDetectorRef);
-  dashboardCards:any[] = [];
+   netValue:any;
+   outstandingValue:any; 
   
   ngOnInit(): void {
     
     // Initial billing summary
-    this.loadBillingSummary();
+    this.loadDashboardSummary();
     
      // Listen for newly created bills
     this.removeBillCreatedListener =
       this.socketService.onBillCreated((data) => { 
-        this.loadBillingSummary();
+        this.loadDashboardSummary();
       });
 
     // Listen for payment updates
     this.removePaymentUpdatedListener =
       this.socketService.onBillPaymentUpdated((data) => { 
-        this.loadBillingSummary();
+        this.loadDashboardSummary();
       });
 
   }
 
   // Fetch billing summary
-  loadBillingSummary(): void { 
-    this.billingService.getBillingSummary().subscribe({
+  loadDashboardSummary(): void { 
+    this.billingService.getDashboardSummary().subscribe({
       next: (response) => { 
         if (!response.success || !response.data) return;  
-        console.log(response.data)
-        this.updateDashboardCards(response.data);
+        console.log(response.data) 
+       this.netValue = response.data?.netOperatingBalance 
+       this.outstandingValue = response.data?.outstandingAmount
       },
       error: (error) => {
         console.error('Billing summary loading failed:', error);
@@ -51,34 +53,5 @@ export class WelcomeNote implements OnInit {
     });
   }
 
-  // Update dashboard cards
-    private updateDashboardCards(summary: BillingSummary): void {
-       
-      const formatCurrency = (amount: number) =>
-        '₹' + amount.toLocaleString('en-IN');
-  
-      this.dashboardCards = [
-        {
-          label: 'Total Bills',
-          count: summary.allTime.totalBills,
-          icon: 'bi bi-receipt',
-          text: 'Count'
-        },
-        {
-          label: 'Total Sales',
-          count: formatCurrency(summary.allTime.totalSales),
-          icon: 'bi bi-wallet2',
-          text: 'Revenue'
-        },
-        {
-          label: 'Total Out Standing',
-          count: formatCurrency(summary.allTime.outstandingBalance),
-          icon: 'bi bi-cash-stack',
-         text: 'Pending'
-        }, 
-        
-      ];
-      console.log(this.dashboardCards)
-       this.cdr.detectChanges()
-    }
+   
 }

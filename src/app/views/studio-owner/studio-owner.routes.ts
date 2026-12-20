@@ -67,6 +67,12 @@ export const STUDIO_OWNER_ROUTES: Routes = [
             .then(m => m.IncomeLedger)
       },
       {
+        path: 'expense', 
+        loadComponent: () =>
+          import('./expense-list/expense-list')
+            .then(m => m.ExpenseList)
+      },
+      {
         path: 'studioProfileUpdate', 
         loadComponent: () =>
           import('./studio-profile-update/studio-profile-update')

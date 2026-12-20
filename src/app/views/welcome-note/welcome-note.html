@@ -1,4 +1,3 @@
-
 <section class="dashboard-welcome">
 
   <!-- Decorative circles -->
@@ -11,7 +10,10 @@
     <!-- Left content -->
     <div class="welcome-content">
 
-      <span class="welcome-badge">DASHBOARD</span>
+      <span class="welcome-badge">
+        <i class="bi bi-grid-1x2-fill"></i>
+        DASHBOARD
+      </span>
 
       <h2>
         Good morning, John <span class="wave">👋</span>
@@ -20,22 +22,58 @@
       <p>Here's what's happening with your studio today.</p>
 
       <button class="welcome-btn">
-        View analytics
+        Start Billing
         <i class="bi bi-arrow-right"></i>
       </button>
 
     </div>
 
     <!-- Right statistics -->
+    <!-- Right statistics -->
     <div class="welcome-stats">
 
-      <div class="welcome-stat" *ngFor="let data of dashboardCards">
+      <!-- Net Operating Balance -->
+      <div class="welcome-stat">
+
+        <div class="stat-top">
+
+          <div class="stat-icon">
+            <i class="bi" [ngClass]="netValue < 0
+            ? 'bi-graph-down-arrow'
+            : 'bi-graph-up-arrow'">
+            </i>
+          </div>
+
+
+        </div>
+
         <h3>
-          {{data.count}}
+          ₹ {{ netValue | number:'1.0-2' }}
         </h3>
-        <span>{{data.label}}</span>
-        <small><i [class]="data.icon"></i> {{data.text}}</small>
-      </div> 
+
+        <span class="stat-label">Net Operating Balance</span>
+
+      </div>
+
+
+      <!-- Outstanding Amount -->
+      <div class="welcome-stat">
+
+        <div class="stat-top">
+
+          <div class="stat-icon">
+            <i class="bi bi-hourglass-split"></i>
+          </div>
+
+        </div>
+
+        <h3>
+          ₹ {{ outstandingValue | number:'1.0-2' }}
+        </h3>
+
+        <span class="stat-label">Outstanding Amount</span>
+
+      </div>
 
     </div>
 

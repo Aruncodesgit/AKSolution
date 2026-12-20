@@ -34,6 +34,12 @@ export interface ExpenseCreatedEvent {
   expenseId: string;
 }
 
+export interface CashTransactionCreatedEvent {
+  transactionId: string;
+  transactionType: string;
+  amount: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -191,6 +197,20 @@ onExpenseCreated(
 
   return () => {
     this.socket?.off('expense:created', callback);
+  };
+}
+
+
+onCashTransactionCreated(
+  callback: (data: CashTransactionCreatedEvent) => void
+): () => void {
+
+  if (!this.socket) return () => {};
+
+  this.socket.on('cash:transaction-created', callback);
+
+  return () => {
+    this.socket?.off('cash:transaction-created', callback);
   };
 }
 

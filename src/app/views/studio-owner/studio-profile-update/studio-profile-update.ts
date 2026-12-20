@@ -7,6 +7,7 @@ import {
   SuccessDialog,
   SuccessDialogData
 } from '../../shared/success-dialog/success-dialog';
+import { Router } from '@angular/router';
 @Component({
   imports: [CommonModule, ReactiveFormsModule, FormsModule, SuccessDialog],
   selector: 'app-studio-profile-update',
@@ -19,6 +20,7 @@ export class StudioProfileUpdate {
   private studioService = inject(StudioService);
   showSuccessDialog = signal(false);
   useStudioNumber = signal(true);
+  private router = inject(Router)
   profileForm = this.fb.group({
 
     // Owner details
@@ -130,6 +132,9 @@ export class StudioProfileUpdate {
           };
 
           this.showSuccessDialog.set(true);
+          setTimeout(() => {
+            this.router.navigate(['studio-owner/dashboard'])
+          }, 1000);
         }
 
       },

@@ -1,0 +1,466 @@
+<div class="expense-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>Expense Management</h4>
+      <p>Track and manage your studio expenses.</p>
+    </div>
+
+    <button class="btn btn-add-expense" (click)="openExpenseModal()">
+      <i class="bi bi-plus-lg"></i>
+      Add Expense
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  @if (successMessage) {
+    <div class="alert alert-success py-2">
+      <i class="bi bi-check-circle me-2"></i>
+      {{ successMessage }}
+    </div>
+  }
+
+  <!-- Summary Cards -->
+  <div class="row g-3 summary-section">
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card total-card">
+        <div class="summary-top">
+          <div class="summary-icon">
+            <i class="bi bi-wallet2"></i>
+          </div>
+          <span class="summary-label">Total Expenses</span>
+        </div>
+
+        <h3>
+          ₹{{ formatAmount(summary.totalExpenses) }}
+        </h3>
+        <small>All recorded expenses</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card cash-card">
+        <div class="summary-top">
+          <div class="summary-icon">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+          <span class="summary-label">Cash Expenses</span>
+        </div>
+
+        <h3>
+          ₹{{ formatAmount(summary.cashExpenses) }}
+        </h3>
+        <small>Paid through cash</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card upi-card">
+        <div class="summary-top">
+          <div class="summary-icon">
+            <i class="bi bi-bank"></i>
+          </div>
+          <span class="summary-label">UPI Expenses</span>
+        </div>
+
+        <h3>
+          ₹{{ formatAmount(summary.upiExpenses) }}
+        </h3>
+        <small>Paid through UPI</small>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+      <div class="summary-card today-card">
+        <div class="summary-top">
+          <div class="summary-icon">
+            <i class="bi bi-calendar-check"></i>
+          </div>
+          <span class="summary-label">Today's Expenses</span>
+        </div>
+
+        <h3>
+          ₹{{ formatAmount(summary.todayExpenses) }}
+        </h3>
+        <small>Expenses recorded today</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Expense List -->
+  <div class="expense-content">
+
+    <div class="content-header">
+      <div>
+        <h5>Expense History</h5>
+        <p>View and filter your recorded expenses.</p>
+      </div>
+
+      <span class="record-count">
+        {{ totalRecords }} Records
+      </span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+
+      <div class="row g-3 align-items-end">
+
+        <div class="col-xl-3 col-md-6">
+          <label>Search</label>
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search expense..."
+              [(ngModel)]="search"
+              (keyup.enter)="applyFilters()">
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-md-6">
+          <label>Category</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter category"
+            [(ngModel)]="category"
+            (keyup.enter)="applyFilters()">
+        </div>
+
+        <div class="col-xl-2 col-md-6">
+          <label>Payment Method</label>
+          <select class="form-select" [(ngModel)]="paymentMethod">
+            <option value="">All Methods</option>
+            <option value="CASH">Cash</option>
+            <option value="UPI">UPI</option>
+          </select>
+        </div>
+
+        <div class="col-xl-2 col-md-6">
+          <label>From Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="startDate">
+        </div>
+
+        <div class="col-xl-2 col-md-6">
+          <label>To Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="endDate">
+        </div>
+
+        <div class="col-xl-1 col-md-6 filter-actions">
+          <button
+            class="btn btn-filter"
+            title="Apply filters"
+            (click)="applyFilters()">
+            <i class="bi bi-funnel"></i>
+          </button>
+
+          <button
+            class="btn btn-clear"
+            title="Clear filters"
+            (click)="clearFilters()">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive expense-table-wrapper">
+
+      <table class="table expense-table align-middle">
+
+        <thead>
+          <tr>
+            <th>DATE</th>
+            <th>CATEGORY</th>
+            <th>DESCRIPTION</th>
+            <th>PAYMENT METHOD</th>
+            <th>RECORDED BY</th>
+            <th class="text-end">AMOUNT</th>
+          </tr>
+        </thead>
+        <tbody>
+
+  <tr *ngIf="loading">
+    <td colspan="6" class="text-center loading-cell">
+      <div class="spinner-border spinner-border-sm me-2"></div>
+      Loading expenses...
+    </td>
+  </tr>
+
+  <tr *ngIf="!loading && errorMessage">
+    <td colspan="6" class="text-center empty-cell text-danger">
+      {{ errorMessage }}
+    </td>
+  </tr>
+
+  <tr *ngIf="!loading && !errorMessage && expenses.length === 0">
+    <td colspan="6" class="text-center empty-cell">
+      <i class="bi bi-receipt"></i>
+      <h6>No expenses found</h6>
+      <p>Expenses you record will appear here.</p>
+    </td>
+  </tr>
+
+  <ng-container *ngIf="!loading && !errorMessage && expenses.length > 0">
+
+    <tr *ngFor="let expense of expenses; trackBy: trackByExpenseId">
+
+      <td>
+        <div class="date-cell">
+          {{ expense.expenseDate | date:'dd MMM yyyy' }}
+        </div>
+      </td>
+
+      <td>
+        <span class="category-name">
+          {{ expense.category }}
+        </span>
+      </td>
+
+      <td>
+        <span class="description-text">
+          {{ expense.description || '—' }}
+        </span>
+      </td>
+
+      <td>
+        <span
+          class="payment-badge"
+          [ngClass]="expense.paymentMethod === 'CASH' ? 'cash' : 'upi'">
+
+          <i
+            class="bi"
+            [ngClass]="expense.paymentMethod === 'CASH' ? 'bi-cash' : 'bi-phone'">
+          </i>
+
+          {{ expense.paymentMethod }}
+        </span>
+      </td>
+
+      <td>
+        <div class="recorded-user">
+          <span class="user-avatar">
+            {{ expense.recordedBy?.name?.charAt(0) || 'U' }}
+          </span>
+          <span>{{ expense.recordedBy?.name || '—' }}</span>
+        </div>
+      </td>
+
+      <td class="text-end">
+        <span class="amount-text">
+          ₹{{ formatAmount(expense.amount) }}
+        </span>
+      </td>
+
+    </tr>
+
+  </ng-container>
+
+</tbody>
+
+      </table>
+    </div>
+
+    <!-- Pagination -->
+     <div class="pagination-section">
+
+  <div class="pagination-info">
+    Showing
+    <strong>{{ showingFrom }}–{{ showingTo }}</strong>
+    of
+    <strong>{{ totalRecords }}</strong>
+    expenses
+  </div>
+
+  <div class="pagination">
+
+    <!-- Previous -->
+    <button
+      class="page-arrow"
+      [disabled]="!hasPreviousPage || loading"
+      (click)="changePage(currentPage - 1)">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <!-- First page and leading dots -->
+    <button
+      *ngIf="showLeadingDots"
+      class="page-number"
+      [disabled]="loading"
+      (click)="changePage(1)">
+      1
+    </button>
+
+    <span *ngIf="showLeadingDots" class="page-dots">...</span>
+
+    <!-- Page numbers -->
+    <button
+      *ngFor="let page of pageNumbers"
+      class="page-number"
+      [class.active]="currentPage === page"
+      [disabled]="loading"
+      (click)="changePage(page)">
+      {{ page }}
+    </button>
+
+    <!-- Trailing dots and last page -->
+    <span *ngIf="showTrailingDots" class="page-dots">...</span>
+
+    <button
+      *ngIf="showTrailingDots"
+      class="page-number"
+      [disabled]="loading"
+      (click)="changePage(totalPages)">
+      {{ totalPages }}
+    </button>
+
+    <!-- Next -->
+    <button
+      class="page-arrow"
+      [disabled]="!hasNextPage || loading"
+      (click)="changePage(currentPage + 1)">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+
+<!-- ADD EXPENSE MODAL -->
+@if (showExpenseModal) {
+
+  <div class="modal-backdrop-custom" (click)="closeExpenseModal()">
+
+    <div class="expense-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header-custom">
+        <div>
+          <h5>Add New Expense</h5>
+          <p>Enter the expense details below.</p>
+        </div>
+
+        <button
+          class="btn-close-modal"
+          (click)="closeExpenseModal()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <form #expenseNgForm="ngForm" (ngSubmit)="saveExpense()">
+
+        <div class="modal-body-custom">
+
+          @if (errorMessage) {
+            <div class="alert alert-danger py-2">
+              {{ errorMessage }}
+            </div>
+          }
+
+          <div class="mb-3">
+            <label>Expense Category <span>*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="category"
+              placeholder="e.g. Electricity, Rent, Travel"
+              [(ngModel)]="expenseForm.category"
+              required>
+          </div>
+
+          <div class="mb-3">
+            <label>Amount <span>*</span></label>
+            <div class="amount-input">
+              <span>₹</span>
+              <input
+                type="number"
+                class="form-control"
+                name="amount"
+                min="1"
+                placeholder="Enter amount"
+                [(ngModel)]="expenseForm.amount"
+                required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label>Payment Method <span>*</span></label>
+            <select
+              class="form-select"
+              name="paymentMethod"
+              [(ngModel)]="expenseForm.paymentMethod"
+              required>
+              <option value="CASH">Cash</option>
+              <option value="UPI">UPI</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label>Expense Date <span>*</span></label>
+            <input
+              type="date"
+              class="form-control"
+              name="expenseDate"
+              [(ngModel)]="expenseForm.expenseDate"
+              required>
+          </div>
+
+          <div class="mb-2">
+            <label>Description</label>
+            <textarea
+              class="form-control"
+              rows="3"
+              name="description"
+              placeholder="Add any additional details..."
+              [(ngModel)]="expenseForm.description">
+            </textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-footer-custom">
+          <button
+            type="button"
+            class="btn btn-cancel"
+            (click)="closeExpenseModal()"
+            [disabled]="saving">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-save"
+            [disabled]="saving || !expenseNgForm.valid">
+
+            @if (saving) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Saving...
+            } @else {
+              <i class="bi bi-check2 me-1"></i>
+              Save Expense
+            }
+
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+}

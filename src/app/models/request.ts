@@ -48,11 +48,15 @@ export interface EventPayment {
 
 // Event list filters
 export interface EventFilters {
-  search?: string;
+    search?: string;
   status?: string;
   paymentStatus?: string;
   startDate?: string;
   endDate?: string;
+  page?: number;
+  limit?: number;
+  eventType?: string;
+  assignedTo?: string;
 }
 
 export interface AlbumPricingRequest {
@@ -128,4 +132,23 @@ export interface IncomeLedgerFilterRequest {
   paymentMethod?: IncomePaymentMethod | '';
   startDate?: string;
   endDate?: string;
+}
+
+
+export interface CreateExpenseRequest {
+  category: string;
+  amount: number;
+  paymentMethod: 'CASH' | 'UPI';
+  expenseDate: string;
+  description?: string;
+}
+
+export interface ExpenseFilters {
+  search?: string;
+  category?: string;
+  paymentMethod?: 'CASH' | 'UPI';
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  limit?: number;
 }
