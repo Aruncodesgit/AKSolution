@@ -1,4 +1,3 @@
-
 import {
   Component,
   inject,
@@ -7,50 +6,50 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 
-import { Cards } from '../../shared/cards/cards';
-import { WelcomeNote } from '../../welcome-note/welcome-note';
 import { CommonModule } from '@angular/common';
+import { WelcomeNote } from '../../welcome-note/welcome-note';
 
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { BillingService } from '../../../core/services/billing.service';
 import { SocketService } from '../../../core/services/socket.service';
 
-import { BillingSummary } from '../../../models/response/billing-summary-response.model';
 import { DashboardSummaryResponse } from '../../../models/response/dashboard-summary-response.model';
 
 @Component({
-  imports: [CommonModule, WelcomeNote, Cards],
   selector: 'app-o-dashboard',
-  styleUrl: './o-dashboard.scss',
+  standalone: true,
+  imports: [CommonModule, WelcomeNote],
   templateUrl: './o-dashboard.html',
+  styleUrl: './o-dashboard.scss'
 })
 export class ODashboard implements OnInit, OnDestroy {
 
   authServiceData = inject(AuthService);
+
   private billingService = inject(BillingService);
   private socketService = inject(SocketService);
   private cdr = inject(ChangeDetectorRef);
 
   planType = 'TRIAL';
-  progressPercent = 10;
-
-  billingSummary: BillingSummary | null = null;
+  progressPercent = 0;
 
   dashboardSummary: DashboardSummaryResponse['data'] | null = null;
 
-  dashboardCards: any[] = [];
+  loading = false;
 
-  private removeBillCreatedListener: (() => void) | null = null;
-  private removePaymentUpdatedListener: (() => void) | null = null;
+  // Socket unsubscribe callbacks
+  private removeBillCreatedListener?: () => void;
+  private removePaymentUpdatedListener?: () => void;
 
-  private removeAlbumCreatedListener: (() => void) | null = null;
-  private removeAlbumPaymentUpdatedListener: (() => void) | null = null;
+  private removeAlbumCreatedListener?: () => void;
+  private removeAlbumPaymentUpdatedListener?: () => void;
 
-  private removeEventCreatedListener: (() => void) | null = null;
-  private removeEventPaymentUpdatedListener: (() => void) | null = null;
+  private removeEventCreatedListener?: () => void;
+  private removeEventPaymentUpdatedListener?: () => void;
 
-  private removeExpenseCreatedListener: (() => void) | null = null;
+  private removeExpenseCreatedListener?: () => void;
+  private removeCashTransactionListener?: () => void;
 
   constructor(private router: Router) {}
 
@@ -58,133 +57,214 @@ export class ODashboard implements OnInit, OnDestroy {
 
     this.getTrialProgress();
 
-    // Initial API calls 
+    // Initial dashboard API call
     this.loadDashboardSummary();
 
-    // Studio billing - new bill
+    // Studio billing
     this.removeBillCreatedListener =
-      this.socketService.onBillCreated(() => { 
+      this.socketService.onBillCreated(() => {
         this.loadDashboardSummary();
       });
 
-    // Studio billing - payment updated
     this.removePaymentUpdatedListener =
-      this.socketService.onBillPaymentUpdated(() => { 
+      this.socketService.onBillPaymentUpdated(() => {
         this.loadDashboardSummary();
       });
 
-    // Album billing - new album
+    // Album billing
     this.removeAlbumCreatedListener =
       this.socketService.onAlbumCreated(() => {
         this.loadDashboardSummary();
       });
 
-    // Album billing - payment updated
     this.removeAlbumPaymentUpdatedListener =
       this.socketService.onAlbumPaymentUpdated(() => {
         this.loadDashboardSummary();
       });
 
-    // Event booking - new booking
+    // Event booking
     this.removeEventCreatedListener =
       this.socketService.onEventCreated(() => {
         this.loadDashboardSummary();
       });
 
-    // Event booking - payment updated
     this.removeEventPaymentUpdatedListener =
       this.socketService.onEventPaymentUpdated(() => {
         this.loadDashboardSummary();
       });
 
-    // Expense created
+    // Expense
     this.removeExpenseCreatedListener =
       this.socketService.onExpenseCreated(() => {
         this.loadDashboardSummary();
       });
 
-      this.socketService.onCashTransactionCreated(() => {
-  this.loadDashboardSummary();
-});
+    // Cash management
+    this.removeCashTransactionListener =
+      this.socketService.onCashTransactionCreated((data) => {
+        console.log('Cash transaction received:', data);
+        this.loadDashboardSummary();
+      });
   }
 
-  // Existing billing summary
-  // loadBillingSummary(): void {
+  // =====================================
+  // DASHBOARD SUMMARY
+  // =====================================
 
-  //   this.billingService.getBillingSummary().subscribe({
-  //     next: (response) => {
-
-  //       if (!response.success || !response.data) return;
-
-  //       this.billingSummary = response.data;
-
-  //       this.updateDashboardCards(response.data);
-  //     },
-  //     error: (error) => {
-  //       console.error('Billing summary loading failed:', error);
-  //     }
-  //   });
-  // }
-
-  // Overall dashboard summary
   loadDashboardSummary(): void {
+
+    this.loading = true;
 
     this.billingService.getDashboardSummary().subscribe({
       next: (response) => {
 
-        if (!response.success || !response.data) return;
+        if (response.success && response.data) {
+          this.dashboardSummary = response.data;
+          console.log('Dashboard summary:', this.dashboardSummary);
+        }
 
-        this.dashboardSummary = response.data;
-        console.log(this.dashboardSummary)
-        this.cdr.detectChanges();
+        this.loading = false;
+        this.cdr.markForCheck();
       },
+
       error: (error) => {
         console.error('Dashboard summary loading failed:', error);
+        this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
 
-  // Existing billing cards
-  private updateDashboardCards(summary: BillingSummary): void {
+  // =====================================
+  // FINANCIAL SUMMARY GETTERS
+  // =====================================
 
-    const formatCurrency = (amount: number) =>
-      '₹' + amount.toLocaleString('en-IN');
-
-    this.dashboardCards = [
-      {
-        label: 'Total Bills',
-        count: summary.today.totalBills,
-        icon: 'bi bi-receipt',
-        color: '#e2f8ed'
-      },
-      {
-        label: 'Total Sales',
-        count: formatCurrency(summary.today.totalCollection),
-        icon: 'bi bi-wallet2',
-        color: '#eee5ff'
-      },
-      {
-        label: 'UPI Collection',
-        count: formatCurrency(summary.today.upiCollection),
-        icon: 'bi bi-qr-code-scan',
-        color: '#fff0dc'
-      },
-      {
-        label: 'Cash Collection',
-        count: formatCurrency(summary.today.cashCollection),
-        icon: 'bi bi-cash-stack',
-        color: '#ffe5eb'
-      }
-    ];
-
-    this.cdr.detectChanges();
+  get collectionTotal(): number {
+    return this.dashboardSummary?.collection?.total ?? 0;
   }
 
-  // Currency formatting for HTML
+  get collectionToday(): number {
+    return this.dashboardSummary?.collection?.today ?? 0;
+  }
+
+  get collectionMonthly(): number {
+    return this.dashboardSummary?.collection?.monthly ?? 0;
+  }
+
+  get expenseTotal(): number {
+    return this.dashboardSummary?.expenses?.total ?? 0;
+  }
+
+  get expenseToday(): number {
+    return this.dashboardSummary?.expenses?.today ?? 0;
+  }
+
+  get expenseMonthly(): number {
+    return this.dashboardSummary?.expenses?.monthly ?? 0;
+  }
+
+  get salesTotal(): number {
+    return this.dashboardSummary?.sales?.total ?? 0;
+  }
+
+  get outstandingAmount(): number {
+    return this.dashboardSummary?.outstandingAmount ?? 0;
+  }
+
+  get netOperatingBalance(): number {
+    return this.dashboardSummary?.netOperatingBalance ?? 0;
+  }
+
+  get cashBalance(): number {
+    return this.dashboardSummary?.cashManagement?.cash?.balance ?? 0;
+  }
+
+  get bankBalance(): number {
+    return this.dashboardSummary?.cashManagement?.bank?.balance ?? 0;
+  }
+
+  get totalAvailableBalance(): number {
+    return this.dashboardSummary?.cashManagement?.totalAvailableBalance ?? 0;
+  }
+
+  get studioBillingSales(): number {
+    return this.dashboardSummary?.sales?.studioBilling ?? 0;
+  }
+
+  get albumBillingSales(): number {
+    return this.dashboardSummary?.sales?.albumBilling ?? 0;
+  }
+
+  get eventBookingSales(): number {
+    return this.dashboardSummary?.sales?.eventBooking ?? 0;
+  }
+
+  // =====================================
+  // SALES COLLECTION PROGRESS
+  // =====================================
+
+  get collectionProgress(): number {
+
+    if (this.salesTotal <= 0) {
+      return 0;
+    }
+
+    return Math.min(
+      100,
+      Math.round((this.collectionTotal / this.salesTotal) * 100)
+    );
+  }
+
+  get outstandingProgress(): number {
+
+    if (this.salesTotal <= 0) {
+      return 0;
+    }
+
+    return Math.min(
+      100,
+      Math.round((this.outstandingAmount / this.salesTotal) * 100)
+    );
+  }
+
+  get studioSalesProgress(): number {
+    return this.getSalesPercentage(this.studioBillingSales);
+  }
+
+  get albumSalesProgress(): number {
+    return this.getSalesPercentage(this.albumBillingSales);
+  }
+
+  get eventSalesProgress(): number {
+    return this.getSalesPercentage(this.eventBookingSales);
+  }
+
+  private getSalesPercentage(amount: number): number {
+
+    if (this.salesTotal <= 0) {
+      return 0;
+    }
+
+    return Math.min(
+      100,
+      Math.round((amount / this.salesTotal) * 100)
+    );
+  }
+
+  // =====================================
+  // CURRENCY
+  // =====================================
+
   formatCurrency(amount: number | null | undefined): string {
 
-    return '₹' + (amount ?? 0).toLocaleString('en-IN');
+    return '₹' + Number(amount ?? 0).toLocaleString('en-IN', {
+      maximumFractionDigits: 2
+    });
   }
+
+  // =====================================
+  // SUBSCRIPTION
+  // =====================================
 
   getRemainingDays(endDate: string | null | undefined): number {
 
@@ -231,7 +311,10 @@ export class ODashboard implements OnInit, OnDestroy {
 
     this.progressPercent = Math.min(
       100,
-      Math.max(0, Math.round((remainingDays / totalDays) * 100))
+      Math.max(
+        0,
+        Math.round((remainingDays / totalDays) * 100)
+      )
     );
   }
 
@@ -239,21 +322,23 @@ export class ODashboard implements OnInit, OnDestroy {
     this.router.navigate(['/studio-owner/plan']);
   }
 
+  // =====================================
+  // DESTROY SOCKET LISTENERS
+  // =====================================
+
   ngOnDestroy(): void {
 
-    // Remove Studio Billing listeners
     this.removeBillCreatedListener?.();
     this.removePaymentUpdatedListener?.();
 
-    // Remove Album Billing listeners
     this.removeAlbumCreatedListener?.();
     this.removeAlbumPaymentUpdatedListener?.();
 
-    // Remove Event Booking listeners
     this.removeEventCreatedListener?.();
     this.removeEventPaymentUpdatedListener?.();
 
-    // Remove Expense listener
     this.removeExpenseCreatedListener?.();
+    this.removeCashTransactionListener?.();
   }
+
 }

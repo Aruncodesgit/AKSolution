@@ -16,7 +16,7 @@
       </span>
 
       <h2>
-        Good morning, John <span class="wave">👋</span>
+        Good morning, {{authServiceData.currentUser()?.name }} <span class="wave">👋</span>
       </h2>
 
       <p>Here's what's happening with your studio today.</p>
@@ -38,7 +38,7 @@
         <div class="stat-top">
 
           <div class="stat-icon">
-            <i class="bi" [ngClass]="netValue < 0
+            <i class="bi" [ngClass]="netOperatingBalance < 0
             ? 'bi-graph-down-arrow'
             : 'bi-graph-up-arrow'">
             </i>
@@ -48,7 +48,7 @@
         </div>
 
         <h3>
-          ₹ {{ netValue | number:'1.0-2' }}
+          ₹ {{ netOperatingBalance | number:'1.0-2' }}
         </h3>
 
         <span class="stat-label">Net Operating Balance</span>
@@ -68,7 +68,7 @@
         </div>
 
         <h3>
-          ₹ {{ outstandingValue | number:'1.0-2' }}
+          ₹ {{ outstandingAmount | number:'1.0-2' }}
         </h3>
 
         <span class="stat-label">Outstanding Amount</span>

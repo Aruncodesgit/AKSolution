@@ -1,55 +1,443 @@
 <div class="row">
-    <div class="col-9">
-        <app-welcome-note></app-welcome-note>
-    </div>
-    <div class="col-3" style="    padding-left: 6px;">
-  
-  <div class="subscription-meter-card"
-    [ngClass]="'meter-' + planType.toLowerCase()">
+  <div class="col-9">
+    <app-welcome-note [netOperatingBalance]="netOperatingBalance"
+  [outstandingAmount]="outstandingAmount"></app-welcome-note>
+  </div>
+  <div class="col-3" style="    padding-left: 6px;">
 
-    <div class="meter-content">
+    <div class="subscription-meter-card" [ngClass]="'meter-' + planType.toLowerCase()">
 
-      <div class="meter-details">
-        <span class="eyebrow">YOUR SUBSCRIPTION</span>
+      <div class="meter-content">
 
-        <div class="plan-title">
-          <h4>{{ authServiceData.currentStudio()?.subscriptionPlan }}</h4>
-          <span class="plan-status">{{ authServiceData.currentStudio()?.subscriptionStatus }}</span>
+        <div class="meter-details">
+          <span class="eyebrow">YOUR SUBSCRIPTION</span>
+
+          <div class="plan-title">
+            <h4>{{ authServiceData.currentStudio()?.subscriptionPlan }}</h4>
+            <span class="plan-status">{{ authServiceData.currentStudio()?.subscriptionStatus }}</span>
+          </div>
+
+
+          <div class="expiry-info">
+            <small>
+              {{ authServiceData.currentStudio()?.subscriptionStatus }} expires
+            </small>
+            <strong>{{ authServiceData.currentStudio()?.trialEndDate | date:'fullDate' }}</strong>
+          </div>
         </div>
- 
 
-        <div class="expiry-info">
-          <small>
-            {{ authServiceData.currentStudio()?.subscriptionStatus }} expires
-          </small>
-          <strong>{{  authServiceData.currentStudio()?.trialEndDate | date:'fullDate' }}</strong>
+        <!-- Circular Meter -->
+        <div class="circle-meter" [style.--meter-progress]="progressPercent + '%'">
+
+          <div class="circle-inner">
+            <strong> {{ getRemainingDays(authServiceData.currentStudio()?.trialEndDate) }}</strong>
+            <span>DAYS LEFT</span>
+          </div>
+
         </div>
+
       </div>
 
-      <!-- Circular Meter -->
-      <div class="circle-meter"
-        [style.--meter-progress]="progressPercent + '%'">
+      <div class="meter-footer">
+        <span>Unlock all features with Premium</span>
 
-        <div class="circle-inner">
-          <strong> {{ getRemainingDays(authServiceData.currentStudio()?.trialEndDate) }}</strong>
-          <span>DAYS LEFT</span>
+        <button class="upgrade-btn" (click)="upgradePlan()">
+          <i class="bi bi-stars"></i>
+          Upgrade Now
+          <i class="bi bi-arrow-up-right"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- FINANCIAL DASHBOARD -->
+<div class="financial-dashboard">
+
+  <!-- SECTION HEADER -->
+  <div class="section-heading">
+    <div> 
+      <h5>Financial Overview</h5>
+      <p>Monitor your studio collections, expenses and sales.</p>
+    </div>
+
+    <span class="live-indicator">
+      <span></span>
+      Live Summary
+    </span>
+  </div>
+
+
+  <!-- COLLECTION / EXPENSE / SALES -->
+  <div class="row g-3 financial-main-row">
+
+    <!-- COLLECTION -->
+    <div class="col-xl-4 col-lg-6">
+
+      <div class="financial-panel collection-panel">
+
+        <div class="financial-panel-header">
+
+          <div class="panel-title-group">
+            <div class="financial-icon collection-icon">
+              <i class="bi bi-wallet2"></i>
+            </div>
+
+            <div>
+              <h6>Collections</h6>
+              <span>Money received from customers</span>
+            </div>
+          </div>
+
+          <span class="panel-label collection-label">INCOME</span>
+
+        </div>
+
+        <div class="financial-total">
+          <span>Total Collection</span>
+
+          <h3>{{ formatCurrency(collectionTotal) }}</h3>
+        </div>
+
+        <div class="financial-periods">
+
+          <div class="period-box">
+            <span>Today</span>
+            <strong>{{ formatCurrency(collectionToday) }}</strong>
+            <i class="bi bi-calendar-day"></i>
+          </div>
+
+          <div class="period-box">
+            <span>This Month</span>
+            <strong>{{ formatCurrency(collectionMonthly) }}</strong>
+            <i class="bi bi-calendar3"></i>
+          </div>
+
+        </div>
+
+        <div class="payment-breakdown">
+
+          <div class="breakdown-heading">
+            <span>Payment Breakdown</span>
+            <i class="bi bi-credit-card"></i>
+          </div>
+
+          <div class="payment-row">
+            <div class="payment-name">
+              <span class="payment-dot cash-dot"></span>
+              Cash Collection
+            </div>
+
+            <strong>
+              {{ formatCurrency(dashboardSummary?.collection?.cash) }}
+            </strong>
+          </div>
+
+          <div class="payment-row">
+            <div class="payment-name">
+              <span class="payment-dot upi-dot"></span>
+              UPI Collection
+            </div>
+
+            <strong>
+              {{ formatCurrency(dashboardSummary?.collection?.upi) }}
+            </strong>
+          </div>
+
         </div>
 
       </div>
 
     </div>
 
-    <div class="meter-footer">
-  <span>Unlock all features with Premium</span>
 
-  <button class="upgrade-btn" (click)="upgradePlan()">
-    <i class="bi bi-stars"></i>
-    Upgrade Now
-    <i class="bi bi-arrow-up-right"></i>
-  </button>
-</div>
+    <!-- EXPENSES -->
+    <div class="col-xl-4 col-lg-6">
 
-  </div> 
+      <div class="financial-panel expense-panel">
+
+        <div class="financial-panel-header">
+
+          <div class="panel-title-group">
+            <div class="financial-icon expense-icon">
+              <i class="bi bi-receipt-cutoff"></i>
+            </div>
+
+            <div>
+              <h6>Expenses</h6>
+              <span>Studio operational spending</span>
+            </div>
+          </div>
+
+          <span class="panel-label expense-label">OUTGOING</span>
+
+        </div>
+
+        <div class="financial-total">
+          <span>Total Expenses</span>
+
+          <h3>{{ formatCurrency(expenseTotal) }}</h3>
+        </div>
+
+        <div class="financial-periods">
+
+          <div class="period-box">
+            <span>Today</span>
+            <strong>{{ formatCurrency(expenseToday) }}</strong>
+            <i class="bi bi-calendar-day"></i>
+          </div>
+
+          <div class="period-box">
+            <span>This Month</span>
+            <strong>{{ formatCurrency(expenseMonthly) }}</strong>
+            <i class="bi bi-calendar3"></i>
+          </div>
+
+        </div>
+
+        <div class="payment-breakdown">
+
+          <div class="breakdown-heading">
+            <span>Payment Breakdown</span>
+            <i class="bi bi-credit-card"></i>
+          </div>
+
+          <div class="payment-row">
+            <div class="payment-name">
+              <span class="payment-dot cash-dot"></span>
+              Cash Expenses
+            </div>
+
+            <strong>
+              {{ formatCurrency(dashboardSummary?.expenses?.cash) }}
+            </strong>
+          </div>
+
+          <div class="payment-row">
+            <div class="payment-name">
+              <span class="payment-dot upi-dot"></span>
+              UPI Expenses
+            </div>
+
+            <strong>
+              {{ formatCurrency(dashboardSummary?.expenses?.upi) }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
+
+
+    <!-- SALES BREAKDOWN - TOP RIGHT -->
+    <div class="col-xl-4 col-lg-12">
+
+      <div class="financial-panel sales-panel">
+
+        <div class="financial-panel-header">
+
+          <div class="panel-title-group">
+            <div class="financial-icon sales-icon">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+
+            <div>
+              <h6>Sales Breakdown</h6>
+              <span>Sales by business module</span>
+            </div>
+          </div>
+
+          <span class="panel-label sales-label">SALES</span>
+
+        </div>
+
+        <div class="sales-total">
+          <span>Total Sales</span>
+          <h3>{{ formatCurrency(salesTotal) }}</h3>
+        </div>
+
+        <!-- STUDIO BILLING -->
+        <div class="sales-module">
+
+          <div class="sales-module-info">
+            <div class="sales-module-name">
+              <span class="sales-dot studio-dot"></span>
+              Studio Billing
+            </div>
+
+            <strong>{{ formatCurrency(studioBillingSales) }}</strong>
+          </div>
+
+          <div class="sales-track">
+            <div
+              class="studio-progress"
+              [style.width.%]="studioSalesProgress">
+            </div>
+          </div>
+
+          <small>{{ studioSalesProgress }}% of sales</small>
+
+        </div>
+
+
+        <!-- ALBUM BILLING -->
+        <div class="sales-module">
+
+          <div class="sales-module-info">
+            <div class="sales-module-name">
+              <span class="sales-dot album-dot"></span>
+              Album Billing
+            </div>
+
+            <strong>{{ formatCurrency(albumBillingSales) }}</strong>
+          </div>
+
+          <div class="sales-track">
+            <div
+              class="album-progress"
+              [style.width.%]="albumSalesProgress">
+            </div>
+          </div>
+
+          <small>{{ albumSalesProgress }}% of sales</small>
+
+        </div>
+
+
+        <!-- EVENT BOOKING -->
+        <div class="sales-module">
+
+          <div class="sales-module-info">
+            <div class="sales-module-name">
+              <span class="sales-dot event-dot"></span>
+              Event Booking
+            </div>
+
+            <strong>{{ formatCurrency(eventBookingSales) }}</strong>
+          </div>
+
+          <div class="sales-track">
+            <div
+              class="event-progress"
+              [style.width.%]="eventSalesProgress">
+            </div>
+          </div>
+
+          <small>{{ eventSalesProgress }}% of sales</small>
+
+        </div> 
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- CASH AND BANK POSITION -->
+  <!-- ACCOUNT BALANCES -->
+<div class="account-balance-strip">
+
+  <div class="account-heading">
+    <div>
+      <h5>Account Balances</h5>
+      <p>Current financial position of your studio</p>
+    </div>
+
+    <span class="balance-live">
+      <span></span>
+      Live
+    </span>
+  </div>
+
+  <div class="account-balance-items">
+
+    <!-- CASH -->
+    <div class="account-item">
+      <div class="account-icon cash-account-icon">
+        <i class="bi bi-wallet2"></i>
+      </div>
+
+      <div class="account-info">
+        <span>Cash in Hand</span>
+        <h4 [class.negative-balance]="cashBalance < 0">
+          {{ formatCurrency(cashBalance) }}
+        </h4>
+      </div>
+    </div>
+
+    <div class="account-divider"></div>
+
+    <!-- BANK -->
+    <div class="account-item">
+      <div class="account-icon bank-account-icon">
+        <i class="bi bi-bank"></i>
+      </div>
+
+      <div class="account-info">
+        <span>Bank Balance</span>
+        <h4 [class.negative-balance]="bankBalance < 0">
+          {{ formatCurrency(bankBalance) }}
+        </h4>
+      </div>
+    </div>
+
+    <div class="account-divider"></div>
+
+    <!-- TOTAL -->
+    <div class="account-item total-account">
+      <div class="account-icon total-account-icon">
+        <i class="bi bi-wallet-fill"></i>
+      </div>
+
+      <div class="account-info">
+        <span>Total Available Balance</span>
+        <h4 [class.negative-balance]="totalAvailableBalance < 0">
+          {{ formatCurrency(totalAvailableBalance) }}
+        </h4>
+      </div>
+    </div>
+
+  </div>
+
 </div>
-<app-cards [cards]="dashboardCards"></app-cards>
+
+
+  <!-- CHART AREA -->
+  <div class="dashboard-panel chart-panel">
+
+    <div class="panel-heading">
+
+      <div>
+        <h5>Collection & Expense Trends</h5>
+        <p>Track your studio's financial movement over time.</p>
+      </div>
+
+      <div class="chart-icon">
+        <i class="bi bi-bar-chart-line-fill"></i>
+      </div>
+
+    </div>
+
+    <div class="chart-placeholder">
+
+      <div class="chart-placeholder-icon">
+        <i class="bi bi-graph-up"></i>
+      </div>
+
+      <h6>Financial Performance Chart</h6>
+
+      <p>
+        Your collection and expense trend chart will appear here.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- <app-cards [cards]="dashboardCards"></app-cards> -->

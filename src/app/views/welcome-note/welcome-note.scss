@@ -2,7 +2,7 @@
 .dashboard-welcome {
   position: relative;
   width: 100%;
-  padding: 24px 32px;
+  padding: 20px 32px;
   overflow: hidden;
   border-radius: 20px;
   background: linear-gradient(
@@ -11,8 +11,7 @@
     #a13fc5 55%,
     #bd329e 100%
   );
-  color: #fff;
-  margin-bottom: 25px;
+  color: #fff; 
   box-shadow: 0 8px 22px rgba(132, 55, 199, 0.15);
 
   .welcome-inner {

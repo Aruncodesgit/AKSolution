@@ -250,3 +250,856 @@
     --meter-inner: #4c2b6a;
   }
 }
+
+.financial-dashboard {
+  margin-top: 20px;
+  padding-bottom: 25px;
+  color: #30364a;
+}
+
+// SECTION HEADER
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+
+  .section-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #8875cf;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+  }
+
+  h5 {
+    font-size: 16px;
+    font-weight: 750;
+    color: #30364a;
+    margin: 0 0 5px;
+  }
+
+  p {
+    color: #969daf;
+    font-size: 11px;
+    margin: 0;
+  }
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #edfaf3;
+  color: #299c68;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #36b77a;
+    box-shadow: 0 0 0 3px rgba(54, 183, 122, 0.12);
+  }
+}
+
+
+// MAIN FINANCIAL PANELS
+.financial-main-row {
+  margin-bottom: 28px;
+}
+
+.financial-panel {
+  height: 100%;
+  padding: 19px;
+  border: 1px solid #eceef4;
+  border-radius: 14px;
+  background: #fff;
+  transition: 0.25s ease;
+
+  &:hover {
+    border-color: #e2def5;
+    box-shadow: 0 9px 25px rgba(47, 43, 83, 0.055);
+  }
+}
+
+
+// PANEL HEADER
+.financial-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.panel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+
+  h6 {
+    margin: 0 0 4px;
+    color: #373d51;
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  span {
+    display: block;
+    color: #5e6169;
+    font-size: 11px;
+  }
+}
+
+.financial-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.collection-icon {
+  background: #eaf8f1;
+  color: #2eaa75;
+}
+
+.expense-icon {
+  background: #fff0ed;
+  color: #e77b69;
+}
+
+.sales-icon {
+  background: #edf1ff;
+  color: #6279d5;
+}
+
+.panel-label {
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.collection-label {
+  color: #299e6c;
+  background: #edfaf3;
+}
+
+.expense-label {
+  color: #d87564;
+  background: #fff1ee;
+}
+
+.sales-label {
+  color: #6478c8;
+  background: #f0f2ff;
+}
+
+
+// TOTAL VALUE
+.financial-total {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f8f9fc;
+  margin-bottom: 13px;
+
+  > span {
+    display: block;
+    color: #393d47;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  h3 {
+    margin: 0;
+    color: #343a50;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+}
+
+.collection-panel .financial-total {
+  background: #f0faf5;
+
+  h3 {
+    color: #269b6b;
+  }
+}
+
+.expense-panel .financial-total {
+  background: #fff5f2;
+
+  h3 {
+    color: #d87564;
+  }
+}
+
+
+// TODAY / MONTHLY
+.financial-periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 13px;
+
+  .period-box {
+    position: relative;
+    padding: 11px;
+    border: 1px solid #eff0f4;
+    border-radius: 9px;
+    overflow: hidden;
+
+    > span {
+      display: block;
+      color: #575a62;
+    font-size: 12px;
+    margin-bottom: 6px;
+    }
+
+    strong {
+      display: block;
+      color: #444b60;
+      font-size: 13px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    > i {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      color: #d9d8e8;
+      font-size: 19px;
+    }
+  }
+}
+
+
+// PAYMENT BREAKDOWN
+.payment-breakdown {
+  padding-top: 13px;
+  border-top: 1px solid #eff0f4;
+}
+
+.breakdown-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #72798d;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 12px;
+
+  i {
+    font-size: 13px;
+    color: #a0a5b4;
+  }
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .payment-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #3d3f45;
+    font-size: 12px;
+  }
+
+  strong {
+    color: #42495d;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+}
+
+.payment-dot,
+.sales-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.cash-dot {
+  background: #39b47d;
+}
+
+.upi-dot {
+  background: #7185df;
+}
+
+
+// SALES PANEL
+.sales-panel {
+  display: flex;
+  flex-direction: column;
+
+  .sales-total {
+    padding: 14px;
+    background: #f2f3ff;
+    border-radius: 10px;
+    margin-bottom: 18px;
+
+    span {
+      display: block;
+      color: #8c91ae;
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    h3 {
+      color: #6576ce;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+}
+
+.sales-module {
+  margin-bottom: 6px;
+
+  .sales-module-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+
+    strong {
+      color: #41485c;
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+  }
+
+  .sales-module-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #737b90;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .studio-dot {
+    background: #687bd4;
+  }
+
+  .album-dot {
+    background: #a176ce;
+  }
+
+  .event-dot {
+    background: #e4a34d;
+  }
+
+  .sales-track {
+    height: 6px;
+    background: #f0f1f5;
+    border-radius: 10px;
+    overflow: hidden;
+
+    div {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+  }
+
+  .studio-progress {
+    background: #687bd4;
+  }
+
+  .album-progress {
+    background: #a176ce;
+  }
+
+  .event-progress {
+    background: #e4a34d;
+  }
+
+  > small {
+    display: block;
+    color: #a0a5b2;
+    font-size: 9px;
+    text-align: right;
+    margin-top: 5px;
+  }
+}
+
+.sales-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: auto;
+  padding: 10px;
+  background: #f8f8fc;
+  border-radius: 7px;
+  color: #969bad;
+  font-size: 9px;
+  line-height: 1.5;
+
+  i {
+    color: #8474c9;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+}
+
+
+// CASH & BANK
+.cash-heading {
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.total-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f0edff;
+  color: #7665c7;
+  font-size: 10px;
+  white-space: nowrap;
+
+  strong {
+    font-size: 13px;
+  }
+}
+
+.cash-balance-section {
+  margin-bottom: 27px;
+}
+
+.balance-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 115px;
+  padding: 20px;
+  border: 1px solid #eceef4;
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+  transition: 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(36, 42, 70, 0.05);
+  }
+
+  .balance-card-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+  }
+
+  .balance-details {
+    position: relative;
+    z-index: 2;
+
+    > span {
+      color: #82899a;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    h3 {
+      color: #30364a;
+      font-size: 23px;
+      font-weight: 750;
+      margin: 5px 0 3px;
+    }
+
+    small {
+      color: #a0a5b2;
+      font-size: 10px;
+    }
+  }
+
+  .negative-balance {
+    color: #d95d65 !important;
+  }
+
+  .balance-decoration {
+    position: absolute;
+    right: 18px;
+    bottom: -15px;
+    font-size: 85px;
+    opacity: 0.055;
+  }
+}
+
+.cash-balance {
+  .balance-card-icon {
+    color: #269f70;
+    background: #e9f8f0;
+  }
+
+  .balance-decoration {
+    color: #269f70;
+  }
+}
+
+.bank-balance {
+  .balance-card-icon {
+    color: #5977d2;
+    background: #edf1ff;
+  }
+
+  .balance-decoration {
+    color: #5977d2;
+  }
+}
+
+
+// CHART PANEL
+.chart-panel {
+  min-height: 350px;
+  padding: 20px;
+  border: 1px solid #eceef4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+
+  h5 {
+    color: #30364a;
+    font-size: 14px;
+    font-weight: 750;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #9a9faf;
+    font-size: 10px;
+    margin: 0;
+  }
+}
+
+.chart-icon {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0edff;
+  color: #7665c7;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.chart-placeholder {
+  min-height: 255px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  border: 1px dashed #dedfeb;
+  border-radius: 10px;
+  background: #fcfcfe;
+  text-align: center;
+
+  .chart-placeholder-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #f0edff;
+    color: #7766ca;
+    font-size: 25px;
+    margin-bottom: 14px;
+  }
+
+  h6 {
+    color: #50586d;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  p {
+    max-width: 270px;
+    color: #a0a5b2;
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+
+// RESPONSIVE
+@media (max-width: 1199px) {
+  .sales-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .financial-panel {
+    padding: 16px;
+  }
+
+  .cash-heading {
+    align-items: flex-start;
+  }
+
+  .total-balance {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .balance-card {
+    padding: 16px;
+
+    .balance-details h3 {
+      font-size: 21px;
+    }
+  }
+
+  .chart-panel {
+    padding: 16px;
+  }
+
+  .chart-placeholder {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 420px) {
+  .financial-periods {
+    gap: 6px;
+
+    .period-box {
+      padding: 9px 7px;
+
+      strong {
+        font-size: 11px;
+      }
+    }
+  }
+
+  .financial-panel-header {
+    align-items: flex-start;
+  }
+
+  .panel-title-group {
+    gap: 8px;
+  }
+
+  .panel-label {
+    font-size: 7px;
+  }
+}
+
+.account-balance-strip {
+  background: #fff;
+  border: 1px solid #eceef4;
+  border-radius: 13px;
+  padding: 18px 21px;
+  margin-bottom: 25px;
+  transition: 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 7px 20px rgba(36, 42, 70, 0.04);
+  }
+}
+
+.account-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+
+  h5 {
+    font-size: 14px;
+    font-weight: 750;
+    color: #30364a;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 10px;
+    color: #969daf;
+    margin: 0;
+  }
+}
+
+.balance-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #edfaf3;
+  color: #299c68;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 9px;
+  font-weight: 650;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #36b77a;
+  }
+}
+
+.account-balance-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.account-icon {
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.cash-account-icon {
+  background: #eaf8f1;
+  color: #299f70;
+}
+
+.bank-account-icon {
+  background: #edf1ff;
+  color: #5977d2;
+}
+
+.total-account-icon {
+  background: #f0edff;
+  color: #7665c7;
+}
+
+.account-info {
+  min-width: 0;
+
+  span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #9299aa;
+    margin-bottom: 5px;
+    white-space: nowrap;
+  }
+
+  h4 {
+    margin: 0;
+    color: #30364a;
+    font-size: 19px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+}
+
+.negative-balance {
+  color: #d95d65 !important;
+}
+
+.account-divider {
+  width: 1px;
+  height: 38px;
+  background: #eceef4;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .account-balance-strip {
+    padding: 16px;
+  }
+
+  .account-balance-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+  }
+
+  .account-divider {
+    display: none;
+  }
+
+  .total-account {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid #eff0f4;
+  }
+}
+
+@media (max-width: 420px) {
+  .account-balance-items {
+    grid-template-columns: 1fr;
+  }
+
+  .total-account {
+    grid-column: auto;
+  }
+}

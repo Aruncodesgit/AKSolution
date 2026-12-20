@@ -125,24 +125,17 @@
         <div class="section-heading">
           {{ sideNavigationLabels?.section?.overview }}
         </div>
-        <div class="nav-group">
-          <a class="nav-link active" data-bs-toggle="collapse" href="#usersMenu" role="button" aria-expanded="true"
-            aria-controls="usersMenu">
-            <span class="nav-icon">
-              <i class="bi bi-people"></i>
-            </span>
-            <span class="nav-text">{{ sideNavigationLabels?.menu?.home
-                }}</span>
-            <i class="bi bi-chevron-right nav-arrow"></i>
-          </a>
-          <div class="collapse" id="usersMenu">
-            <div class="submenu">
-              <a routerLink="/studio-owner/dashboard" class="submenu-link"  routerLinkActive="active">{{ sideNavigationLabels?.menu?.dashboard
-                }}</a>
-              <a href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.revenue }}</a>
-            </div>
-          </div>
-        </div> 
+
+         <a class="nav-link"  routerLink="/studio-owner/dashboard"  routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-speedometer2"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.dashboard }}
+          </span>
+        </a>
+
+         
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#studioMenu" role="button" aria-expanded="true"
             aria-controls="studioMenu">

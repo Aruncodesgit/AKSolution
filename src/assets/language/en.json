@@ -12,13 +12,11 @@
       "platform_management": "Platform Management",
       "AccountManagement" : "Account & Subscription"
     },
-    "menu": {
-      "home": "Home",
+    "menu": { 
       "dashboard": "Dashboard",
       "studio_management": "Studio Management",
       "subscriptions": "Subscriptions & Plans",
-      "payments": "Payments & Transactions",
-      "revenue": "Revenue & Analytics",
+      "payments": "Payments & Transactions", 
       "coupons": "Coupons & Offers",
       "notifications": "Notifications",
       "employees": "Add Employees",
