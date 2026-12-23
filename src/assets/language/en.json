@@ -34,6 +34,7 @@
       "albumbillingAll": "All Bills",
       "albumbillingCreate": "Create Bill", 
       "ledger": "Ledger",  
+      "refund": "Refunds",  
       "studioSettings": "Studio Settings",
       "cashManage": "Cash Management",
       "addCash": "Add / Minus", 

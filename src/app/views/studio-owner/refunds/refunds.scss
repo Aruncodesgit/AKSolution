@@ -1,0 +1,656 @@
+
+.refund-page {
+  color: #303044;
+
+  // Header
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #303044;
+    }
+
+    p {
+      font-size: 13px;
+      color: #858596;
+      margin: 0;
+    }
+  }
+
+  .btn-create {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(110deg, #873fda, #a33dc3);
+    transition: 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(137, 62, 205, 0.2);
+    }
+  }
+
+  // Summary
+  .summary-row {
+    margin-bottom: 20px;
+  }
+
+  .summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 13px;
+
+    .summary-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 21px;
+
+      &.purple {
+        background: #f2eafa;
+        color: #9048c7;
+      }
+
+      &.green {
+        background: #e8f7ef;
+        color: #269b65;
+      }
+
+      &.blue {
+        background: #eaf1ff;
+        color: #4b7bdc;
+      }
+    }
+
+    span {
+      display: block;
+      font-size: 12px;
+      color: #858596;
+      margin-bottom: 5px;
+    }
+
+    h4 {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      color: #303044;
+    }
+
+    small {
+      color: #a0a0ad;
+      font-size: 11px;
+    }
+  }
+
+  // Table card
+  .table-card {
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 14px;
+    padding: 0 27px 20px;
+    overflow: hidden;
+  }
+
+  .table-card-header {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeef3;
+    margin-bottom: 20px;
+
+    h5 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #303044;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #9999a6;
+      margin: 0;
+    }
+
+    .total-badge {
+      background: #f3ebfb;
+      color: #8c46c4;
+      border-radius: 20px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+
+  // Table
+  .refund-table {
+    width: 100%;
+    min-width: 950px;
+    margin-bottom: 0;
+
+    thead {
+      background: #fafafd;
+
+      th {
+        height: 55px;
+        padding: 15px;
+        border: 0;
+        background: #fafafd;
+        color: #555568;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+    }
+
+    tbody {
+      .refund-main-row {
+        td {
+          height: 85px;
+          padding: 14px 15px;
+          border-bottom: 1px solid #f0f0f4;
+          vertical-align: middle;
+          font-size: 13px;
+          color: #555568;
+        }
+
+        &:hover {
+          background: #fcfbfe;
+        }
+      }
+    }
+
+    .refund-reference {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      strong {
+        font-size: 13px;
+        font-weight: 700;
+        color: #9146c5;
+      }
+
+      small {
+        font-size: 11px;
+        color: #77778a;
+      }
+    }
+
+    .booking-number {
+      color: #555568;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .date-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      white-space: nowrap;
+
+      small {
+        color: #9999a6;
+        font-size: 11px;
+      }
+    }
+
+    .payment-badge {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+
+      &.cash {
+        background: #e9f7ef;
+        color: #269766;
+      }
+
+      &.upi {
+        background: #edf1ff;
+        color: #5876d2;
+      }
+    }
+
+    .refund-amount {
+      color: #269766;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .notes-text {
+      display: block;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #858596;
+      font-size: 12px;
+    }
+
+    .empty-state {
+      padding: 55px 15px;
+      text-align: center;
+
+      i {
+        font-size: 34px;
+        color: #c5a6dc;
+      }
+
+      h6 {
+        margin: 12px 0 5px;
+        font-weight: 700;
+        color: #555568;
+      }
+
+      p {
+        font-size: 12px;
+        color: #9999a6;
+        margin: 0;
+      }
+    }
+  }
+
+  // Action
+  .action-buttons {
+    display: flex;
+    gap: 7px;
+
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #e9e9ef;
+      background: #fff;
+      color: #77778a;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.2s;
+
+      &:hover,
+      &.active {
+        color: #9146c5;
+        border-color: #c9a4e2;
+        background: #faf6fd;
+      }
+    }
+  }
+
+  // Inline expansion
+  .refund-expanded-row {
+    background: #fbf9fd;
+
+    > td {
+      padding: 0 !important;
+      border-bottom: 1px solid #eeeef3;
+    }
+  }
+
+  .refund-expanded-content {
+    padding: 22px 25px;
+    border-left: 3px solid #9146c5;
+    background: #fbf9fd;
+  }
+
+  .expanded-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h6 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #383849;
+      margin-bottom: 4px;
+    }
+
+    small {
+      color: #9999a6;
+      font-size: 11px;
+    }
+
+    .refund-status {
+      background: #e9f7ef;
+      color: #269766;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+
+  .expanded-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 25px;
+  }
+
+  .expanded-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      font-size: 11px;
+      color: #9999a6;
+    }
+
+    strong {
+      font-size: 12px;
+      color: #444456;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .expanded-notes {
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 8px;
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #9999a6;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #555568;
+      margin: 0;
+    }
+  }
+
+  // Pagination
+  .pagination-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    margin-top: 10px;
+    border-top: 1px solid #f0f0f4;
+
+    .pagination-info {
+      font-size: 12px;
+      color: #77778a;
+
+      strong {
+        color: #444456;
+      }
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pagination-btn,
+    .pagination-current {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .pagination-btn {
+      background: transparent;
+      color: #888899;
+
+      &:hover:not(:disabled) {
+        background: #f5eefb;
+        color: #9146c5;
+      }
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+
+    .pagination-current {
+      background: #9146c5;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  }
+
+  // New Refund Modal
+  .modal-backdrop-custom {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 25, 40, 0.45);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
+  }
+
+  .custom-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(20, 15, 35, 0.18);
+  }
+
+  .modal-header-custom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eeeef3;
+
+    h5 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #303044;
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #9999a6;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .modal-close {
+      border: 0;
+      background: transparent;
+      color: #888899;
+      font-size: 17px;
+      padding: 2px 5px;
+
+      &:hover {
+        color: #9146c5;
+      }
+    }
+  }
+
+  .modal-body-custom {
+    padding: 23px 24px;
+
+    .form-group {
+      margin-bottom: 17px;
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #555568;
+
+        span {
+          color: #dc5968;
+        }
+      }
+
+      .form-control,
+      .form-select {
+        min-height: 43px;
+        border: 1px solid #e7e7ed;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #444456;
+        box-shadow: none;
+
+        &:focus {
+          border-color: #a66bce;
+          box-shadow: 0 0 0 3px rgba(145, 70, 197, 0.08);
+        }
+      }
+
+      textarea.form-control {
+        min-height: 85px;
+        resize: vertical;
+      }
+    }
+  }
+
+  .modal-footer-custom {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #eeeef3;
+
+    button {
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-cancel {
+      border: 1px solid #e5e5eb;
+      background: #fff;
+      color: #77778a;
+    }
+
+    .btn-submit {
+      border: 0;
+      background: linear-gradient(110deg, #873fda, #a33dc3);
+      color: #fff;
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 992px) {
+  .refund-page {
+    .expanded-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .refund-page {
+    .page-header {
+      align-items: flex-start;
+      gap: 12px;
+
+      h4 {
+        font-size: 18px;
+      }
+
+      .btn-create {
+        padding: 10px 13px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+    }
+
+    .table-card {
+      padding: 0 14px 15px;
+    }
+
+    .summary-card {
+      padding: 15px;
+    }
+
+    .pagination-footer {
+      align-items: flex-start;
+      gap: 15px;
+      flex-direction: column;
+    }
+
+    .custom-modal {
+      max-height: 95vh;
+    }
+
+    .modal-header-custom,
+    .modal-body-custom,
+    .modal-footer-custom {
+      padding-left: 17px;
+      padding-right: 17px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .refund-page {
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+
+      .btn-create {
+        align-self: flex-start;
+      }
+    }
+
+    .refund-expanded-content {
+      padding: 17px 15px;
+    }
+
+    .expanded-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .expanded-heading {
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+}

@@ -1,3 +1,11 @@
+export interface MonthlySummary {
+  month: number;
+  collection: number;
+  expenses: number;
+  refunds: number;
+  sales: number;
+  outstandingAmount: number;
+}
 
 export interface DashboardSummaryResponse {
   success: boolean;
@@ -20,6 +28,14 @@ export interface DashboardSummaryResponse {
       upi: number;
     };
 
+    refunds: {
+      today: number;
+      monthly: number;
+      total: number;
+      cash: number;
+      upi: number;
+    };
+
     sales: {
       total: number;
       studioBilling: number;
@@ -28,23 +44,25 @@ export interface DashboardSummaryResponse {
     };
 
     outstandingAmount: number;
-
+    netCollection: number;
     netOperatingBalance: number;
 
+    monthlySummary: MonthlySummary[];
+
     cashManagement: {
-      cash: {
-        totalIncome: number;
-        totalExpenses: number;
-        balance: number;
-      };
-
-      bank: {
-        totalIncome: number;
-        totalExpenses: number;
-        balance: number;
-      };
-
-      totalAvailableBalance: number;
-    };
+  cash: {
+    totalIncome: number;
+    totalRefunds: number;
+    totalExpenses: number;
+    balance: number;
+  };
+  upi: {
+    totalIncome: number;
+    totalRefunds: number;
+    totalExpenses: number;
+    balance: number;
+  };
+  totalAvailableBalance: number;
+};
   };
 }

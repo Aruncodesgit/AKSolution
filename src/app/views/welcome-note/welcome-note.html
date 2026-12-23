@@ -44,6 +44,23 @@
             </i>
           </div>
 
+          <span class="result-status"
+        [ngClass]="{
+          'status-profit': resultType === 'PROFIT',
+          'status-loss': resultType === 'LOSS',
+          'status-neutral': resultType === 'NEUTRAL'
+        }">
+
+        <i class="bi"
+          [ngClass]="{
+            'bi-arrow-up-right': resultType === 'PROFIT',
+            'bi-arrow-down-right': resultType === 'LOSS',
+            'bi-dash-lg': resultType === 'NEUTRAL'
+          }">
+        </i>
+
+        {{ resultType || 'NEUTRAL' }}
+      </span>
 
         </div>
 

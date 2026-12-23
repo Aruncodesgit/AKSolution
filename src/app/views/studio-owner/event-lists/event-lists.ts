@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EventService } from '../../../core/services/event.service';
 import { EventBooking, EventFilters, EventPayment } from '../../../models/request';
@@ -12,7 +12,7 @@ import { EventBooking, EventFilters, EventPayment } from '../../../models/reques
   styleUrl: './event-lists.scss'
 })
 export class EventLists implements OnInit {
-
+  private cdr = inject(ChangeDetectorRef);
   bookings: any[] = [];
   expandedBookingId: string | null = null;
   expandedBooking: any = null;
@@ -108,9 +108,12 @@ export class EventLists implements OnInit {
           this.totalRecords = response.pagination?.total ?? this.bookings.length;
           this.totalPages = response.pagination?.totalPages ?? 1;
           this.statusCounts = response.statusCounts || {};
+            this.isLoading = false;
+          this.cdr.detectChanges()
+          
         }
 
-        this.isLoading = false;
+      
       },
       error: (error) => {
         this.errorMessage =
@@ -183,6 +186,8 @@ export class EventLists implements OnInit {
       next: (response) => {
         if (response.success) {
           this.expandedBooking = response.data?.event || response.data;
+            this.isLoading = false;
+          this.cdr.detectChanges()
         }
       },
       error: (error) => {

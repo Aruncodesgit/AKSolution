@@ -11,24 +11,15 @@ import { WelcomeNote } from '../../welcome-note/welcome-note';
 
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
-import { BillingService } from '../../../core/services/billing.service';
 import { SocketService } from '../../../core/services/socket.service';
 
 import { DashboardSummaryResponse } from '../../../models/response/dashboard-summary-response.model';
-import { BaseChartDirective } from 'ng2-charts';
-import {
-  Chart,
-  ChartData,
-  ChartOptions,
-  registerables
-} from 'chart.js';
-
-Chart.register(...registerables);
-
+import { DashboardService } from '../../../core/services/dashboard.service';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-o-dashboard',
   standalone: true,
-  imports: [BaseChartDirective, CommonModule, WelcomeNote],
+  imports: [CommonModule, WelcomeNote, FormsModule],
   templateUrl: './o-dashboard.html',
   styleUrl: './o-dashboard.scss'
 })
@@ -36,7 +27,7 @@ export class ODashboard implements OnInit, OnDestroy {
 
   authServiceData = inject(AuthService);
 
-  private billingService = inject(BillingService);
+  private dashboardService = inject(DashboardService);
   private socketService = inject(SocketService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -46,81 +37,12 @@ export class ODashboard implements OnInit, OnDestroy {
   dashboardSummary: DashboardSummaryResponse['data'] | null = null;
 
   loading = false;
-  
-  public salesChartOptions: ChartOptions<'doughnut'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    cutout: '72%',
-    plugins: {
-      legend: {
-        display: false
-      },
-      tooltip: {
-        enabled: true
-      }
-    }
-  };
+  monthlySummaryToday: any;
 
-  public collectionExpenseChartData: ChartData<'bar'> = {
-    labels: ['Net Operating', 'Out Standing'],
-    datasets: [
-      {
-        label: 'Amount',
-        data: [0, 0],
-        backgroundColor: [
-          '#6579D5',
-          '#E5AA50'
-        ],
-        borderRadius: 8,
-        borderSkipped: false,
-        barThickness: 45
-      }
-    ]
-  };
-
-  public collectionExpenseChartOptions: ChartOptions<'bar'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: false
-      },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            return '₹' + Number(context.raw ?? 0).toLocaleString('en-IN');
-          }
-        }
-      }
-    },
-    scales: {
-      x: {
-        grid: {
-          display: false
-        },
-        border: {
-          display: false
-        }
-      },
-      y: {
-        beginAtZero: true,
-        grid: {
-          color: '#EEEEF3'
-        },
-        border: {
-          display: false
-        },
-        ticks: {
-          callback: (value) => {
-            return '₹' + Number(value).toLocaleString('en-IN');
-          }
-        }
-      }
-    }
-  };
 
   salesChartData: any;
   isChartVisible: boolean = true;
+  outstandingAmounts: any;
   // Socket unsubscribe callbacks
   private removeBillCreatedListener?: () => void;
   private removePaymentUpdatedListener?: () => void;
@@ -134,12 +56,23 @@ export class ODashboard implements OnInit, OnDestroy {
   private removeExpenseCreatedListener?: () => void;
   private removeCashTransactionListener?: () => void;
 
+  isMonthDropdownOpen = false;
+
+  selectedPeriod: 'TODAY' | 'MONTH' | 'YEAR' = 'TODAY';
+
+  selectedMonth = '';
+
+  months: { label: string; value: string }[] = [];
+
+  dashboardPage = 0;
+
+  Math = Math;
   constructor(private router: Router) { }
 
   ngOnInit(): void {
 
     this.getTrialProgress();
-
+    this.initializeMonthOptions();
     // Initial dashboard API call
     this.loadDashboardSummary();
 
@@ -190,256 +123,375 @@ export class ODashboard implements OnInit, OnDestroy {
       });
   }
 
-  updateSalesChart(): void { 
-    this.salesChartData = {
-      labels: [
-        'Cash',
-        'UPI',
-        'Today'
-      ],
-      datasets: [
-        {
-          data: [
-            this.collectionCash,
-            this.collectionUPI,
-            this.collectionToday
-          ],
-          backgroundColor: [
-            '#6579D5',
-            '#A77BD0',
-            '#E5AA50'
-          ],
-          borderWidth: 0,
-          hoverOffset: 6
-        }
-      ]
-    };
+
+  private initializeMonthOptions(): void {
+    const currentDate = new Date();
+
+    const currentYear = currentDate.getFullYear();
+    const currentMonth = currentDate.getMonth();
+
+    this.selectedMonth =
+      `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+
+    this.months = Array.from({ length: 24 }, (_, index) => {
+      const date = new Date(currentYear, currentMonth - index, 1);
+
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+
+      return {
+        label: date.toLocaleDateString('en-IN', {
+          month: 'long',
+          year: 'numeric'
+        }),
+        value: `${year}-${String(month).padStart(2, '0')}`
+      };
+    });
   }
 
-  updateCollectionExpenseChart(): void {
-
-    this.collectionExpenseChartData = {
-      labels: ['Net Operating', 'Out'],
-      datasets: [
-        {
-          label: 'Amount',
-          data: [
-            this.netOperatingBalance,
-            this.outstandingAmount
-          ],
-          backgroundColor: [
-            '#6579D5',
-            '#E5AA50'
-          ],
-          borderRadius: 8,
-          borderSkipped: false,
-          barThickness: 45
-        }
-      ]
-    };
+  get selectedMonthLabel(): string {
+    return this.months.find(
+      month => month.value === this.selectedMonth
+    )?.label ?? 'Select Month';
   }
 
+  toggleMonthDropdown(): void {
+    this.isMonthDropdownOpen = !this.isMonthDropdownOpen;
+  }
 
-  public salesTrendChartData: ChartData<'line'> = {
-    labels: ['Cash', 'UPI'],
-    datasets: [
-      {
-        label: 'Sales',
-        data: [this.collectionCash, this.collectionUPI],
-        borderColor: '#8B50C7',
-        backgroundColor: 'rgba(139, 80, 199, 0.12)',
-        pointBackgroundColor: '#8B50C7',
-        pointRadius: 6,
-        tension: 0.4
-      }
-    ]
-  };
-
-  public salesTrendChartOptions: ChartOptions<'line'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { enabled: true }
-    },
-    scales: {
-      y: {
-        beginAtZero: true
-      }
+  changePeriod(period: 'TODAY' | 'MONTH' | 'YEAR'): void {
+    if (this.selectedPeriod === period) {
+      return;
     }
-  };
 
-  updateSalesTrendChart(): void {
-    this.salesTrendChartData = {
-      labels: ['Cash', 'UPI'],
-      datasets: [
-        {
-          label: 'Sales',
-          data: [this.collectionCash, this.collectionUPI],
-          borderColor: '#8B50C7',
-          backgroundColor: 'rgba(139, 80, 199, 0.12)',
-          pointBackgroundColor: '#8B50C7',
-          pointRadius: 6,
-          tension: 0.4
-        }
-      ]
-    };
+    this.selectedPeriod = period;
+    this.isMonthDropdownOpen = false;
+
+    this.loadDashboardSummary();
+    this.cdr.detectChanges();
   }
 
+  selectMonth(month: { label: string; value: string }): void {
+    if (
+      this.selectedMonth === month.value &&
+      this.selectedPeriod === 'MONTH'
+    ) {
+      this.isMonthDropdownOpen = false;
+      return;
+    }
 
+    this.selectedMonth = month.value;
+    this.selectedPeriod = 'MONTH';
+    this.isMonthDropdownOpen = false;
+
+    this.loadDashboardSummary();
+    this.cdr.detectChanges();
+  }
 
   // =====================================
   // DASHBOARD SUMMARY
   // =====================================
 
-  loadDashboardSummary(): void {
+  changeDashboardPage(page: number): void {
+    if (page < 0 || page > 1) return;
 
+    this.dashboardPage = page;
+  }
+
+  loadDashboardSummary(): void {
     this.loading = true;
 
-    this.billingService.getDashboardSummary().subscribe({
+    let params: {
+      type: 'TODAY' | 'MONTH' | 'YEAR';
+      month?: number;
+      year?: number;
+    };
+
+    if (this.selectedPeriod === 'TODAY') {
+
+      params = {
+        type: 'TODAY'
+      };
+
+    } else if (this.selectedPeriod === 'MONTH') {
+
+      const [year, month] = this.selectedMonth.split('-').map(Number);
+
+      params = {
+        type: 'MONTH',
+        month,
+        year
+      };
+
+    } else {
+
+      params = {
+        type: 'YEAR',
+        year: new Date().getFullYear()
+      };
+
+    }
+
+    this.dashboardService.getDashboardSummary(params).subscribe({
+
       next: (response) => {
 
-        if (response.success && response.data) {
-          this.dashboardSummary = response.data;
-          this.updateSalesChart();
-          this.updateCollectionExpenseChart();
-          this.updateSalesTrendChart()
-          console.log('Dashboard summary:', this.dashboardSummary);
-        }
+  if (response.success && response.data) {
 
-        this.loading = false;
-        this.cdr.markForCheck();
-      },
+    this.dashboardSummary = response.data;
+
+    if (this.selectedPeriod === 'YEAR') {
+      this.monthlySummaryToday = this.calculateYearlySummary(
+        response.data.monthlySummary ?? []
+      );
+    } else {
+      this.monthlySummaryToday =
+        response.data.monthlySummary?.[0] ?? null;
+    }
+
+    this.outstandingAmounts = response.data.outstandingAmount;
+  }
+
+  this.loading = false;
+  this.cdr.detectChanges();
+},
 
       error: (error) => {
+
         console.error('Dashboard summary loading failed:', error);
-        this.loading = false;
-        this.cdr.detectChanges();
+
+        this.loading = false; 
       }
+
     });
   }
+
+  private calculateYearlySummary(months: any[]): any {
+    const summary = {
+      month: 0,
+      year: months[0]?.year ?? new Date().getFullYear(),
+
+      collection: {
+        total: 0,
+        cash: 0,
+        upi: 0,
+        byModule: {
+          studioBilling: 0,
+          albumBilling: 0,
+          eventBooking: 0
+        }
+      },
+
+      expenses: {
+        total: 0,
+        cash: 0,
+        upi: 0
+      },
+
+      refunds: {
+        total: 0,
+        cash: 0,
+        upi: 0,
+        byModule: {
+          studioBilling: 0,
+          albumBilling: 0,
+          eventBooking: 0
+        }
+      },
+
+      netCollection: 0,
+      netOperatingResult: 0,
+      resultType: 'NEUTRAL'
+    };
+
+    months.forEach(item => {
+      summary.collection.total += item.collection.total;
+      summary.collection.cash += item.collection.cash;
+      summary.collection.upi += item.collection.upi;
+
+      summary.collection.byModule.studioBilling += item.collection.byModule.studioBilling;
+      summary.collection.byModule.albumBilling += item.collection.byModule.albumBilling;
+      summary.collection.byModule.eventBooking += item.collection.byModule.eventBooking;
+
+      summary.expenses.total += item.expenses.total;
+      summary.expenses.cash += item.expenses.cash;
+      summary.expenses.upi += item.expenses.upi;
+
+      summary.refunds.total += item.refunds.total;
+      summary.refunds.cash += item.refunds.cash;
+      summary.refunds.upi += item.refunds.upi;
+
+      summary.refunds.byModule.studioBilling += item.refunds.byModule.studioBilling;
+      summary.refunds.byModule.albumBilling += item.refunds.byModule.albumBilling;
+      summary.refunds.byModule.eventBooking += item.refunds.byModule.eventBooking;
+    });
+
+    summary.netCollection =
+      summary.collection.total - summary.refunds.total;
+
+    summary.netOperatingResult =
+      summary.netCollection - summary.expenses.total;
+
+    summary.resultType =
+      summary.netOperatingResult > 0
+        ? 'PROFIT'
+        : summary.netOperatingResult < 0
+          ? 'LOSS'
+          : 'NEUTRAL';
+
+    return summary;
+  }
+
+  getCashFlowProgress(value: number, totalIncome: number): number {
+  if (!totalIncome || totalIncome <= 0) {
+    return 0;
+  }
+
+  return Math.min((value / totalIncome) * 100, 100);
+}
+
+
+getCashManagementTotal(
+  type: 'totalIncome' | 'totalRefunds' | 'totalExpenses'
+): number {
+
+  const cash = this.dashboardSummary?.cashManagement?.cash;
+  const upi = this.dashboardSummary?.cashManagement?.upi;
+
+  return (cash?.[type] ?? 0) + (upi?.[type] ?? 0);
+}
+
+getCashManagementMax(): number {
+  return Math.max(
+    this.getCashManagementTotal('totalIncome'),
+    this.getCashManagementTotal('totalRefunds'),
+    this.getCashManagementTotal('totalExpenses')
+  );
+}
+
+
 
   // =====================================
   // FINANCIAL SUMMARY GETTERS
   // =====================================
 
-  get collectionTotal(): number {
-    return this.dashboardSummary?.collection?.total ?? 0;
-  }
-  get collectionCash(): number {
-    return this.dashboardSummary?.collection?.cash ?? 0;
-  }
-  get collectionUPI(): number {
-    return this.dashboardSummary?.collection?.upi ?? 0;
-  }
+  // get collectionTotal(): number {
+  //   return this.dashboardSummary?.collection?.total ?? 0;
+  // }
+  // get collectionCash(): number {
+  //   return this.dashboardSummary?.collection?.cash ?? 0;
+  // }
+  // get collectionUPI(): number {
+  //   return this.dashboardSummary?.collection?.upi ?? 0;
+  // }
 
-  get collectionToday(): number {
-    return this.dashboardSummary?.collection?.today ?? 0;
-  }
+  // get collectionToday(): number {
+  //   return this.dashboardSummary?.collection?.today ?? 0;
+  // }
 
-  get collectionMonthly(): number {
-    return this.dashboardSummary?.collection?.monthly ?? 0;
-  }
+  // get collectionMonthly(): number {
+  //   return this.dashboardSummary?.collection?.monthly ?? 0;
+  // }
 
-  get expenseTotal(): number {
-    return this.dashboardSummary?.expenses?.total ?? 0;
-  }
+  // get expenseTotal(): number {
+  //   return this.dashboardSummary?.expenses?.total ?? 0;
+  // }
 
-  get expenseToday(): number {
-    return this.dashboardSummary?.expenses?.today ?? 0;
-  }
+  // get expenseToday(): number {
+  //   return this.dashboardSummary?.expenses?.today ?? 0;
+  // }
 
-  get expenseMonthly(): number {
-    return this.dashboardSummary?.expenses?.monthly ?? 0;
-  }
+  // get expenseMonthly(): number {
+  //   return this.dashboardSummary?.expenses?.monthly ?? 0;
+  // }
 
-  get salesTotal(): number {
-    return this.dashboardSummary?.sales?.total ?? 0;
-  }
+  // get salesTotal(): number {
+  //   return this.dashboardSummary?.sales?.total ?? 0;
+  // }
 
-  get outstandingAmount(): number {
-    return this.dashboardSummary?.outstandingAmount ?? 0;
-  }
+  // get outstandingAmount(): number {
+  //   return this.dashboardSummary?.outstandingAmount ?? 0;
+  // }
 
-  get netOperatingBalance(): number {
-    return this.dashboardSummary?.netOperatingBalance ?? 0;
-  }
+  // get netOperatingBalance(): number {
+  //   return this.dashboardSummary?.netOperatingBalance ?? 0;
+  // }
 
-  get cashBalance(): number {
-    return this.dashboardSummary?.cashManagement?.cash?.balance ?? 0;
-  }
+  // get cashBalance(): number {
+  //   return this.dashboardSummary?.cashManagement?.cash?.balance ?? 0;
+  // }
 
-  get bankBalance(): number {
-    return this.dashboardSummary?.cashManagement?.bank?.balance ?? 0;
-  }
+  // get bankBalance(): number {
+  //   return this.dashboardSummary?.cashManagement?.bank?.balance ?? 0;
+  // }
 
-  get totalAvailableBalance(): number {
-    return this.dashboardSummary?.cashManagement?.totalAvailableBalance ?? 0;
-  }
+  // get totalAvailableBalance(): number {
+  //   return this.dashboardSummary?.cashManagement?.totalAvailableBalance ?? 0;
+  // }
 
-  get studioBillingSales(): number {
-    return this.dashboardSummary?.sales?.studioBilling ?? 0;
-  }
+  // get studioBillingSales(): number {
+  //   return this.dashboardSummary?.sales?.studioBilling ?? 0;
+  // }
 
-  get albumBillingSales(): number {
-    return this.dashboardSummary?.sales?.albumBilling ?? 0;
-  }
+  // get albumBillingSales(): number {
+  //   return this.dashboardSummary?.sales?.albumBilling ?? 0;
+  // }
 
-  get eventBookingSales(): number {
-    return this.dashboardSummary?.sales?.eventBooking ?? 0;
-  }
+  // get eventBookingSales(): number {
+  //   return this.dashboardSummary?.sales?.eventBooking ?? 0;
+  // }
 
   // =====================================
   // SALES COLLECTION PROGRESS
   // =====================================
 
-  get collectionProgress(): number {
+  // get collectionProgress(): number {
 
-    if (this.salesTotal <= 0) {
-      return 0;
-    }
+  //   if (this.salesTotal <= 0) {
+  //     return 0;
+  //   }
 
-    return Math.min(
-      100,
-      Math.round((this.collectionTotal / this.salesTotal) * 100)
-    );
-  }
+  //   return Math.min(
+  //     100,
+  //     Math.round((this.collectionTotal / this.salesTotal) * 100)
+  //   );
+  // }
 
-  get outstandingProgress(): number {
+  // get outstandingProgress(): number {
 
-    if (this.salesTotal <= 0) {
-      return 0;
-    }
+  //   if (this.salesTotal <= 0) {
+  //     return 0;
+  //   }
 
-    return Math.min(
-      100,
-      Math.round((this.outstandingAmount / this.salesTotal) * 100)
-    );
-  }
+  //   return Math.min(
+  //     100,
+  //     Math.round((this.outstandingAmount / this.salesTotal) * 100)
+  //   );
+  // }
 
-  get studioSalesProgress(): number {
-    return this.getSalesPercentage(this.studioBillingSales);
-  }
+  // get studioSalesProgress(): number {
+  //   return this.getSalesPercentage(this.studioBillingSales);
+  // }
 
-  get albumSalesProgress(): number {
-    return this.getSalesPercentage(this.albumBillingSales);
-  }
+  // get albumSalesProgress(): number {
+  //   return this.getSalesPercentage(this.albumBillingSales);
+  // }
 
-  get eventSalesProgress(): number {
-    return this.getSalesPercentage(this.eventBookingSales);
-  }
+  // get eventSalesProgress(): number {
+  //   return this.getSalesPercentage(this.eventBookingSales);
+  // }
 
-  private getSalesPercentage(amount: number): number {
+  // private getSalesPercentage(amount: number): number {
 
-    if (this.salesTotal <= 0) {
-      return 0;
-    }
+  //   if (this.salesTotal <= 0) {
+  //     return 0;
+  //   }
 
-    return Math.min(
-      100,
-      Math.round((amount / this.salesTotal) * 100)
-    );
-  }
+  //   return Math.min(
+  //     100,
+  //     Math.round((amount / this.salesTotal) * 100)
+  //   );
+  // }
 
   // =====================================
   // CURRENCY

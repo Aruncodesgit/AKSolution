@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-9">
-    <app-welcome-note [netOperatingBalance]="netOperatingBalance"
-      [outstandingAmount]="outstandingAmount"></app-welcome-note>
+    <app-welcome-note [netOperatingBalance]="monthlySummaryToday.netOperatingResult"
+      [outstandingAmount]="outstandingAmounts" [resultType]="monthlySummaryToday.resultType"></app-welcome-note>
   </div>
   <div class="col-3" style="    padding-left: 6px;">
 
@@ -52,16 +52,84 @@
   </div>
 </div>
 
-<ng-container *ngIf="isChartVisible">
+<ng-container>
   <!-- FINANCIAL DASHBOARD -->
   <div class="financial-dashboard">
 
     <!-- SECTION HEADER -->
     <div class="section-heading">
-      <div>
-        <h5>Financial Overview</h5>
-        <p>Monitor your studio collections, expenses and sales.</p>
+      <div class="d-flex">
+        <div>
+          <h5>Financial Overview</h5>
+          <p>Monitor your studio collections, expenses and sales.</p>
+        </div>
+        <div class="dashboard-period-filter">
+
+          <!-- PERIOD TABS -->
+          <ul class="period-tabs">
+            <li>
+              <button type="button" class="period-tab" [class.active]="selectedPeriod === 'TODAY'"
+                (click)="changePeriod('TODAY')">
+                Today
+              </button>
+            </li>
+
+            <li>
+              <button type="button" class="period-tab" [class.active]="selectedPeriod === 'MONTH'"
+                (click)="changePeriod('MONTH')">
+                This Month
+              </button>
+            </li>
+            <li>
+              <button type="button" class="period-tab" [class.active]="selectedPeriod === 'YEAR'"
+                (click)="changePeriod('YEAR')">
+                This Year
+              </button>
+            </li>
+          </ul>
+
+          <!-- CUSTOM MONTH DROPDOWN -->
+          <div class="custom-month-dropdown">
+
+            <button type="button" class="month-dropdown-trigger" [class.open]="isMonthDropdownOpen"
+              (click)="toggleMonthDropdown()">
+
+              <i class="bi bi-calendar3 calendar-icon"></i>
+
+              <span>{{ selectedMonthLabel }}</span>
+
+              <i class="bi bi-chevron-down dropdown-arrow" [class.rotate]="isMonthDropdownOpen">
+              </i>
+            </button>
+
+            <div class="month-dropdown-menu" *ngIf="isMonthDropdownOpen">
+
+              <div class="dropdown-menu-heading">
+                <span>Select Month</span>
+                <small>{{ months.length }} months</small>
+              </div>
+
+              <ul>
+                <li *ngFor="let month of months">
+                  <button type="button" class="month-option" [class.selected]="selectedMonth === month.value"
+                    (click)="selectMonth(month)">
+
+                    <span>{{ month.label }}</span>
+
+                    <i *ngIf="selectedMonth === month.value" class="bi bi-check-circle-fill">
+                    </i>
+                  </button>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+
+        </div>
       </div>
+
+
+
 
       <span class="live-indicator">
         <span></span>
@@ -71,269 +139,719 @@
 
 
     <!-- COLLECTION / EXPENSE / SALES -->
-    <div class="row g-3 financial-main-row">
+    <div class="dashboard-carousel-viewport">
+      <div class="row g-3 financial-main-row" [class.slide-next]="dashboardPage === 1">
 
-      <!-- COLLECTION -->
-      <div class="col-xl-4 col-lg-6">
 
-        <div class="financial-panel collection-panel">
+        <!-- COLLECTIONS -->
+        <div class="col-xl-3 col-lg-6 dashboard-slide">
+          <div class="financial-panel collection-panel">
 
-          <div class="financial-panel-header">
+            <div class="financial-panel-header">
+              <div class="panel-title-group">
+                <div class="financial-icon collection-icon">
+                  <i class="bi bi-wallet2"></i>
+                </div>
+                <div>
+                  <h6>Collections</h6>
+                  <span>Money received from customers</span>
+                </div>
+              </div>
+              <span class="panel-label collection-label">INCOME</span>
+            </div>
 
-            <div class="panel-title-group">
-              <div class="financial-icon collection-icon">
-                <i class="bi bi-wallet2"></i>
+            <!-- TOTAL COLLECTION + PAYMENT METHODS -->
+            <div class="financial-total payment-total">
+              <div class="total-heading">
+                <span>Total Collection</span>
+                <h3>{{ formatCurrency(monthlySummaryToday.collection.total) }}</h3>
               </div>
 
-              <div>
-                <h6>Collections</h6>
-                <span>Money received from customers</span>
+              <div class="total-payment-breakdown">
+                <div class="total-payment-item">
+                  <div class="payment-method-icon cash-method">
+                    <i class="bi bi-cash-stack"></i>
+                  </div>
+                  <div>
+                    <span>Cash</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.collection.cash) }}</strong>
+                  </div>
+                </div>
+
+                <div class="payment-method-divider"></div>
+
+                <div class="total-payment-item">
+                  <div class="payment-method-icon upi-method">
+                    <i class="bi bi-phone"></i>
+                  </div>
+                  <div>
+                    <span>UPI</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.collection.upi) }}</strong>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <span class="panel-label collection-label">INCOME</span>
-
-          </div>
-
-          <div class="financial-total">
-            <span>Total Collection</span>
-
-            <h3>{{ formatCurrency(collectionTotal) }}</h3>
-          </div>
-
-          <div class="financial-periods">
-
-            <div class="period-box">
-              <span>Today</span>
-              <strong>{{ formatCurrency(collectionToday) }}</strong>
-              <i class="bi bi-calendar-day"></i>
-            </div>
-
-            <div class="period-box">
-              <span>This Month</span>
-              <strong>{{ formatCurrency(collectionMonthly) }}</strong>
-              <i class="bi bi-calendar3"></i>
-            </div>
-
-          </div>
-
-          <div class="payment-breakdown">
-
-            <div class="breakdown-heading">
-              <span>Payment Breakdown</span>
-              <i class="bi bi-credit-card"></i>
-            </div>
-
-            <div class="payment-row">
-              <div class="payment-name">
-                <span class="payment-dot cash-dot"></span>
-                Cash Collection
+            <!-- MODULE BREAKDOWN -->
+            <div class="payment-breakdown">
+              <div class="breakdown-heading">
+                <span>By Module</span>
               </div>
 
-              <strong>
-                {{ formatCurrency(dashboardSummary?.collection?.cash) }}
-              </strong>
-            </div>
+              <!-- STUDIO BILLING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot studio-dot"></span>
+                    Studio Billing
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.collection.byModule.studioBilling) }}
+                  </strong>
+                </div>
 
-            <div class="payment-row">
-              <div class="payment-name">
-                <span class="payment-dot upi-dot"></span>
-                UPI Collection
+                <div class="sales-track">
+                  <div class="studio-progress" [style.width.%]="monthlySummaryToday.collection.total > 0
+              ? (monthlySummaryToday.collection.byModule.studioBilling / monthlySummaryToday.collection.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.collection.total > 0
+                  ? ((monthlySummaryToday.collection.byModule.studioBilling / monthlySummaryToday.collection.total) *
+                  100).toFixed(1)
+                  : '0' }}% of collection
+                </small>
               </div>
 
-              <strong>
-                {{ formatCurrency(dashboardSummary?.collection?.upi) }}
-              </strong>
+              <!-- EVENT BOOKING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot event-dot"></span>
+                    Event Booking
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.collection.byModule.eventBooking) }}
+                  </strong>
+                </div>
+
+                <div class="sales-track">
+                  <div class="event-progress" [style.width.%]="monthlySummaryToday.collection.total > 0
+              ? (monthlySummaryToday.collection.byModule.eventBooking / monthlySummaryToday.collection.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.collection.total > 0
+                  ? ((monthlySummaryToday.collection.byModule.eventBooking / monthlySummaryToday.collection.total) *
+                  100).toFixed(1)
+                  : '0' }}% of collection
+                </small>
+              </div>
+
+              <!-- ALBUM BILLING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot album-dot"></span>
+                    Album Billing
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.collection.byModule.albumBilling) }}
+                  </strong>
+                </div>
+
+                <div class="sales-track">
+                  <div class="album-progress" [style.width.%]="monthlySummaryToday.collection.total > 0
+              ? (monthlySummaryToday.collection.byModule.albumBilling / monthlySummaryToday.collection.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.collection.total > 0
+                  ? ((monthlySummaryToday.collection.byModule.albumBilling / monthlySummaryToday.collection.total) *
+                  100).toFixed(1)
+                  : '0' }}% of collection
+                </small>
+              </div>
             </div>
 
           </div>
+        </div>
 
+
+        <!-- REFUNDS -->
+        <div class="col-xl-3 col-lg-6 dashboard-slide">
+          <div class="financial-panel expense-panel">
+
+            <div class="financial-panel-header">
+              <div class="panel-title-group">
+                <div class="financial-icon expense-icon">
+                  <i class="bi bi-receipt-cutoff"></i>
+                </div>
+                <div>
+                  <h6>Refunds</h6>
+                  <span>Business refunds</span>
+                </div>
+              </div>
+              <span class="panel-label expense-label">OUTGOING</span>
+            </div>
+
+            <!-- TOTAL REFUNDS + PAYMENT METHODS -->
+            <div class="financial-total payment-total">
+              <div class="total-heading">
+                <span>Total Refunds</span>
+                <h3>{{ formatCurrency(monthlySummaryToday.refunds.total) }}</h3>
+              </div>
+
+              <div class="total-payment-breakdown">
+                <div class="total-payment-item">
+                  <div class="payment-method-icon cash-method">
+                    <i class="bi bi-cash-stack"></i>
+                  </div>
+                  <div>
+                    <span>Cash</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.refunds.cash) }}</strong>
+                  </div>
+                </div>
+
+                <div class="payment-method-divider"></div>
+
+                <div class="total-payment-item">
+                  <div class="payment-method-icon upi-method">
+                    <i class="bi bi-phone"></i>
+                  </div>
+                  <div>
+                    <span>UPI</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.refunds.upi) }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE BREAKDOWN -->
+            <div class="payment-breakdown">
+              <div class="breakdown-heading">
+                <span>By Module</span>
+              </div>
+
+              <!-- STUDIO BILLING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot studio-dot"></span>
+                    Studio Billing
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.refunds.byModule.studioBilling) }}
+                  </strong>
+                </div>
+
+                <div class="sales-track">
+                  <div class="studio-progress" [style.width.%]="monthlySummaryToday.refunds.total > 0
+              ? (monthlySummaryToday.refunds.byModule.studioBilling / monthlySummaryToday.refunds.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.refunds.total > 0
+                  ? ((monthlySummaryToday.refunds.byModule.studioBilling / monthlySummaryToday.refunds.total) *
+                  100).toFixed(1)
+                  : '0' }}% of refunds
+                </small>
+              </div>
+
+              <!-- EVENT BOOKING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot event-dot"></span>
+                    Event Booking
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.refunds.byModule.eventBooking) }}
+                  </strong>
+                </div>
+
+                <div class="sales-track">
+                  <div class="event-progress" [style.width.%]="monthlySummaryToday.refunds.total > 0
+              ? (monthlySummaryToday.refunds.byModule.eventBooking / monthlySummaryToday.refunds.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.refunds.total > 0
+                  ? ((monthlySummaryToday.refunds.byModule.eventBooking / monthlySummaryToday.refunds.total) *
+                  100).toFixed(1)
+                  : '0' }}% of refunds
+                </small>
+              </div>
+
+              <!-- ALBUM BILLING -->
+              <div class="sales-module">
+                <div class="sales-module-info">
+                  <div class="sales-module-name">
+                    <span class="sales-dot album-dot"></span>
+                    Album Billing
+                  </div>
+                  <strong>
+                    {{ formatCurrency(monthlySummaryToday.refunds.byModule.albumBilling) }}
+                  </strong>
+                </div>
+
+                <div class="sales-track">
+                  <div class="album-progress" [style.width.%]="monthlySummaryToday.refunds.total > 0
+              ? (monthlySummaryToday.refunds.byModule.albumBilling / monthlySummaryToday.refunds.total) * 100
+              : 0">
+                  </div>
+                </div>
+
+                <small>
+                  {{ monthlySummaryToday.refunds.total > 0
+                  ? ((monthlySummaryToday.refunds.byModule.albumBilling / monthlySummaryToday.refunds.total) *
+                  100).toFixed(1)
+                  : '0' }}% of refunds
+                </small>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+         
+<!-- CASH MANAGEMENT - FIFTH CARD -->
+<div class="col-xl-3 col-lg-6 dashboard-slide">
+  <div class="financial-panel collection-panel">
+
+    <!-- HEADER -->
+    <div class="financial-panel-header">
+      <div class="panel-title-group">
+        <div class="financial-icon collection-icon">
+          <i class="bi bi-wallet2"></i>
+        </div>
+
+        <div>
+          <h6>Cash Management</h6>
+          <span>Current balance and cash flow</span>
+        </div>
+      </div>
+
+      <span class="panel-label collection-label">
+        BALANCE
+      </span>
+    </div>
+
+    <!-- TOTAL AVAILABLE BALANCE -->
+    <div class="financial-total payment-total">
+
+      <div class="total-heading">
+        <span>Total Available Balance</span>
+
+        <h3>
+          {{ formatCurrency(dashboardSummary?.cashManagement?.totalAvailableBalance) }}
+        </h3>
+      </div>
+
+      <!-- CASH AND UPI BALANCE -->
+      <div class="total-payment-breakdown">
+
+        <div class="total-payment-item">
+          <div class="payment-method-icon cash-method">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+
+          <div>
+            <span>Cash Balance</span>
+            <strong>
+              {{ formatCurrency(dashboardSummary?.cashManagement?.cash?.balance) }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="payment-method-divider"></div>
+
+        <div class="total-payment-item">
+          <div class="payment-method-icon upi-method">
+            <i class="bi bi-phone"></i>
+          </div>
+
+          <div>
+            <span>UPI Balance</span>
+            <strong>
+              {{ formatCurrency(dashboardSummary?.cashManagement?.upi?.balance) }}
+            </strong>
+          </div>
         </div>
 
       </div>
+    </div>
 
+    <!-- CASH FLOW -->
+    <div class="payment-breakdown">
 
-      <!-- EXPENSES -->
-      <div class="col-xl-4 col-lg-6">
-
-        <div class="financial-panel expense-panel">
-
-          <div class="financial-panel-header">
-
-            <div class="panel-title-group">
-              <div class="financial-icon expense-icon">
-                <i class="bi bi-receipt-cutoff"></i>
-              </div>
-
-              <div>
-                <h6>Expenses</h6>
-                <span>Studio operational spending</span>
-              </div>
-            </div>
-
-            <span class="panel-label expense-label">OUTGOING</span>
-
-          </div>
-
-          <div class="financial-total">
-            <span>Total Expenses</span>
-
-            <h3>{{ formatCurrency(expenseTotal) }}</h3>
-          </div>
-
-          <div class="financial-periods">
-
-            <div class="period-box">
-              <span>Today</span>
-              <strong>{{ formatCurrency(expenseToday) }}</strong>
-              <i class="bi bi-calendar-day"></i>
-            </div>
-
-            <div class="period-box">
-              <span>This Month</span>
-              <strong>{{ formatCurrency(expenseMonthly) }}</strong>
-              <i class="bi bi-calendar3"></i>
-            </div>
-
-          </div>
-
-          <div class="payment-breakdown">
-
-            <div class="breakdown-heading">
-              <span>Payment Breakdown</span>
-              <i class="bi bi-credit-card"></i>
-            </div>
-
-            <div class="payment-row">
-              <div class="payment-name">
-                <span class="payment-dot cash-dot"></span>
-                Cash Expenses
-              </div>
-
-              <strong>
-                {{ formatCurrency(dashboardSummary?.expenses?.cash) }}
-              </strong>
-            </div>
-
-            <div class="payment-row">
-              <div class="payment-name">
-                <span class="payment-dot upi-dot"></span>
-                UPI Expenses
-              </div>
-
-              <strong>
-                {{ formatCurrency(dashboardSummary?.expenses?.upi) }}
-              </strong>
-            </div>
-
-          </div>
-
-        </div>
-
+      <div class="breakdown-heading">
+        <span>Cash Flow</span>
       </div>
 
-
-      <!-- SALES BREAKDOWN - TOP RIGHT -->
-      <div class="col-xl-4 col-lg-12">
-
-        <div class="financial-panel sales-panel">
-
-          <div class="financial-panel-header">
-
-            <div class="panel-title-group">
-              <div class="financial-icon sales-icon">
-                <i class="bi bi-graph-up-arrow"></i>
-              </div>
-
-              <div>
-                <h6>Sales Breakdown</h6>
-                <span>Sales by business module</span>
-              </div>
-            </div>
-
-            <span class="panel-label sales-label">SALES</span>
-
+      <!-- TOTAL INCOME -->
+      <div class="sales-module">
+        <div class="sales-module-info">
+          <div class="sales-module-name">
+            <span class="sales-dot studio-dot"></span>
+            Total Income
           </div>
 
-          <div class="sales-total">
-            <span>Total Sales</span>
-            <h3>{{ formatCurrency(salesTotal) }}</h3>
-          </div>
+          <strong>
+            {{ formatCurrency(
+              (dashboardSummary?.cashManagement?.cash?.totalIncome ?? 0) +
+              (dashboardSummary?.cashManagement?.upi?.totalIncome ?? 0)
+            ) }}
+          </strong>
+        </div>
 
-          <!-- STUDIO BILLING -->
-          <div class="sales-module">
-
-            <div class="sales-module-info">
-              <div class="sales-module-name">
-                <span class="sales-dot studio-dot"></span>
-                Studio Billing
-              </div>
-
-              <strong>{{ formatCurrency(studioBillingSales) }}</strong>
-            </div>
-
-            <div class="sales-track">
-              <div class="studio-progress" [style.width.%]="studioSalesProgress">
-              </div>
-            </div>
-
-            <small>{{ studioSalesProgress }}% of sales</small>
-
-          </div>
-
-
-          <!-- ALBUM BILLING -->
-          <div class="sales-module">
-
-            <div class="sales-module-info">
-              <div class="sales-module-name">
-                <span class="sales-dot album-dot"></span>
-                Album Billing
-              </div>
-
-              <strong>{{ formatCurrency(albumBillingSales) }}</strong>
-            </div>
-
-            <div class="sales-track">
-              <div class="album-progress" [style.width.%]="albumSalesProgress">
-              </div>
-            </div>
-
-            <small>{{ albumSalesProgress }}% of sales</small>
-
-          </div>
-
-
-          <!-- EVENT BOOKING -->
-          <div class="sales-module">
-
-            <div class="sales-module-info">
-              <div class="sales-module-name">
-                <span class="sales-dot event-dot"></span>
-                Event Booking
-              </div>
-
-              <strong>{{ formatCurrency(eventBookingSales) }}</strong>
-            </div>
-
-            <div class="sales-track">
-              <div class="event-progress" [style.width.%]="eventSalesProgress">
-              </div>
-            </div>
-
-            <small>{{ eventSalesProgress }}% of sales</small>
-
+        <div class="sales-track">
+          <div class="studio-progress"
+            [style.width.%]="getCashFlowProgress(
+              getCashManagementTotal('totalIncome'),
+              getCashManagementMax()
+            )">
           </div>
         </div>
 
+        <small>
+          {{ getCashFlowProgress(
+            getCashManagementTotal('totalIncome'),
+            getCashManagementMax()
+          ).toFixed(1) }}% of cash flow
+        </small>
+      </div>
+
+      <!-- TOTAL REFUNDS -->
+      <div class="sales-module">
+        <div class="sales-module-info">
+          <div class="sales-module-name">
+            <span class="sales-dot event-dot"></span>
+            Total Refunds
+          </div>
+
+          <strong>
+            {{ formatCurrency(
+              (dashboardSummary?.cashManagement?.cash?.totalRefunds ?? 0) +
+              (dashboardSummary?.cashManagement?.upi?.totalRefunds ?? 0)
+            ) }}
+          </strong>
+        </div>
+
+        <div class="sales-track">
+          <div class="event-progress"
+            [style.width.%]="getCashFlowProgress(
+              getCashManagementTotal('totalRefunds'),
+              getCashManagementMax()
+            )">
+          </div>
+        </div>
+
+        <small>
+          {{ getCashFlowProgress(
+            getCashManagementTotal('totalRefunds'),
+            getCashManagementMax()
+          ).toFixed(1) }}% of cash flow
+        </small>
+      </div>
+
+      <!-- TOTAL EXPENSES -->
+      <div class="sales-module">
+        <div class="sales-module-info">
+          <div class="sales-module-name">
+            <span class="sales-dot album-dot"></span>
+            Total Expenses
+          </div>
+
+          <strong>
+            {{ formatCurrency(
+              (dashboardSummary?.cashManagement?.cash?.totalExpenses ?? 0) +
+              (dashboardSummary?.cashManagement?.upi?.totalExpenses ?? 0)
+            ) }}
+          </strong>
+        </div>
+
+        <div class="sales-track">
+          <div class="album-progress"
+            [style.width.%]="getCashFlowProgress(
+              getCashManagementTotal('totalExpenses'),
+              getCashManagementMax()
+            )">
+          </div>
+        </div>
+
+        <small>
+          {{ getCashFlowProgress(
+            getCashManagementTotal('totalExpenses'),
+            getCashManagementMax()
+          ).toFixed(1) }}% of cash flow
+        </small>
       </div>
 
     </div>
 
+  </div>
+</div>
+
+
+
+
+        <div class="col-xl-3 col-lg-12 dashboard-slide">
+          <div class="financial-panel expense-panel height-19">
+
+            <div class="financial-panel-header">
+              <div class="panel-title-group">
+                <div class="financial-icon expense-icon">
+                  <i class="bi bi-receipt-cutoff"></i>
+                </div>
+                <div>
+                  <h6>Expenses</h6>
+                  <span>Business expenses</span>
+                </div>
+              </div>
+              <span class="panel-label expense-label">OUTGOING</span>
+            </div>
+
+            <!-- TOTAL REFUNDS + PAYMENT METHODS -->
+            <div class="financial-total payment-total">
+              <div class="total-heading">
+                <span>Total Expenses</span>
+                <h3>{{ formatCurrency(monthlySummaryToday.expenses.total) }}</h3>
+              </div>
+
+              <div class="total-payment-breakdown">
+                <div class="total-payment-item">
+                  <div class="payment-method-icon cash-method">
+                    <i class="bi bi-cash-stack"></i>
+                  </div>
+                  <div>
+                    <span>Cash</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.expenses.cash) }}</strong>
+                  </div>
+                </div>
+
+                <div class="payment-method-divider"></div>
+
+                <div class="total-payment-item">
+                  <div class="payment-method-icon upi-method">
+                    <i class="bi bi-phone"></i>
+                  </div>
+                  <div>
+                    <span>UPI</span>
+                    <strong>{{ formatCurrency(monthlySummaryToday.expenses.upi) }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="upcoming-card mt-3">
+
+            <div class="side-card-heading">
+              <div>
+                <h5>Upcoming Events</h5>
+                <p>Your next scheduled bookings</p>
+              </div>
+              <i class="bi bi-calendar2-week"></i>
+            </div>
+
+            <div class="upcoming-list">
+
+              <div class="upcoming-item">
+                <div class="upcoming-date purple-date">
+                  <strong>14</strong>
+                  <span>DEC</span>
+                </div>
+                <div class="upcoming-details">
+                  <h6>Wedding Photography</h6>
+                  <p>Rahul Kumar</p>
+                  <small><i class="bi bi-clock"></i> 10:00 AM</small>
+                </div>
+              </div>
+
+              <div class="upcoming-item">
+                <div class="upcoming-date green-date">
+                  <strong>16</strong>
+                  <span>DEC</span>
+                </div>
+                <div class="upcoming-details">
+                  <h6>Birthday Event</h6>
+                  <p>Priya Sharma</p>
+                  <small><i class="bi bi-clock"></i> 05:00 PM</small>
+                </div>
+              </div>
+
+            </div>
+
+            <button class="view-all-btn" type="button">
+              View All Bookings
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </div>
+        </div>
+
+
+        <!-- SALES BREAKDOWN -->
+        <div class="col-xl-3 col-lg-6 dashboard-slide">
+          <div class="financial-panel sales-panel">
+
+            <!-- HEADER -->
+            <div class="financial-panel-header">
+              <div class="panel-title-group">
+                <div class="financial-icon sales-icon">
+                  <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div>
+                  <h6>Sales Breakdown</h6>
+                  <span>Sales by business module</span>
+                </div>
+              </div>
+
+              <span class="panel-label sales-label">SALES</span>
+            </div>
+
+            <!-- TOTAL SALES -->
+            <div class="financial-total sales-total">
+              <span>Total Sales</span>
+              <h3>{{ formatCurrency(dashboardSummary?.sales?.total) }}</h3>
+            </div>
+
+            <!-- STUDIO BILLING -->
+            <div class="sales-module">
+              <div class="sales-module-info">
+                <div class="sales-module-name">
+                  <span class="sales-dot studio-dot"></span>
+                  Studio Billing
+                </div>
+                <strong>{{ formatCurrency(dashboardSummary?.sales?.studioBilling) }}</strong>
+              </div>
+
+              <div class="sales-track">
+                <div class="studio-progress"  [style.width.%]="getCashFlowProgress(
+    dashboardSummary?.sales?.studioBilling ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  )">>
+                </div>
+              </div>
+
+              <small> {{ getCashFlowProgress(
+    dashboardSummary?.sales?.studioBilling ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  ).toFixed(1) }}% of sales</small>
+            </div>
+
+            <!-- EVENT BOOKING -->
+            <div class="sales-module">
+              <div class="sales-module-info">
+                <div class="sales-module-name">
+                  <span class="sales-dot event-dot"></span>
+                  Event Booking
+                </div>
+                <strong>{{ formatCurrency(dashboardSummary?.sales?.eventBooking) }}</strong>
+              </div>
+
+              <div class="sales-track">
+                <div class="event-progress"  [style.width.%]="getCashFlowProgress(
+    dashboardSummary?.sales?.eventBooking ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  )">
+                </div>
+              </div>
+
+              <small> {{ getCashFlowProgress(
+    dashboardSummary?.sales?.eventBooking ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  ).toFixed(1) }}% of sales</small>
+            </div>
+
+            <!-- ALBUM BILLING -->
+            <div class="sales-module">
+              <div class="sales-module-info">
+                <div class="sales-module-name">
+                  <span class="sales-dot album-dot"></span>
+                  Album Billing
+                </div>
+                <strong>{{ formatCurrency(dashboardSummary?.sales?.albumBilling) }}</strong>
+              </div>
+
+              <div class="sales-track">
+                <div class="album-progress"  [style.width.%]="getCashFlowProgress(
+    dashboardSummary?.sales?.albumBilling ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  )">
+                </div>
+              </div>
+
+              <small>{{ getCashFlowProgress(
+    dashboardSummary?.sales?.albumBilling ?? 0,
+    dashboardSummary?.sales?.total ?? 0
+  ).toFixed(1) }}% of sales</small>
+            </div>
+
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+
+
+    <div class="dashboard-navigation">
+
+      <div class="dashboard-navigation-inner">
+
+        <button type="button" class="dashboard-arrow" [disabled]="dashboardPage === 0" (click)="changeDashboardPage(0)"
+          aria-label="Previous dashboard view">
+
+          <i class="bi bi-arrow-left"></i>
+        </button>
+
+        <div class="dashboard-page-indicator">
+          <span class="page-number">{{ dashboardPage + 1 }}</span>
+          <span class="page-separator">/</span>
+          <span>2</span>
+        </div>
+
+        <div class="dashboard-page-dots">
+          <button type="button" [class.active]="dashboardPage === 0" (click)="changeDashboardPage(0)"
+            aria-label="Dashboard view 1">
+          </button>
+
+          <button type="button" [class.active]="dashboardPage === 1" (click)="changeDashboardPage(1)"
+            aria-label="Dashboard view 2">
+          </button>
+        </div>
+
+        <button type="button" class="dashboard-arrow" [disabled]="dashboardPage === 1" (click)="changeDashboardPage(1)"
+          aria-label="Next dashboard view">
+
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+      </div>
+
+      <span class="dashboard-navigation-caption">
+        {{ dashboardPage === 0 ? 'Business Overview' : 'Cash Management' }}
+      </span>
+
+    </div>
 
     <!-- CASH AND BANK POSITION -->
     <!-- ACCOUNT BALANCES -->
-    <div class="account-balance-strip">
+    <!-- <div class="account-balance-strip">
 
       <div class="account-heading">
         <div>
@@ -348,8 +866,7 @@
       </div>
 
       <div class="account-balance-items">
-
-        <!-- CASH -->
+ 
         <div class="account-item">
           <div class="account-icon cash-account-icon">
             <i class="bi bi-wallet2"></i>
@@ -364,8 +881,7 @@
         </div>
 
         <div class="account-divider"></div>
-
-        <!-- BANK -->
+ 
         <div class="account-item">
           <div class="account-icon bank-account-icon">
             <i class="bi bi-bank"></i>
@@ -380,8 +896,7 @@
         </div>
 
         <div class="account-divider"></div>
-
-        <!-- TOTAL -->
+ 
         <div class="account-item total-account">
           <div class="account-icon total-account-icon">
             <i class="bi bi-wallet-fill"></i>
@@ -397,49 +912,10 @@
 
       </div>
 
-    </div>
+    </div> -->
   </div>
 </ng-container>
 
-<ng-container *ngIf="!isChartVisible">
-
-  <!-- CHART AREA -->
-
-  <div class="dashboard-panel ">
-    <div class="section-heading">
-      <div>
-        <h5>Financial Charts</h5>
-        <p>Monitor your studio collections, expenses and sales.</p>
-      </div>
-
-      <span class="live-indicator">
-        <span></span>
-        Live Summary
-      </span>
-    </div>
-    <div class="panel-heading ">
-      <div class="chart-panel">
-        <canvas baseChart [type]="'doughnut'" [data]="salesChartData" [options]="salesChartOptions">
-        </canvas>
-      </div>
-
-      <div class="chart-panel">
-        <canvas baseChart [type]="'bar'" [data]="collectionExpenseChartData" [options]="collectionExpenseChartOptions">
-        </canvas>
-      </div>
-
-      <div class="chart-panel">
-        <canvas baseChart [type]="'line'" [data]="salesTrendChartData" [options]="salesTrendChartOptions">
-        </canvas>
-      </div>
-
-    </div>
-
-
-
-  </div>
-
-</ng-container>
 
 
 

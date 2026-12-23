@@ -148,3 +148,13 @@ export interface ExpenseFilters {
   page?: number;
   limit?: number;
 }
+
+
+export interface CreateRefundRequest {
+  sourceModule: 'EVENT_BOOKING';
+  referenceId: string;
+  paymentId: string;
+  amount: number;
+  paymentMethod: 'CASH' | 'UPI';
+  notes?: string;
+}

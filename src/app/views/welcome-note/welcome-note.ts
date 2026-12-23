@@ -12,6 +12,7 @@ export class WelcomeNote implements OnInit {
   authServiceData = inject(AuthService);
   @Input() netOperatingBalance = 0;
   @Input() outstandingAmount = 0;
+  @Input() resultType = ''
   ngOnInit(): void {
 
 

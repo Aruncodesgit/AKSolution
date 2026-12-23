@@ -255,3 +255,65 @@
     }
   }
 }
+
+
+// Net Operating Balance - highlighted
+  .net-balance-stat {
+    background: rgba(255, 255, 255, 0.19);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 5px 20px rgba(65, 20, 110, 0.12);
+
+    h3 {
+      font-size: 30px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+  }
+
+  // Result status
+  .result-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    i {
+      font-size: 11px;
+    }
+
+    &.status-profit {
+      color: #d1fae5;
+      background: rgba(5, 150, 105, 0.6);
+    }
+
+    &.status-loss {
+      color: #ffe0e0;
+      background: rgba(220, 38, 38, 0.6);
+    }
+
+    &.status-neutral {
+      color: #fff1c2;
+      background: rgba(217, 119, 6, 0.6);
+    }
+  }
+
+  // Outstanding
+  .outstanding-stat {
+    .stat-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 9px;
+      font-weight: 700;
+    }
+  }

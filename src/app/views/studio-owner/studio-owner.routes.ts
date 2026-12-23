@@ -60,6 +60,12 @@ export const STUDIO_OWNER_ROUTES: Routes = [
           import('./daily-cash-closing/daily-cash-closing')
             .then(m => m.DailyCashClosing)
       },
+      {
+        path: 'refunds', 
+        loadComponent: () =>
+          import('./refunds/refunds')
+            .then(m => m.Refunds)
+      },
        {
         path: 'ledger', 
         loadComponent: () =>
