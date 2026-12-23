@@ -257,10 +257,16 @@
     }
 
     tbody td {
-      padding: 14px 13px;
+      padding: 3px 13px;
       font-size: 12px;
       color: #505c70;
       border-bottom: 1px solid #f0f2f6;
+      .green {
+        color: #067415;
+      }
+      .red {
+color: #a40808;
+      }
     }
 
     tbody tr:nth-child(even) {
@@ -427,7 +433,7 @@
     border-top: 1px solid #edf0f5;
 
     .pagination-info {
-      color: #8791a2;
+      color: #55515e;
       font-size: 11px;
     }
   }

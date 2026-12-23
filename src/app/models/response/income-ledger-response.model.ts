@@ -16,7 +16,7 @@ export interface IncomeLedgerTransaction {
   referenceId: string;
   referenceNumber: string;
   paymentId: string;
-  transactionType: 'INCOME';
+  transactionType: 'INCOME' | 'REFUND';
   amount: number;
   paymentMethod: IncomePaymentMethod;
   transactionDate: string;

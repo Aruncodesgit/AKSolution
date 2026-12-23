@@ -182,13 +182,19 @@
             </td>
 
             <td>
-              <strong class="reference-number">
+              <strong class="reference-number"  [ngClass]="{
+    'red': item.transactionType === 'REFUND',
+    'green': item.transactionType === 'INCOME'
+  }">
                 {{ item.transactionType }}
               </strong>
             </td>
 
             <td>
-              <strong class="amount-value">
+              <strong class="amount-value"  [ngClass]="{
+    'red': item.transactionType === 'REFUND',
+    'green': item.transactionType === 'INCOME'
+  }">
                 {{ formatCurrency(item.amount) }}
               </strong>
             </td>

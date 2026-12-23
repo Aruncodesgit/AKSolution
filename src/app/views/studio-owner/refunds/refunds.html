@@ -13,50 +13,7 @@
       New Refund
     </button>
   </div>
-
-  <!-- Summary Cards -->
-  <div class="row g-3 summary-row">
-
-    <div class="col-md-4">
-      <div class="summary-card">
-        <div class="summary-icon purple">
-          <i class="bi bi-arrow-counterclockwise"></i>
-        </div>
-        <div>
-          <span>Total Refunds</span>
-          <h4>₹{{ summary.totalRefunds | number:'1.0-2' }}</h4>
-          <small>{{ summary.totalTransactions }} transactions</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="summary-card">
-        <div class="summary-icon green">
-          <i class="bi bi-cash-stack"></i>
-        </div>
-        <div>
-          <span>Cash Refunds</span>
-          <h4>₹{{ summary.cash | number:'1.0-2' }}</h4>
-          <small>Cash transactions</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="summary-card">
-        <div class="summary-icon blue">
-          <i class="bi bi-credit-card"></i>
-        </div>
-        <div>
-          <span>UPI Refunds</span>
-          <h4>₹{{ summary.upi | number:'1.0-2' }}</h4>
-          <small>UPI transactions</small>
-        </div>
-      </div>
-    </div>
-
-  </div>
+ 
 
   <!-- Refund Table -->
   <div class="table-card">

@@ -72,13 +72,15 @@
   border: 1px solid #eceef4;
   border-radius: 12px;
   overflow: hidden;
+  height: 79vh;
+    position: relative;
 }
 
 .content-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 21px 22px;
+  padding: 6px 22px;
   border-bottom: 1px solid #f0f1f5;
 
   h5 {
@@ -317,13 +319,15 @@
 
 // PAGINATION// PAGINATION
 .pagination-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 16px 22px;
-  border-top: 1px solid #f0f1f5;
-  background: #fff;
+      display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 22px;
+    border-top: 1px solid #eeeaf4;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
 }
 
 .pagination-info {

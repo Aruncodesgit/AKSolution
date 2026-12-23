@@ -20,13 +20,7 @@ export interface RefundHistoryResponse {
   success: boolean;
   message: string;
   data: {
-    refunds: RefundRecord[];
-    summary: {
-      totalRefunds: number;
-      totalTransactions: number;
-      cash: number;
-      upi: number;
-    };
+    refunds: RefundRecord[]; 
     pagination: {
       currentPage: number;
       limit: number;

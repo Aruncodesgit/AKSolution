@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
  
@@ -21,16 +21,11 @@ import { CreateRefundRequest } from '../../../models/request';
 export class Refunds implements OnInit {
 
    private refundService = inject(RefundService);
+   private cdr = inject(ChangeDetectorRef)
 
   // Refund data
   refunds: RefundRecord[] = [];
-
-  summary = {
-    totalRefunds: 0,
-    totalTransactions: 0,
-    cash: 0,
-    upi: 0
-  };
+ 
 
   // Pagination
   currentPage = 1;
@@ -83,18 +78,18 @@ export class Refunds implements OnInit {
       next: (res: RefundHistoryResponse) => {
 
         if (res.success) {
-          this.refunds = res.data.refunds;
-          this.summary = res.data.summary;
-
+          this.refunds = res.data.refunds;  
           this.currentPage = res.data.pagination.currentPage;
           this.totalPages = res.data.pagination.totalPages;
           this.totalRecords = res.data.pagination.totalRecords;
 
           this.hasNextPage = res.data.pagination.hasNextPage;
           this.hasPreviousPage = res.data.pagination.hasPreviousPage;
+          this.isLoading = false;
+          this.cdr.detectChanges()
         }
 
-        this.isLoading = false;
+        
       },
       error: (err) => {
         console.error('Refund history error:', err);
@@ -211,7 +206,7 @@ export class Refunds implements OnInit {
 
     this.refundService.getRefundDetails(refundId).subscribe({
       next: (res: RefundDetailsResponse) => {
-
+        console.log(res)
         if (
           res.success &&
           this.expandedRefundId === refundId
@@ -220,6 +215,7 @@ export class Refunds implements OnInit {
         }
 
         this.isDetailsLoading = false;
+        this.cdr.detectChanges()
       },
       error: (err) => {
 
