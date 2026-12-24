@@ -7,8 +7,7 @@ import {
 } from '../../models/request';
 
 import {
-  IncomeLedgerResponse,
-  IncomeSummaryResponse
+  IncomeLedgerResponse 
 } from '../../models/response/income-ledger-response.model';
 
 @Injectable({
@@ -45,10 +44,5 @@ export class IncomeLedgerService {
       `income-ledger/getIncomeLedger?${params.toString()}`
     );
   }
-
-  getIncomeSummary() {
-    return this.api.get<IncomeSummaryResponse>(
-      'income-ledger/getIncomeSummary'
-    );
-  }
+ 
 }

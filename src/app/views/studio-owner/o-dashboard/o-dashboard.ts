@@ -121,6 +121,12 @@ export class ODashboard implements OnInit, OnDestroy {
         console.log('Cash transaction received:', data);
         this.loadDashboardSummary();
       });
+
+this.removeExpenseCreatedListener =
+      this.socketService.onRefundCreated(() => {
+        this.loadDashboardSummary();
+      });
+      
   }
 
 

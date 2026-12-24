@@ -325,10 +325,12 @@
     }
   }
 
-  .summary-items {
-    padding-bottom: 15px;
-    border-bottom: 1px dashed #e9e5ef;
-    margin-bottom: 16px;
+  .summary-items { 
+    margin-bottom: 35px;
+    .summary-row {
+       border-bottom: 1px dashed #e9e5ef;
+        padding-bottom: 10px; 
+    }
   }
 
   .summary-row {
@@ -339,7 +341,7 @@
     margin-bottom: 13px;
 
     span {
-      color: #898394;
+      color: #514960;
       font-size: 12px;
     }
 
@@ -736,4 +738,9 @@
       font-size: 21px;
     }
   }
+}
+
+
+.tableSection {
+  height: 79vh;
 }

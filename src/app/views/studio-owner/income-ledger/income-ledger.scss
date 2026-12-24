@@ -24,83 +24,7 @@
       margin: 0;
     } 
   } 
-  // Collection breakdown
-
-  .collection-breakdown {
-    padding: 21px;
-    background: #fff;
-    border: 1px solid #edf0f5;
-    border-radius: 11px;
-    margin-bottom: 22px;
-  }
-
-  .breakdown-header {
-    margin-bottom: 18px;
-
-    h5 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #29364b;
-    }
-
-    p {
-      color: #99a1af;
-      font-size: 12px;
-      margin: 0;
-    }
-  }
-
-  .breakdown-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 15px;
-    border: 1px solid #edf0f5;
-    border-radius: 9px;
-    background: #fafbfc;
-    height: 100%;
-
-    .breakdown-icon {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    span {
-      display: block;
-      font-size: 11px;
-      color: #8791a2;
-      margin-bottom: 5px;
-    }
-
-    h5 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: #344157;
-    }
-
-    &.studio-breakdown .breakdown-icon {
-      background: #f0eaff;
-      color: #7656c9;
-    }
-
-    &.album-breakdown .breakdown-icon {
-      background: #e7f7ee;
-      color: #239968;
-    }
-
-    &.event-breakdown .breakdown-icon {
-      background: #fff1e6;
-      color: #d58b3d;
-    }
-  }
+   
 
   // Ledger container
 
@@ -517,10 +441,7 @@ color: #a40808;
       font-size: 19px;
     }
 
-    .collection-breakdown {
-      padding: 16px;
-    }
-
+   
     .ledger-toolbar {
       padding: 0 14px 13px;
     }

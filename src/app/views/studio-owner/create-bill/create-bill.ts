@@ -219,6 +219,17 @@ export class CreateBill {
   this.isBillVisible = true;
 }
 
+
+validateDiscount(value: number | null): void {
+  if (value !== null && value > this.subtotal) {
+   this.discount = 0;
+  }
+
+  if (value !== null && value < 0) {
+    this.discount = 0;
+  }
+
+}
   // Remove item
   removeItem(index: number): void {
     this.selectedItems.splice(index, 1);

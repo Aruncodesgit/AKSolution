@@ -40,6 +40,17 @@ export interface CashTransactionCreatedEvent {
   amount: number;
 }
 
+export interface RefundCreatedEvent {
+  refundId: string;
+  sourceModule: string;
+  referenceId: string;
+  referenceNumber: string;
+  paymentId: string;
+  amount: number;
+  paymentMethod: 'CASH' | 'UPI';
+  transactionDate: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -214,6 +225,19 @@ onCashTransactionCreated(
   };
 }
 
+onRefundCreated(
+  callback: (data: RefundCreatedEvent) => void
+): () => void {
+
+  if (!this.socket) return () => {};
+
+  this.socket.on('refund:created', callback);
+
+  return () => {
+    this.socket?.off('refund:created', callback);
+  };
+}
+
   disconnect(): void {
 
     if (this.socket) {
@@ -225,6 +249,8 @@ onCashTransactionCreated(
     this.connectionStatus.set('disconnected');
   }
 
+
+  
   isConnected(): boolean {
     return this.socket?.connected ?? false;
   }

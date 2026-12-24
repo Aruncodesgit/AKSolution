@@ -37,18 +37,4 @@ export interface IncomeLedgerResponse {
     totalPages: number;
   };
 }
-
-export interface IncomeSummary {
-  totalCollection: number;
-  cashCollection: number;
-  upiCollection: number;
-  studioBilling: number;
-  albumBilling: number;
-  eventBooking: number;
-  totalTransactions: number;
-}
-
-export interface IncomeSummaryResponse {
-  success: boolean;
-  data: IncomeSummary;
-}
+ 

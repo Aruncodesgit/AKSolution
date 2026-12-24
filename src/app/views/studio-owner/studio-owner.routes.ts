@@ -47,19 +47,7 @@ export const STUDIO_OWNER_ROUTES: Routes = [
         loadComponent: () =>
           import('./event-lists/event-lists')
             .then(m => m.EventLists)
-      },
-      {
-        path: 'cash-manage', 
-        loadComponent: () =>
-          import('./cash-management/cash-management')
-            .then(m => m.CashManagement)
-      },
-      {
-        path: 'cash-close', 
-        loadComponent: () =>
-          import('./daily-cash-closing/daily-cash-closing')
-            .then(m => m.DailyCashClosing)
-      },
+      }, 
       {
         path: 'refunds', 
         loadComponent: () =>

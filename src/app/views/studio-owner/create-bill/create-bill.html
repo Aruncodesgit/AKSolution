@@ -15,7 +15,7 @@
   <div class="row g-4">
 
     <!-- LEFT SIDE -->
-    <div class="col-xl-8">
+    <div class="col-xl-4">
 
       <!-- Customer Details -->
       <div class="billing-card mb-4">
@@ -33,7 +33,8 @@
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label">Customer Name <span>*</span></label>
-            <input type="text" class="form-control"   appKeyboardShortcut="F2" placeholder="Enter customer name" [(ngModel)]="customerName">
+            <input type="text" class="form-control" appKeyboardShortcut="F2" placeholder="Enter customer name"
+              [(ngModel)]="customerName">
           </div>
 
           <div class="col-md-6">
@@ -67,12 +68,13 @@
           <div class="row g-3 align-items-end">
 
             <!-- Delivery Type -->
-            <div class="col-md-3">
+            <div class="col-md-6">
               <label class="form-label">Delivery Type</label>
-              <select class="form-select" appKeyboardShortcut="d" [(ngModel)]="selectedDeliveryType" (ngModelChange)="onDeliveryTypeChange()">
+              <select class="form-select" appKeyboardShortcut="d" [(ngModel)]="selectedDeliveryType"
+                (ngModelChange)="onDeliveryTypeChange()">
 
                 <option value="">Select Delivery</option>
-              <option value="INSTANT">Instant Prints</option>
+                <option value="INSTANT">Instant Prints</option>
                 <option value="LATER">Later Prints</option>
                 <option value="GIFTS">Gift</option>
                 <option value="OTHERS">Others</option>
@@ -80,7 +82,7 @@
             </div>
 
             <!-- Service Type -->
-            <div class="col-md-3">
+            <div class="col-md-6">
               <label class="form-label">Service Type</label>
               <select class="form-select" [(ngModel)]="selectedServiceType" (ngModelChange)="onServiceTypeChange()"
                 [disabled]="!selectedDeliveryType">
@@ -94,7 +96,7 @@
             </div>
 
             <!-- Item Name -->
-            <div class="col-md-4">
+            <div class="col-md-6">
               <label class="form-label">Select Item</label>
               <select class="form-select" [(ngModel)]="selectedPricingId" (ngModelChange)="onPricingChange()"
                 [disabled]="!selectedServiceType">
@@ -111,25 +113,18 @@
             <div class="col-md-2">
               <label class="form-label">Quantity</label>
 
-             <input
-  type="number"
-  class="form-control"
-  [(ngModel)]="selectedQuantity"
-  [ngModelOptions]="{ standalone: true }"
-  min="1"
-  step="1"
-  placeholder="Enter quantity"
-/> 
+              <input type="number" class="form-control" [(ngModel)]="selectedQuantity"
+                [ngModelOptions]="{ standalone: true }" min="1" step="1" placeholder="Enter quantity" />
             </div>
 
             <!-- Total Price -->
-            <div class="col-md-3">
+            <div class="col-md-4">
               <label class="form-label">Total Price (₹)</label>
               <input type="number" class="form-control" [value]="totalPrice" readonly>
             </div>
 
             <!-- Add Button -->
-            <div class="col-md-2">
+            <div class="col-md-12">
               <button type="button" class="btn btn-add-item w-100" (click)="addItem()" [disabled]="!selectedPricingId">
                 <i class="bi bi-plus-lg"></i> Add
               </button>
@@ -138,7 +133,14 @@
           </div>
         </div>
 
+      </div>
 
+
+
+    </div>
+
+    <div class="col-xl-4">
+      <div class="billing-card mb-4 tableSection">
         <!-- Added Items -->
         <div class="table-responsive">
           <table class="table bill-table align-middle">
@@ -172,11 +174,7 @@
             </tbody>
           </table>
         </div>
-
       </div>
-
-
-
     </div>
 
     <!-- RIGHT SIDE -->
@@ -222,7 +220,7 @@
                 <div class="discount-input">
                   <span>₹</span>
                   <input type="number" class="form-control" placeholder="0" [(ngModel)]="discount" min="0"
-                    [max]="subtotal">
+                    [max]="subtotal"  (ngModelChange)="validateDiscount($event)">
                 </div>
               </div>
 

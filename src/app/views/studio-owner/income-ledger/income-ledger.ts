@@ -18,8 +18,7 @@ import {
 } from '../../../models/request';
 
 import {
-  IncomeLedgerTransaction,
-  IncomeSummary
+  IncomeLedgerTransaction, 
 } from '../../../models/response/income-ledger-response.model';
 
 interface IncomeTab {
@@ -43,8 +42,7 @@ export class IncomeLedger implements OnInit {
   loading = false;
   summaryLoading = false;
 
-  transactions: IncomeLedgerTransaction[] = [];
-  summary: IncomeSummary | null = null;
+  transactions: IncomeLedgerTransaction[] = []; 
 
   currentPage = 1;
   limit = 10;
@@ -79,8 +77,7 @@ export class IncomeLedger implements OnInit {
     }
   ];
 
-  ngOnInit(): void {
-    this.loadIncomeSummary();
+  ngOnInit(): void { 
     this.loadIncomeLedger();
     this.loadTabCounts();
   }
@@ -112,28 +109,7 @@ export class IncomeLedger implements OnInit {
     });
   }
 
-  loadIncomeSummary(): void {
-    this.summaryLoading = true;
-
-    this.incomeLedgerService
-      .getIncomeSummary()
-      .pipe(
-        finalize(() => {
-          this.summaryLoading = false;
-          this.cdr.detectChanges();
-        })
-      )
-      .subscribe({
-        next: (response) => {
-          if (response.success && response.data) {
-            this.summary = response.data;
-          }
-        },
-        error: (error) => {
-          console.error('Income summary loading failed:', error);
-        }
-      });
-  }
+  
 
   loadIncomeLedger(): void {
     const filters: IncomeLedgerFilterRequest = {
