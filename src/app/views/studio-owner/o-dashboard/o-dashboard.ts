@@ -239,7 +239,7 @@ export class ODashboard implements OnInit, OnDestroy {
   if (response.success && response.data) {
 
     this.dashboardSummary = response.data;
-
+    console.log(this.dashboardSummary)
     if (this.selectedPeriod === 'YEAR') {
       this.monthlySummaryToday = this.calculateYearlySummary(
         response.data.monthlySummary ?? []
@@ -349,25 +349,7 @@ export class ODashboard implements OnInit, OnDestroy {
 
   return Math.min((value / totalIncome) * 100, 100);
 }
-
-
-getCashManagementTotal(
-  type: 'totalIncome' | 'totalRefunds' | 'totalExpenses'
-): number {
-
-  const cash = this.dashboardSummary?.cashManagement?.cash;
-  const upi = this.dashboardSummary?.cashManagement?.upi;
-
-  return (cash?.[type] ?? 0) + (upi?.[type] ?? 0);
-}
-
-getCashManagementMax(): number {
-  return Math.max(
-    this.getCashManagementTotal('totalIncome'),
-    this.getCashManagementTotal('totalRefunds'),
-    this.getCashManagementTotal('totalExpenses')
-  );
-}
+ 
 
 
 

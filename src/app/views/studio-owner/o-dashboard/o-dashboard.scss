@@ -414,7 +414,7 @@
 .financial-total {
   padding: 15px;
   border-radius: 10px;
-  background: #f8f9fc;
+  background: #f1f4ff;
   margin-bottom: 13px;
 
   > span {
@@ -568,14 +568,7 @@
     background: #f2f3ff;
     border-radius: 10px;
     margin-bottom: 18px;
-
-    span {
-      display: block;
-      color: #8c91ae;
-      font-size: 10px;
-      margin-bottom: 5px;
-    }
-
+ 
     h3 {
       color: #6576ce;
       font-size: 24px;
@@ -1347,8 +1340,8 @@
 /* Cash and UPI inside total box */
 
 .total-payment-breakdown {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
   padding-top: 13px;
@@ -1359,7 +1352,7 @@
   align-items: center;
   gap: 9px;
   min-width: 0;
-
+  width: 50%;
   > div:last-child {
     min-width: 0;
   }
@@ -1398,6 +1391,14 @@
   &.upi-method {
     background: rgba(104, 123, 212, 0.11);
     color: #687bd4;
+  }
+   &.album-method {
+    background: rgba(201, 104, 212, 0.11);
+    color: #d468d2;
+  }
+   &.event-method {
+    background: rgba(184, 161, 11, 0.11);
+    color: #988f0d;
   }
 }
 
@@ -1497,18 +1498,14 @@
 
 .sales-panel {
   .sales-total {
-    padding: 15px;
+    padding: 12px;
     background: linear-gradient(135deg, #f1f3ff, #e9edff);
     border-radius: 12px;
-    margin-bottom: 20px;
-
-    span {
-      display: block;
-      color: #6978b9;
-      font-size: 11px;
-      font-weight: 650;
-      margin-bottom: 5px;
-    }
+    margin-bottom: 9px;
+    .total-heading {
+       padding-bottom: 7px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    } 
 
     h3 {
       color: #6576ce;

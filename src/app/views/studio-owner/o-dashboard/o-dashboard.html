@@ -422,189 +422,115 @@
 
             </div>
           </div>
-        </div>
+        </div> 
 
-         
-<!-- CASH MANAGEMENT - FIFTH CARD -->
-<div class="col-xl-3 col-lg-6 dashboard-slide">
-  <div class="financial-panel collection-panel">
 
-    <!-- HEADER -->
-    <div class="financial-panel-header">
-      <div class="panel-title-group">
-        <div class="financial-icon collection-icon">
-          <i class="bi bi-wallet2"></i>
-        </div>
+        <div class="col-xl-3 col-lg-12 dashboard-slide">
+          <div class="financial-panel sales-panel height-19">
 
-        <div>
-          <h6>Cash Management</h6>
-          <span>Current balance and cash flow</span>
-        </div>
-      </div>
+            <div class="financial-panel-header">
+              <div class="panel-title-group">
+                <div class="financial-icon sales-icon">
+                  <i class="bi bi-receipt-cutoff"></i>
+                </div>
+                <div>
+                  <h6>Counts</h6>
+                  <span>Billing Counts</span>
+                </div>
+              </div>
+              <span class="panel-label sales-label">Bills</span>
+            </div>
+ 
+            <div class="financial-total sales-total">
+              <div class="total-heading">
+                <span>Total Counts</span>
+                <h3>{{ dashboardSummary?.counts?.total }}</h3>
+              </div>
 
-      <span class="panel-label collection-label">
-        BALANCE
-      </span>
-    </div>
+              <div class="total-payment-breakdown">
+                <div class="total-payment-item">
+                  <div class="payment-method-icon cash-method">
+                    <i class="bi bi-camera"></i>
+                  </div>
+                  <div>
+                    <span>Studio</span>
+                    <strong>{{ dashboardSummary?.counts?.studioBilling }}</strong>
+                  </div>
+                </div>
 
-    <!-- TOTAL AVAILABLE BALANCE -->
-    <div class="financial-total payment-total">
+                <div class="payment-method-divider"></div>
 
-      <div class="total-heading">
-        <span>Total Available Balance</span>
+                <div class="total-payment-item">
+                  <div class="payment-method-icon album-method">
+                   <i class="bi bi-image"></i>
+                  </div>
+                  <div>
+                    <span>Albums</span>
+                    <strong>{{ dashboardSummary?.counts?.albumBilling }}</strong>
+                  </div>
+                </div>
 
-        <h3>
-          {{ formatCurrency(dashboardSummary?.cashManagement?.totalAvailableBalance) }}
-        </h3>
-      </div>
+                 <div class="payment-method-divider"></div>
 
-      <!-- CASH AND UPI BALANCE -->
-      <div class="total-payment-breakdown">
+                <div class="total-payment-item">
+                  <div class="payment-method-icon event-method">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <div>
+                    <span>Events</span>
+                    <strong>{{ dashboardSummary?.counts?.eventBooking }}</strong>
+                  </div>
+                </div>
 
-        <div class="total-payment-item">
-          <div class="payment-method-icon cash-method">
-            <i class="bi bi-cash-stack"></i>
+              </div>
+            </div>
+
           </div>
+          <div class="upcoming-card mt-3">
 
-          <div>
-            <span>Cash Balance</span>
-            <strong>
-              {{ formatCurrency(dashboardSummary?.cashManagement?.cash?.balance) }}
-            </strong>
-          </div>
-        </div>
+            <div class="side-card-heading">
+              <div>
+                <h5>Upcoming Events</h5>
+                <p>Your next scheduled bookings</p>
+              </div>
+              <i class="bi bi-calendar2-week"></i>
+            </div>
 
-        <div class="payment-method-divider"></div>
+            <div class="upcoming-list">
 
-        <div class="total-payment-item">
-          <div class="payment-method-icon upi-method">
-            <i class="bi bi-phone"></i>
-          </div>
+              <div class="upcoming-item">
+                <div class="upcoming-date purple-date">
+                  <strong>14</strong>
+                  <span>DEC</span>
+                </div>
+                <div class="upcoming-details">
+                  <h6>Wedding Photography</h6>
+                  <p>Rahul Kumar</p>
+                  <small><i class="bi bi-clock"></i> 10:00 AM</small>
+                </div>
+              </div>
 
-          <div>
-            <span>UPI Balance</span>
-            <strong>
-              {{ formatCurrency(dashboardSummary?.cashManagement?.upi?.balance) }}
-            </strong>
-          </div>
-        </div>
+              <div class="upcoming-item">
+                <div class="upcoming-date green-date">
+                  <strong>16</strong>
+                  <span>DEC</span>
+                </div>
+                <div class="upcoming-details">
+                  <h6>Birthday Event</h6>
+                  <p>Priya Sharma</p>
+                  <small><i class="bi bi-clock"></i> 05:00 PM</small>
+                </div>
+              </div>
 
-      </div>
-    </div>
+            </div>
 
-    <!-- CASH FLOW -->
-    <div class="payment-breakdown">
+            <button class="view-all-btn" type="button">
+              View All Bookings
+              <i class="bi bi-arrow-right"></i>
+            </button>
 
-      <div class="breakdown-heading">
-        <span>Cash Flow</span>
-      </div>
-
-      <!-- TOTAL INCOME -->
-      <div class="sales-module">
-        <div class="sales-module-info">
-          <div class="sales-module-name">
-            <span class="sales-dot studio-dot"></span>
-            Total Income
-          </div>
-
-          <strong>
-            {{ formatCurrency(
-              (dashboardSummary?.cashManagement?.cash?.totalIncome ?? 0) +
-              (dashboardSummary?.cashManagement?.upi?.totalIncome ?? 0)
-            ) }}
-          </strong>
-        </div>
-
-        <div class="sales-track">
-          <div class="studio-progress"
-            [style.width.%]="getCashFlowProgress(
-              getCashManagementTotal('totalIncome'),
-              getCashManagementMax()
-            )">
-          </div>
-        </div>
-
-        <small>
-          {{ getCashFlowProgress(
-            getCashManagementTotal('totalIncome'),
-            getCashManagementMax()
-          ).toFixed(1) }}% of cash flow
-        </small>
-      </div>
-
-      <!-- TOTAL REFUNDS -->
-      <div class="sales-module">
-        <div class="sales-module-info">
-          <div class="sales-module-name">
-            <span class="sales-dot event-dot"></span>
-            Total Refunds
-          </div>
-
-          <strong>
-            {{ formatCurrency(
-              (dashboardSummary?.cashManagement?.cash?.totalRefunds ?? 0) +
-              (dashboardSummary?.cashManagement?.upi?.totalRefunds ?? 0)
-            ) }}
-          </strong>
-        </div>
-
-        <div class="sales-track">
-          <div class="event-progress"
-            [style.width.%]="getCashFlowProgress(
-              getCashManagementTotal('totalRefunds'),
-              getCashManagementMax()
-            )">
           </div>
         </div>
-
-        <small>
-          {{ getCashFlowProgress(
-            getCashManagementTotal('totalRefunds'),
-            getCashManagementMax()
-          ).toFixed(1) }}% of cash flow
-        </small>
-      </div>
-
-      <!-- TOTAL EXPENSES -->
-      <div class="sales-module">
-        <div class="sales-module-info">
-          <div class="sales-module-name">
-            <span class="sales-dot album-dot"></span>
-            Total Expenses
-          </div>
-
-          <strong>
-            {{ formatCurrency(
-              (dashboardSummary?.cashManagement?.cash?.totalExpenses ?? 0) +
-              (dashboardSummary?.cashManagement?.upi?.totalExpenses ?? 0)
-            ) }}
-          </strong>
-        </div>
-
-        <div class="sales-track">
-          <div class="album-progress"
-            [style.width.%]="getCashFlowProgress(
-              getCashManagementTotal('totalExpenses'),
-              getCashManagementMax()
-            )">
-          </div>
-        </div>
-
-        <small>
-          {{ getCashFlowProgress(
-            getCashManagementTotal('totalExpenses'),
-            getCashManagementMax()
-          ).toFixed(1) }}% of cash flow
-        </small>
-      </div>
-
-    </div>
-
-  </div>
-</div>
-
-
-
 
         <div class="col-xl-3 col-lg-12 dashboard-slide">
           <div class="financial-panel expense-panel height-19">
@@ -702,6 +628,9 @@
         </div>
 
 
+        
+
+
         <!-- SALES BREAKDOWN -->
         <div class="col-xl-3 col-lg-6 dashboard-slide">
           <div class="financial-panel sales-panel">
@@ -739,7 +668,7 @@
               </div>
 
               <div class="sales-track">
-                <div class="studio-progress"  [style.width.%]="getCashFlowProgress(
+                <div class="studio-progress" [style.width.%]="getCashFlowProgress(
     dashboardSummary?.sales?.studioBilling ?? 0,
     dashboardSummary?.sales?.total ?? 0
   )">>
@@ -747,9 +676,9 @@
               </div>
 
               <small> {{ getCashFlowProgress(
-    dashboardSummary?.sales?.studioBilling ?? 0,
-    dashboardSummary?.sales?.total ?? 0
-  ).toFixed(1) }}% of sales</small>
+                dashboardSummary?.sales?.studioBilling ?? 0,
+                dashboardSummary?.sales?.total ?? 0
+                ).toFixed(1) }}% of sales</small>
             </div>
 
             <!-- EVENT BOOKING -->
@@ -763,7 +692,7 @@
               </div>
 
               <div class="sales-track">
-                <div class="event-progress"  [style.width.%]="getCashFlowProgress(
+                <div class="event-progress" [style.width.%]="getCashFlowProgress(
     dashboardSummary?.sales?.eventBooking ?? 0,
     dashboardSummary?.sales?.total ?? 0
   )">
@@ -771,9 +700,9 @@
               </div>
 
               <small> {{ getCashFlowProgress(
-    dashboardSummary?.sales?.eventBooking ?? 0,
-    dashboardSummary?.sales?.total ?? 0
-  ).toFixed(1) }}% of sales</small>
+                dashboardSummary?.sales?.eventBooking ?? 0,
+                dashboardSummary?.sales?.total ?? 0
+                ).toFixed(1) }}% of sales</small>
             </div>
 
             <!-- ALBUM BILLING -->
@@ -787,7 +716,7 @@
               </div>
 
               <div class="sales-track">
-                <div class="album-progress"  [style.width.%]="getCashFlowProgress(
+                <div class="album-progress" [style.width.%]="getCashFlowProgress(
     dashboardSummary?.sales?.albumBilling ?? 0,
     dashboardSummary?.sales?.total ?? 0
   )">
@@ -795,9 +724,9 @@
               </div>
 
               <small>{{ getCashFlowProgress(
-    dashboardSummary?.sales?.albumBilling ?? 0,
-    dashboardSummary?.sales?.total ?? 0
-  ).toFixed(1) }}% of sales</small>
+                dashboardSummary?.sales?.albumBilling ?? 0,
+                dashboardSummary?.sales?.total ?? 0
+                ).toFixed(1) }}% of sales</small>
             </div>
 
           </div>

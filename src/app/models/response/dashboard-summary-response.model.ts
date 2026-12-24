@@ -35,7 +35,12 @@ export interface DashboardSummaryResponse {
       cash: number;
       upi: number;
     };
-
+    counts: {
+        studioBilling: number;
+        albumBilling: number;
+        eventBooking: number;
+        total: number;
+    },
     sales: {
       total: number;
       studioBilling: number;
@@ -45,24 +50,7 @@ export interface DashboardSummaryResponse {
 
     outstandingAmount: number;
     netCollection: number;
-    netOperatingBalance: number;
-
-    monthlySummary: MonthlySummary[];
-
-    cashManagement: {
-  cash: {
-    totalIncome: number;
-    totalRefunds: number;
-    totalExpenses: number;
-    balance: number;
-  };
-  upi: {
-    totalIncome: number;
-    totalRefunds: number;
-    totalExpenses: number;
-    balance: number;
-  };
-  totalAvailableBalance: number;
-};
+    netOperatingBalance: number; 
+    monthlySummary: MonthlySummary[]; 
   };
 }
