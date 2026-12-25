@@ -1,0 +1,500 @@
+
+.employee-page {
+  color: #29263a;
+  font-size: 13px;
+
+  .page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+
+    h5 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    p {
+      font-size: 11px;
+      color: #777482;
+      margin: 0;
+    }
+  }
+
+  .btn-primary-custom,
+  .btn-save {
+    background: #8248d9;
+    color: #fff;
+    border: 1px solid #8248d9;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 500;
+
+    i {
+      margin-right: 5px;
+    }
+
+    &:hover {
+      background: #7037c5;
+    }
+  }
+
+  .employee-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.05fr) minmax(320px, 1fr);
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .employee-list-card,
+  .employee-form-card {
+    background: #fff;
+    border: 1px solid #eae8ef;
+    border-radius: 11px;
+    min-width: 0;
+  }
+
+  .employee-list-card {
+    min-height: 570px;
+    overflow: hidden;
+  }
+
+  .employee-toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 17px;
+    border-bottom: 1px solid #f0eef3;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1;
+
+    i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8d8998;
+    }
+
+    input {
+      padding-left: 35px;
+    }
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 40px;
+    border: 1px solid #dedce4;
+    border-radius: 7px;
+    font-size: 12px;
+    box-shadow: none;
+
+    &:focus {
+      border-color: #9670d9;
+      box-shadow: 0 0 0 3px rgba(130, 72, 217, .08);
+    }
+  }
+
+  .employee-filter {
+    width: 145px;
+  }
+
+  .employee-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .employee-table {
+    min-width: 650px;
+
+    thead th {
+      background: #faf9fc;
+      color: #625f6d;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 14px 12px;
+      border-bottom: 1px solid #eeeaf2;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 12px;
+      font-size: 11px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f0eef3;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #faf9fc;
+    }
+
+    tbody tr:hover {
+      background: #f8f5fd;
+    }
+  }
+
+  .employee-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    small {
+      display: block;
+      font-size: 10px;
+      color: #85818e;
+      margin-top: 3px;
+    }
+  }
+
+  .employee-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0e9ff;
+    color: #8248d9;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .employee-name {
+    font-weight: 600;
+    color: #363241;
+  }
+
+  .permission-count {
+    border: 0;
+    background: #f2edfb;
+    color: #7542c0;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 10px;
+
+    i {
+      margin-right: 4px;
+    }
+
+    &:hover {
+      background: #e9defa;
+    }
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+
+    &.active {
+      color: #258653;
+      background: #e9f7ef;
+    }
+
+    &.inactive {
+      color: #c04b4b;
+      background: #fceeee;
+    }
+  }
+
+  .action-btn {
+    width: 29px;
+    height: 29px;
+    background: #fff;
+    border: 1px solid #e3e0e8;
+    border-radius: 6px;
+    color: #77717f;
+
+    &:hover {
+      color: #8248d9;
+      border-color: #bba0e5;
+      background: #f8f4ff;
+    }
+  }
+
+  .table-footer {
+    padding: 15px 17px;
+    color: #777482;
+    font-size: 10px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 55px 10px !important;
+    color: #8d8998;
+
+    i {
+      font-size: 25px;
+    }
+
+    p {
+      margin: 8px 0 0;
+    }
+  }
+
+  // RIGHT PANEL
+
+  .employee-form-card {
+    padding: 20px;
+    min-height: 570px;
+  }
+
+  .form-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #eeeaf2;
+
+    h6 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 10px;
+      color: #85818e;
+    }
+  }
+
+  .form-heading-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0eaff;
+    color: #8248d9;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .form-field {
+    margin-bottom: 16px;
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #494552;
+
+      span {
+        color: #df4c4c;
+      }
+    }
+  }
+
+  .active-status-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px;
+    background: #faf9fc;
+    border: 1px solid #eeebf2;
+    border-radius: 8px;
+    margin-top: 20px;
+
+    strong {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    small {
+      display: block;
+      color: #898592;
+      font-size: 9px;
+    }
+
+    .form-check-input {
+      width: 35px;
+      height: 19px;
+      cursor: pointer;
+
+      &:checked {
+        background-color: #8248d9;
+        border-color: #8248d9;
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 22px;
+
+    button {
+      flex: 1;
+      min-height: 40px;
+      font-size: 11px;
+    }
+  }
+
+  .btn-clear {
+    border: 1px solid #dedce4;
+    background: #fff;
+    color: #514d59;
+    border-radius: 7px;
+
+    &:hover {
+      background: #f8f7fa;
+    }
+  }
+
+  // PERMISSIONS PANEL
+
+  .permissions-body {
+    .permission-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px;
+      background: #f7f3ff;
+      border: 1px solid #eee4ff;
+      border-radius: 7px;
+      color: #7352a6;
+      font-size: 10px;
+      margin-bottom: 17px;
+
+      i {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .permission-select-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    strong {
+      font-size: 11px;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+      color: #8248d9;
+      font-size: 10px;
+      font-weight: 600;
+    }
+  }
+
+  .permission-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border: 1px solid #eeebf2;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+
+    &:hover {
+      background: #faf7ff;
+      border-color: #d9c8f2;
+    }
+
+    .permission-module-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      strong {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      small {
+        display: block;
+        color: #898592;
+        font-size: 9px;
+        margin-top: 3px;
+      }
+    }
+
+    .permission-icon {
+      width: 33px;
+      height: 33px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f2edfb;
+      color: #8248d9;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .form-check-input {
+      flex-shrink: 0;
+      cursor: pointer;
+
+      &:checked {
+        background-color: #8248d9;
+        border-color: #8248d9;
+      }
+    }
+  }
+
+  .permission-actions {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .employee-page {
+    .employee-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .employee-list-card {
+      min-height: auto;
+    }
+
+    .employee-form-card {
+      min-height: auto;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .employee-page {
+    .page-heading {
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .btn-primary-custom {
+      padding: 8px 10px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .employee-toolbar {
+      flex-direction: column;
+    }
+
+    .employee-filter {
+      width: 100%;
+    }
+
+    .employee-form-card {
+      padding: 15px;
+    }
+  }
+}

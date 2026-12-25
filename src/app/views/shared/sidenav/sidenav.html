@@ -126,7 +126,8 @@
           {{ sideNavigationLabels?.section?.overview }}
         </div>
 
-         <a class="nav-link"  routerLink="/studio-owner/dashboard"  routerLinkActive="active">
+        @if (hasPermission('DASHBOARD')) {
+        <a class="nav-link" routerLink="/studio-owner/dashboard" routerLinkActive="active">
           <span class="nav-icon">
             <i class="bi bi-speedometer2"></i>
           </span>
@@ -134,8 +135,9 @@
             {{ sideNavigationLabels?.menu?.dashboard }}
           </span>
         </a>
+        }
 
-         
+        @if (hasPermission('STUDIO_BILLING')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#studioMenu" role="button" aria-expanded="true"
             aria-controls="studioMenu">
@@ -147,12 +149,16 @@
           </a>
           <div class="collapse" id="studioMenu">
             <div class="submenu">
-              <a class="submenu-link" routerLink="/studio-owner/allbills"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.billingAll}}</a>
-              <a class="submenu-link" routerLink="/studio-owner/createbill"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.billingCreate }}</a>  
+              <a class="submenu-link" routerLink="/studio-owner/allbills" routerLinkActive="active">{{
+                sideNavigationLabels?.menu?.billingAll}}</a>
+              <a class="submenu-link" routerLink="/studio-owner/createbill" routerLinkActive="active">{{
+                sideNavigationLabels?.menu?.billingCreate }}</a>
             </div>
           </div>
         </div>
+      }
 
+      @if (hasPermission('ALBUM_BILLING')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#albumBillMenu" role="button" aria-expanded="true"
             aria-controls="albumBillMenu">
@@ -164,13 +170,17 @@
           </a>
           <div class="collapse" id="albumBillMenu">
             <div class="submenu">
-              <a class="submenu-link" routerLink="/studio-owner/albumAllbills"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.albumbillingAll}}</a>
-              <a class="submenu-link" routerLink="/studio-owner/albumbill"  routerLinkActive="active" >{{ sideNavigationLabels?.menu?.albumbillingCreate }}</a>  
+              <a class="submenu-link" routerLink="/studio-owner/albumAllbills" routerLinkActive="active">{{
+                sideNavigationLabels?.menu?.albumbillingAll}}</a>
+              <a class="submenu-link" routerLink="/studio-owner/albumbill" routerLinkActive="active">{{
+                sideNavigationLabels?.menu?.albumbillingCreate }}</a>
             </div>
           </div>
         </div>
- 
-        <a class="nav-link" routerLinkActive="active">
+      }
+
+      @if (hasPermission('EMPLOYEE')) {
+        <a class="nav-link" routerLinkActive="active" routerLink="/studio-owner/employee">
           <span class="nav-icon">
             <i class="bi bi-camera"></i>
           </span>
@@ -178,8 +188,9 @@
             {{ sideNavigationLabels?.menu?.employees }}
           </span>
         </a>
+      }
 
-         
+       @if (hasPermission('EVENT')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#eventMenu" role="button" aria-expanded="true"
             aria-controls="eventMenu">
@@ -191,13 +202,15 @@
           </a>
           <div class="collapse" id="eventMenu">
             <div class="submenu">
-              <a class="submenu-link" routerLink="/studio-owner/eventBooking"  routerLinkActive="active" >Add Event</a>
-              <a class="submenu-link" routerLink="/studio-owner/eventList"  routerLinkActive="active" >Event List</a>  
+              <a class="submenu-link" routerLink="/studio-owner/eventBooking" routerLinkActive="active">Add Event</a>
+              <a class="submenu-link" routerLink="/studio-owner/eventList" routerLinkActive="active">Event List</a>
             </div>
           </div>
         </div>
-        
-        <a class="nav-link" routerLink="/studio-owner/ledger"  routerLinkActive="active">
+      }
+
+       @if (hasPermission('LEDGER')) {
+        <a class="nav-link" routerLink="/studio-owner/ledger" routerLinkActive="active">
           <span class="nav-icon">
             <i class="bi bi-camera"></i>
           </span>
@@ -205,8 +218,10 @@
             {{ sideNavigationLabels?.menu?.ledger }}
           </span>
         </a>
+      }
 
-        <a class="nav-link" routerLink="/studio-owner/refunds"  routerLinkActive="active">
+       @if (hasPermission('REFUND')) {
+        <a class="nav-link" routerLink="/studio-owner/refunds" routerLinkActive="active">
           <span class="nav-icon">
             <i class="bi bi-camera"></i>
           </span>
@@ -214,16 +229,20 @@
             {{ sideNavigationLabels?.menu?.refund }}
           </span>
         </a>
+      }
 
-         <a class="nav-link" routerLink="/studio-owner/expense"  routerLinkActive="active">
+       @if (hasPermission('EXPENSES')) {
+        <a class="nav-link" routerLink="/studio-owner/expense" routerLinkActive="active">
           <span class="nav-icon">
             <i class="bi bi-camera"></i>
           </span>
           <span class="nav-text">
             {{ sideNavigationLabels?.menu?.expense }}
           </span>
-        </a> 
+        </a>
+      }
 
+       @if (hasPermission('GALLERY')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#galleryMenu" role="button" aria-expanded="true"
             aria-controls="galleryMenu">
@@ -241,7 +260,9 @@
             </div>
           </div>
         </div>
+      }
 
+       @if (hasPermission('ALBUM_APPROVAL')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#albumMenu" role="button" aria-expanded="true"
             aria-controls="albumMenu">
@@ -253,15 +274,18 @@
           </a>
           <div class="collapse" id="albumMenu">
             <div class="submenu">
-              <a routerLink="/studio-owner/dashboard" routerLinkActive="active" class="submenu-link">{{ sideNavigationLabels?.menu?.albumAdd
+              <a routerLink="/studio-owner/dashboard" routerLinkActive="active" class="submenu-link">{{
+                sideNavigationLabels?.menu?.albumAdd
                 }}</a>
               <a class="submenu-link"> {{ sideNavigationLabels?.menu?.albumList}}</a>
             </div>
           </div>
-        </div> 
+        </div>
+        }
       </div>
+    
 
-     
+
 
 
       <!-- PLATFORM MANAGEMENT -->
@@ -269,8 +293,8 @@
         <div class="section-heading">
           {{ sideNavigationLabels?.section?.AccountManagement }}
         </div>
- 
 
+         @if (hasPermission('STUDIO_SETTINGS')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#studioSetting" role="button" aria-expanded="true"
             aria-controls="studioSetting">
@@ -282,15 +306,20 @@
           </a>
           <div class="collapse" id="studioSetting">
             <div class="submenu">
-              <a  routerLink="/studio-owner/studioProfileUpdate"  routerLinkActive="active" class="submenu-link">{{ sideNavigationLabels?.menu?.studioUpdateProfile}}</a>
-              <a  routerLink="/studio-owner/priceSetup"  routerLinkActive="active"href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.studioPrice }}</a>
-              <a  routerLink="/studio-owner/albumPrice"  routerLinkActive="active"href="javascript:void(0)" class="submenu-link"> {{ sideNavigationLabels?.menu?.albumPrice }}</a>
+              <a routerLink="/studio-owner/studioProfileUpdate" routerLinkActive="active" class="submenu-link">{{
+                sideNavigationLabels?.menu?.studioUpdateProfile}}</a>
+              <a routerLink="/studio-owner/priceSetup" routerLinkActive="active" href="javascript:void(0)"
+                class="submenu-link"> {{ sideNavigationLabels?.menu?.studioPrice }}</a>
+              <a routerLink="/studio-owner/albumPrice" routerLinkActive="active" href="javascript:void(0)"
+                class="submenu-link"> {{ sideNavigationLabels?.menu?.albumPrice }}</a>
             </div>
           </div>
-        </div>  
-        
+        </div>
+      }
 
-         <a class="nav-link" routerLink="/studio-owner/plan" routerLinkActive="active">
+
+       @if (hasPermission('SUBSCRIPTION_PLANS')) {
+        <a class="nav-link" routerLink="/studio-owner/plan" routerLinkActive="active">
           <span class="nav-icon">
             <i class="bi bi-card-checklist"></i>
           </span>
@@ -298,7 +327,9 @@
             {{ sideNavigationLabels?.menu?.subscriptions }}
           </span>
         </a>
-        
+      }
+
+       @if (hasPermission('COUPONS')) {
         <a href="javascript:void(0)" class="nav-link">
           <span class="nav-icon">
             <i class="bi bi-ticket-perforated"></i>
@@ -307,9 +338,9 @@
             {{ sideNavigationLabels?.menu?.coupons }}
           </span>
         </a>
-        
+      }
       </div>
-      </div>
+    </div>
   </ng-container>
 
   <!-- BOTTOM PROFILE -->

@@ -1,0 +1,356 @@
+
+<div class="employee-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+    <div>
+      <h5>Employee Management</h5>
+      <p>Manage your studio employees and their access permissions.</p>
+    </div>
+
+    <button class="btn btn-primary-custom"
+      type="button"
+      (click)="openAddEmployee()">
+      <i class="bi bi-plus-lg"></i>
+      Add Employee
+    </button>
+  </div>
+ 
+
+  <div class="employee-layout">
+
+    <!-- LEFT: EMPLOYEE LIST -->
+    <div class="employee-list-card">
+
+      <div class="employee-table-wrapper">
+        <table class="table employee-table mb-0">
+
+          <thead>
+            <tr>
+              <th>EMPLOYEE DETAILS</th>
+              <th>PHONE</th>
+              <th>PERMISSIONS</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @if (isLoading) {
+              <tr>
+                <td colspan="5" class="empty-state">
+                  <div class="spinner-border spinner-border-sm"></div>
+                  <p>Loading employees...</p>
+                </td>
+              </tr>
+            } @else {
+
+              @for (employee of employees; track employee._id) {
+
+                <tr>
+                  <td>
+                    <div class="employee-info">
+
+                      <div class="employee-avatar">
+                        {{ employee.name.charAt(0).toUpperCase() }}
+                      </div>
+
+                      <div>
+                        <div class="employee-name">
+                          {{ employee.name }}
+                        </div>
+                        <small>{{ employee.email }}</small>
+                      </div>
+
+                    </div>
+                  </td>
+
+                  <td>
+                    {{ employee.phone || '—' }}
+                  </td>
+
+                  <td>
+                    <button
+                      class="permission-count"
+                      type="button"
+                      (click)="openPermissions(employee)">
+
+                      <i class="bi bi-shield-check"></i>
+                      {{ employee.permissions.length }} Modules
+
+                    </button>
+                  </td>
+
+                  <td>
+                    <span
+                      class="status-badge"
+                      [class.active]="employee.isActive"
+                      [class.inactive]="!employee.isActive">
+
+                      {{ employee.isActive ? 'Active' : 'Inactive' }}
+
+                    </span>
+                  </td>
+
+                  <td>
+                    <button
+                      class="action-btn"
+                      type="button"
+                      title="Edit employee"
+                      (click)="openEditEmployee(employee)">
+
+                      <i class="bi bi-pencil"></i>
+
+                    </button>
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    <i class="bi bi-people"></i>
+                    <p>No employees added yet.</p>
+                  </td>
+                </tr>
+
+              }
+
+            }
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: FORM PANEL -->
+    <div class="employee-form-card">
+
+      @if (panelMode === 'ADD' || panelMode === 'EDIT') {
+
+        <div class="form-panel-heading">
+
+          <div class="form-heading-icon">
+            <i class="bi bi-person-badge"></i>
+          </div>
+
+          <div>
+            <h6>
+              {{ panelMode === 'ADD' ? 'Add New Employee' : 'Edit Employee' }}
+            </h6>
+
+            <p>
+              {{ panelMode === 'ADD'
+                ? 'Add an employee to your studio.'
+                : 'Update employee information.' }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="employee-form-body">
+
+          <div class="form-field">
+            <label>Employee Name <span>*</span></label>
+
+            <input type="text"
+              class="form-control"
+              placeholder="Enter employee name"
+              [(ngModel)]="employeeForm.name">
+          </div>
+
+          <div class="form-field">
+            <label>Email Address <span>*</span></label>
+
+            <input type="email"
+              class="form-control"
+              placeholder="Enter email address"
+              [(ngModel)]="employeeForm.email">
+          </div>
+
+          <div class="form-field">
+            <label>Mobile Number</label>
+
+            <input type="text"
+              class="form-control"
+              placeholder="Enter mobile number"
+              [(ngModel)]="employeeForm.phone">
+          </div>
+
+          @if (panelMode === 'ADD') {
+            <div class="form-field">
+              <label>Password <span>*</span></label>
+
+              <input type="password"
+                class="form-control"
+                placeholder="Create login password"
+                [(ngModel)]="employeeForm.password">
+            </div>
+          }
+
+          <div class="form-field">
+            <label>Preferred Language</label>
+
+            <select class="form-select"
+              [(ngModel)]="employeeForm.preferredLanguage">
+
+              <option value="en">English</option>
+              <option value="kn">Kannada</option>
+
+            </select>
+          </div>
+
+          @if (panelMode === 'EDIT') {
+
+            <div class="active-status-box">
+
+              <div>
+                <strong>Active Status</strong>
+                <small>Allow this employee to access the application.</small>
+              </div>
+
+              <div class="form-check form-switch">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [(ngModel)]="employeeForm.isActive">
+              </div>
+
+            </div>
+
+          }
+
+          <div class="form-actions">
+
+            <button
+              class="btn btn-clear"
+              type="button"
+              (click)="resetPanel()">
+              Clear
+            </button>
+
+            <button
+              class="btn btn-save"
+              type="button"
+              [disabled]="isSaving"
+              (click)="saveEmployee()">
+
+              <i class="bi bi-check-lg"></i>
+
+              {{ isSaving ? 'Saving...' :
+                (panelMode === 'ADD' ? 'Save Employee' : 'Update Employee') }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      } @if (panelMode === 'PERMISSIONS') {
+
+        <div class="form-panel-heading">
+
+          <div class="form-heading-icon">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+
+          <div>
+            <h6>Employee Permissions</h6>
+            <p>Manage module access for {{ selectedEmployee?.name }}.</p>
+          </div>
+
+        </div>
+
+        <div class="permissions-body">
+
+          <div class="permission-info">
+            <i class="bi bi-info-circle"></i>
+            Select the modules this employee can access.
+          </div>
+
+          <div class="permission-select-all">
+
+            <strong>Module Access</strong>
+
+            <button
+              type="button"
+              (click)="toggleAllPermissions()">
+
+              {{ allPermissionsSelected ? 'Deselect All' : 'Select All' }}
+
+            </button>
+
+          </div>
+
+          @for (module of permissionModules; track module.key) {
+
+            <label class="permission-item">
+
+              <div class="permission-module-info">
+
+                <div class="permission-icon">
+                  <i class="bi" [ngClass]="module.icon"></i>
+                </div>
+
+                <div>
+                  <strong>{{ module.label }}</strong>
+                  <small>{{ module.description }}</small>
+                </div>
+
+              </div>
+
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [checked]="selectedPermissions.includes(module.key)"
+                (change)="togglePermission(module.key, $event)">
+
+            </label>
+
+          }
+
+          <div class="form-actions permission-actions">
+
+            <button
+              class="btn btn-clear"
+              type="button"
+              (click)="resetPanel()">
+              Cancel
+            </button>
+
+            <button
+              class="btn btn-save"
+              type="button"
+              [disabled]="isSaving"
+              (click)="updatePermissions()">
+
+              <i class="bi bi-check-lg"></i>
+              {{ isSaving ? 'Updating...' : 'Update Permissions' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+       @if (successMessage) {
+    <div class="alert alert-success mt-3 py-2">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger mt-3 py-2">
+      {{ errorMessage }}
+    </div>
+  }
+
+    </div>
+
+  </div>
+</div>

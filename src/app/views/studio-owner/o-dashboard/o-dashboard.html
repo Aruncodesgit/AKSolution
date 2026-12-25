@@ -21,8 +21,8 @@
 
           <div class="expiry-info">
             <small>
-                @if (authServiceData.currentStudio()?.subscriptionStatus) {
-                  {{ authServiceData.currentStudio()?.subscriptionStatus }}
+                @if (authServiceData.currentStudio()?.subscriptionStatus == "EXPIRED") {
+                   Expired
                 } @else {
                   Expires
                 }

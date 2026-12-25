@@ -158,3 +158,25 @@ export interface CreateRefundRequest {
   paymentMethod: 'CASH' | 'UPI';
   notes?: string;
 }
+
+
+
+export interface CreateEmployeeRequest {
+  name: string;
+  email: string;
+  phone?: string;
+  password: string;
+  permissions: string[];
+}
+
+export interface UpdateEmployeeRequest {
+  name?: string;
+  email?: string;
+  phone?: string;
+  preferredLanguage?: 'en' | 'kn';
+  isActive?: boolean;
+}
+
+export interface UpdateEmployeePermissionsRequest {
+  permissions: string[];
+}

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { Layout } from '../layout/layout'; 
+import { Layout } from '../layout/layout';
+import { permissionGuard } from '../../guard/permission.guard';
 
 export const STUDIO_OWNER_ROUTES: Routes = [
   {
@@ -7,89 +8,126 @@ export const STUDIO_OWNER_ROUTES: Routes = [
     component: Layout,
     children: [
       {
-        path: 'dashboard', 
+        path: 'dashboard',
         loadComponent: () =>
           import('./o-dashboard/o-dashboard')
-            .then(m => m.ODashboard)
-      }, 
-       {
-        path: 'allbills', 
+            .then(m => m.ODashboard),
+        canActivate: [permissionGuard],
+        data: { permission: 'DASHBOARD' }
+      },
+      {
+        path: 'allbills',
         loadComponent: () =>
           import('./all-bills/all-bills')
-            .then(m => m.AllBills)
+            .then(m => m.AllBills),
+        canActivate: [permissionGuard],
+        data: { permission: 'STUDIO_BILLING' }
       },
       {
-        path: 'createbill', 
+        path: 'createbill',
         loadComponent: () =>
           import('./create-bill/create-bill')
-            .then(m => m.CreateBill)
+            .then(m => m.CreateBill),
+        canActivate: [permissionGuard],
+        data: { permission: 'STUDIO_BILLING' }
       },
-       {
-        path: 'albumAllbills', 
+      {
+        path: 'albumAllbills',
         loadComponent: () =>
           import('./album-all-bills/album-all-bills')
-            .then(m => m.AlbumAllBills)
+            .then(m => m.AlbumAllBills),
+        canActivate: [permissionGuard],
+        data: { permission: 'ALBUM_BILLING' }
       },
       {
-        path: 'albumbill', 
+        path: 'albumbill',
         loadComponent: () =>
           import('./album-billing/album-billing')
-            .then(m => m.AlbumBilling)
-      }, 
+            .then(m => m.AlbumBilling),
+        canActivate: [permissionGuard],
+        data: { permission: 'ALBUM_BILLING' }
+      },
       {
-        path: 'eventBooking', 
+        path: 'employee',
+        loadComponent: () =>
+          import('./employee/employee')
+            .then(m => m.Employee),
+        canActivate: [permissionGuard],
+        data: { permission: 'EMPLOYEE' }
+
+      },
+      {
+        path: 'eventBooking',
         loadComponent: () =>
           import('./event-booking/event-booking')
-            .then(m => m.EventBooking)
+            .then(m => m.EventBooking),
+        canActivate: [permissionGuard],
+        data: { permission: 'EVENT' }
       },
       {
-        path: 'eventList', 
+        path: 'eventList',
         loadComponent: () =>
           import('./event-lists/event-lists')
-            .then(m => m.EventLists)
-      }, 
+            .then(m => m.EventLists),
+        canActivate: [permissionGuard],
+        data: { permission: 'EVENT' }
+      },
       {
-        path: 'refunds', 
+        path: 'refunds',
         loadComponent: () =>
           import('./refunds/refunds')
-            .then(m => m.Refunds)
+            .then(m => m.Refunds),
+        canActivate: [permissionGuard],
+        data: { permission: 'REFUND' }
       },
-       {
-        path: 'ledger', 
+      {
+        path: 'ledger',
         loadComponent: () =>
           import('./income-ledger/income-ledger')
-            .then(m => m.IncomeLedger)
+            .then(m => m.IncomeLedger),
+        canActivate: [permissionGuard],
+        data: { permission: 'LEDGER' }
       },
       {
-        path: 'expense', 
+        path: 'expense',
         loadComponent: () =>
           import('./expense-list/expense-list')
-            .then(m => m.ExpenseList)
+            .then(m => m.ExpenseList),
+        canActivate: [permissionGuard],
+        data: { permission: 'EXPENSES' }
       },
       {
-        path: 'studioProfileUpdate', 
+        path: 'studioProfileUpdate',
         loadComponent: () =>
           import('./studio-profile-update/studio-profile-update')
-            .then(m => m.StudioProfileUpdate)
-      },
-       {
-        path: 'priceSetup', 
-        loadComponent: () =>
-          import('./price-setup/price-setup')
-            .then(m => m.PriceSetup)
-      },
-       {
-        path: 'plan', 
-        loadComponent: () =>
-          import('./pricing-plan/pricing-plan')
-            .then(m => m.PricingPlan)
+            .then(m => m.StudioProfileUpdate),
+        canActivate: [permissionGuard],
+        data: { permission: 'STUDIO_SETTINGS' }
       },
       {
-        path: 'albumPrice', 
+        path: 'priceSetup',
+        loadComponent: () =>
+          import('./price-setup/price-setup')
+            .then(m => m.PriceSetup),
+        canActivate: [permissionGuard],
+        data: { permission: 'STUDIO_SETTINGS' }
+      },
+      {
+        path: 'plan',
+        loadComponent: () =>
+          import('./pricing-plan/pricing-plan')
+            .then(m => m.PricingPlan),
+        canActivate: [permissionGuard],
+        data: { permission: 'SUBSCRIPTION_PLANS' }
+      },
+      {
+        path: 'albumPrice',
         loadComponent: () =>
           import('./album-pricing/album-pricing')
-            .then(m => m.AlbumPricingComponent)
-      }, 
+            .then(m => m.AlbumPricingComponent),
+        canActivate: [permissionGuard],
+        data: { permission: 'STUDIO_SETTINGS' }
+      },
       {
         path: '',
         redirectTo: 'dashboard',

@@ -5,4 +5,5 @@ export interface AuthUser {
   phone: string;
   role: 'STUDIO_OWNER' | 'EMPLOYEE';
   preferredLanguage: 'en' | 'kn';
+   permissions: string[];
 }
