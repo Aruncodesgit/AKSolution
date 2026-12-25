@@ -1,0 +1,80 @@
+
+.subscription-alert-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+
+  background: #fff8f6;
+  border: 1px solid #f5c5bd;
+  border-radius: 7px;
+
+  .subscription-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+
+    > i {
+      color: #dc5147;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+  }
+
+  .subscription-alert-title {
+    color: #bd3932;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .subscription-alert-message {
+    color: #725b58;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .subscription-renew-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 5px;
+
+    background: #d94b42;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+
+    &:hover {
+      background: #bd3932;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .subscription-alert-strip {
+    align-items: flex-start;
+
+    .subscription-alert-content {
+      flex-wrap: wrap;
+      gap: 5px 8px;
+    }
+
+    .subscription-alert-message {
+      flex-basis: 100%;
+      white-space: normal;
+      padding-left: 22px;
+    }
+  }
+}

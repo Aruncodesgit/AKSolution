@@ -2,13 +2,14 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { RouterLink } from '@angular/router';
 import { BillingService } from '../../../core/services/billing.service';
 import { BillResponse } from '../../../models/response/billing-response.model';
 import { finalize, timeout } from 'rxjs';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, SubscriptionStatus],
   selector: 'app-all-bills',
   styleUrl: './all-bills.scss',
   templateUrl: './all-bills.html',

@@ -10,11 +10,12 @@ import {
 } from '../../../models/response/refund-response.model';
 import { RefundService } from '../../../core/services/refunds.service';
 import { CreateRefundRequest } from '../../../models/request';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
   selector: 'app-refunds',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SubscriptionStatus],
   templateUrl: './refunds.html',
   styleUrl: './refunds.scss'
 })

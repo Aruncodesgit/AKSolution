@@ -7,11 +7,14 @@ import { PricingItem } from '../../../models/response/pricing-response.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { KeyboardShortcutDirective } from '../../../directives/keyboard-directive';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 type DeliveryType = 'INSTANT' | 'LATER' | 'GIFTS' | 'OTHERS';
 
 @Component({
-  imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule, KeyboardShortcutDirective],
+  imports: [MaterialFormModule, CommonModule, ReactiveFormsModule, FormsModule, KeyboardShortcutDirective,
+    SubscriptionStatus
+  ],
   selector: 'app-create-bill',
   styleUrl: './create-bill.scss',
   templateUrl: './create-bill.html',

@@ -21,6 +21,7 @@ import timeGridPlugin from '@fullcalendar/angular/timegrid';
 import interactionPlugin from '@fullcalendar/angular/interaction'; 
   import themePlugin from '@fullcalendar/angular/themes/monarch';
 import { EventService } from '../../../core/services/event.service';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
   selector: 'app-event-booking',
@@ -28,7 +29,8 @@ import { EventService } from '../../../core/services/event.service';
   imports: [
     CommonModule,
     FullCalendarModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SubscriptionStatus
   ],
   templateUrl: './event-booking.html',
   styleUrl: './event-booking.scss'

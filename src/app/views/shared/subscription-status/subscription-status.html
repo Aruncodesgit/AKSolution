@@ -1,0 +1,21 @@
+
+@if(authService.currentStudio()?.subscriptionStatus === 'EXPIRED') { 
+<div class="subscription-alert-strip">
+  <div class="subscription-alert-content">
+    <i class="bi bi-exclamation-circle-fill"></i>
+
+    <span class="subscription-alert-title">
+      Subscription {{authService.currentStudio()?.subscriptionStatus}}
+    </span>
+
+    <span class="subscription-alert-message">
+      Your subscription has expired. Renew your plan to create new bills.
+    </span>
+  </div>
+
+  <button type="button" class="subscription-renew-btn" routerLink="/studio-owner/plan">
+    Renew Now
+    <i class="bi bi-arrow-up-right"></i>
+  </button>
+</div>
+}

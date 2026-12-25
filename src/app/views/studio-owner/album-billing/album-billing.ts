@@ -12,11 +12,12 @@ import { AlbumPricingService } from '../../../core/services/album-pricing-servic
 
 import { AlbumPricingList } from '../../../models/response/album-pricing-response.model';
 import { AlbumBillingService } from '../../../core/services/album-billing.service';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
   selector: 'app-album-billing',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, SubscriptionStatus],
   templateUrl: './album-billing.html',
   styleUrl: './album-billing.scss'
 })

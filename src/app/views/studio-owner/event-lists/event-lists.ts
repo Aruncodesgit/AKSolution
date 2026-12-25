@@ -3,11 +3,12 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EventService } from '../../../core/services/event.service';
 import { EventBooking, EventFilters, EventPayment } from '../../../models/request';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
   selector: 'app-event-lists',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SubscriptionStatus],
   templateUrl: './event-lists.html',
   styleUrl: './event-lists.scss'
 })

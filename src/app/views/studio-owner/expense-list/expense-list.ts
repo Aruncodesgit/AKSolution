@@ -10,12 +10,13 @@ import {
   ExpenseFilters
 } from '../../../models/request';
 import { Expense  } from '../../../models/response/expense.response.model';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
  
 
 @Component({
   selector: 'app-expense-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SubscriptionStatus],
   templateUrl: './expense-list.html',
   styleUrl: './expense-list.scss'
 })

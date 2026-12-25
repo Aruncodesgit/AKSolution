@@ -2,14 +2,15 @@
 import { CommonModule, Location } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { AlbumBillingService } from '../../../core/services/album-billing.service';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 @Component({
   selector: 'app-album-billing-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, SubscriptionStatus],
   templateUrl: './album-all-bills.html',
   styleUrl: './album-all-bills.scss'
 })
@@ -659,11 +660,7 @@ orderStatusOptions = [
     this.updatePagination();
 
   }
-
-  // Navigation
-  createNewBill(): void {
-    this.router.navigate(['/album-billing/create']);
-  }
+ 
 
   addPayment(id: string): void {
 
