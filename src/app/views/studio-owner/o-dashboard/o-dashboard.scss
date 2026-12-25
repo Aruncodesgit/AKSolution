@@ -1922,3 +1922,12 @@
     margin-top: 12px;
   }
 }
+
+.subscription-meter-card.EXPIRED {
+      background: linear-gradient( 125deg, #4f2020, #a11616)!important;
+      .plan-title {
+        .plan-status {
+          background: rgb(0 0 0 / 15%); 
+        }
+      }
+}

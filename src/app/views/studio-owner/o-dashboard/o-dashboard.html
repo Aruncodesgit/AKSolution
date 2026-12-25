@@ -5,7 +5,8 @@
   </div>
   <div class="col-3" style="    padding-left: 6px;">
 
-    <div class="subscription-meter-card" [ngClass]="'meter-' + planType.toLowerCase()">
+    <div class="subscription-meter-card" [ngClass]="'meter-' + planType.toLowerCase()" 
+    [ngClass]="authServiceData.currentStudio()?.subscriptionStatus">
 
       <div class="meter-content">
 
@@ -20,12 +21,16 @@
 
           <div class="expiry-info">
             <small>
-              {{ authServiceData.currentStudio()?.subscriptionStatus }} expires
-            </small>
+                @if (authServiceData.currentStudio()?.subscriptionStatus) {
+                  {{ authServiceData.currentStudio()?.subscriptionStatus }}
+                } @else {
+                  Expires
+                }
+              </small>
             <strong>{{ authServiceData.currentStudio()?.trialEndDate | date:'fullDate' }}</strong>
           </div>
         </div>
-
+        @if(authServiceData.currentStudio()?.subscriptionStatus != 'EXPIRED') {
         <!-- Circular Meter -->
         <div class="circle-meter" [style.--meter-progress]="progressPercent + '%'">
 
@@ -35,7 +40,7 @@
           </div>
 
         </div>
-
+        }
       </div>
 
       <div class="meter-footer">
