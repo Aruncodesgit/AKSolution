@@ -1,1 +1,295 @@
-<p>analytics works!</p>
+<div class="financial-dashboard">
+
+  <!-- SECTION HEADER -->
+  <div class="section-heading">
+
+    <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
+
+      <div>
+        <h5>Financial Analytics</h5>
+        <p>Monitor your studio collections, expenses and sales.</p>
+      </div>
+
+      <div class="dashboard-period-filter">
+
+        <!-- PERIOD TABS -->
+        <ul class="period-tabs">
+
+          <li>
+            <button type="button" class="period-tab" [class.active]="selectedPeriod === 'TODAY'"
+              (click)="changePeriod('TODAY')">
+              Today
+            </button>
+          </li>
+
+          <li>
+            <button type="button" class="period-tab" [class.active]="selectedPeriod === 'MONTH'"
+              (click)="changePeriod('MONTH')">
+              This Month
+            </button>
+          </li>
+
+          <li>
+            <button type="button" class="period-tab" [class.active]="selectedPeriod === 'YEAR'"
+              (click)="changePeriod('YEAR')">
+              This Year
+            </button>
+          </li>
+
+        </ul>
+
+        <!-- CUSTOM MONTH DROPDOWN -->
+        <div class="custom-month-dropdown">
+
+          <button type="button" class="month-dropdown-trigger" [class.open]="isMonthDropdownOpen"
+            (click)="toggleMonthDropdown()">
+
+            <i class="bi bi-calendar3 calendar-icon"></i>
+
+            <span>{{ selectedMonthLabel }}</span>
+
+            <i class="bi bi-chevron-down dropdown-arrow" [class.rotate]="isMonthDropdownOpen">
+            </i>
+
+          </button>
+
+          <div class="month-dropdown-menu" *ngIf="isMonthDropdownOpen">
+
+            <div class="dropdown-menu-heading">
+              <span>Select Month</span>
+              <small>{{ months.length }} months</small>
+            </div>
+
+            <ul>
+
+              <li *ngFor="let month of months">
+
+                <button type="button" class="month-option" [class.selected]="selectedMonth === month.value"
+                  (click)="selectMonth(month)">
+
+                  <span>{{ month.label }}</span>
+
+                  <i *ngIf="selectedMonth === month.value" class="bi bi-check-circle-fill">
+                  </i>
+
+                </button>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <span class="live-indicator">
+      <span></span>
+      Live Summary
+    </span>
+
+  </div>
+
+  <!-- MAIN ANALYTICS ROW -->
+  <div class="row">
+
+    <!-- COLLECTIONS VS REFUNDS CHART -->
+    <div class="col-md-9">
+
+      <div class="card-panel">
+
+        <div class="chart-card-heading">
+
+          <div>
+            <h6>Collections vs Refunds</h6>
+
+            <p>
+              @if (selectedPeriod === 'YEAR') {
+              Monthly module-wise performance
+              } @else {
+              Module-wise payment comparison
+              }
+            </p>
+          </div>
+
+           @if (selectedPeriod === 'MONTH') {
+  <span class="chart-period-label">
+    {{ selectedMonthName }}
+  </span>
+}
+
+
+          @if (selectedPeriod === 'YEAR') {
+          <span class="chart-period-label">
+            {{ selectedMonth ? (selectedMonth.split('-')[0]) : 'Yearly' }}
+          </span>
+          }
+
+        </div>
+
+        <div class="collection-refund-chart">
+
+          @if (loading) {
+
+          <div class="chart-loading">
+            <div class="spinner-border spinner-border-sm"></div>
+            <span>Loading chart...</span>
+          </div>
+
+          } @else {
+
+          <canvas baseChart [data]="collectionRefundChartData" [options]="collectionRefundChartOptions" type="bar">
+          </canvas>
+
+          }
+
+        </div>
+
+        @if (selectedPeriod === 'YEAR') {
+
+        <div class="chart-module-legend">
+
+          <span>
+            <i class="legend-dot studio"></i>
+            Studio Billing
+          </span>
+
+          <span>
+            <i class="legend-dot album"></i>
+            Album Billing
+          </span>
+
+          <span>
+            <i class="legend-dot event"></i>
+            Event Booking
+          </span>
+
+          <span class="legend-note">
+            Light shades indicate refunds
+          </span>
+
+        </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- PROFIT / LOSS METER -->
+    <div class="col-md-3">
+
+      <div class="card-panel">
+
+        <div class="profit-loss-card">
+
+          <div class="profit-loss-heading">
+
+            <div>
+              <h6>Operating Performance</h6>
+              <p>Profit and loss overview</p>
+            </div>
+
+            <span class="profit-status" [style.color]="profitLossColor" [style.background]="profitLossColor + '18'">
+
+              {{ profitLossType }}
+
+            </span>
+
+          </div>
+
+          <div class="profit-meter">
+
+            <div class="profit-meter-chart">
+
+              <canvas baseChart [data]="profitLossChartData" [options]="profitLossChartOptions" type="doughnut">
+              </canvas>
+
+              <div class="profit-meter-center">
+
+                <h3>
+                  ₹<span class="minus" *ngIf="profitLossType == 'LOSS'">-</span>{{ profitLossAmount | number:'1.0-0' }}
+                </h3>
+
+                <span [style.color]="profitLossColor">
+
+                  Net
+                  {{ profitLossType === 'NEUTRAL' ? 'Result' : profitLossType }}
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="profit-loss-footer">
+
+            <div>
+              <small>Collections</small>
+
+              <strong>
+                ₹{{ monthlySummaryToday?.collection?.total || 0 | number:'1.0-0' }}
+              </strong>
+            </div>
+
+            <div>
+              <small>Refunds</small>
+
+              <strong>
+                ₹{{ monthlySummaryToday?.refunds?.total || 0 | number:'1.0-0' }}
+              </strong>
+            </div>
+
+            <div>
+              <small>Expenses</small>
+
+              <strong>
+                ₹{{ monthlySummaryToday?.expenses?.total || 0 | number:'1.0-0' }}
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ADDITIONAL ANALYTICS CARDS -->
+  <div class="row">
+
+    <div class="col-md-3">
+      <div class="card-panel">
+
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card-panel">
+
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card-panel">
+
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card-panel">
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

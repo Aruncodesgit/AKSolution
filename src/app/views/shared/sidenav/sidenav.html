@@ -137,6 +137,17 @@
         </a>
         }
 
+        @if (hasPermission('ANALYTICS')) {
+        <a class="nav-link" routerLink="/studio-owner/analytics" routerLinkActive="active">
+          <span class="nav-icon">
+            <i class="bi bi-bar-chart-fill"></i>
+          </span>
+          <span class="nav-text">
+            {{ sideNavigationLabels?.menu?.analytics }}
+          </span>
+        </a>
+        }
+
         @if (hasPermission('STUDIO_BILLING')) {
         <div class="nav-group">
           <a class="nav-link" data-bs-toggle="collapse" href="#studioMenu" role="button" aria-expanded="true"

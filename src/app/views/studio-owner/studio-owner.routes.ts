@@ -16,6 +16,14 @@ export const STUDIO_OWNER_ROUTES: Routes = [
         data: { permission: 'DASHBOARD' }
       },
       {
+        path: 'analytics',
+        loadComponent: () =>
+          import('./analytics/analytics')
+            .then(m => m.Analytics),
+        canActivate: [permissionGuard],
+        data: { permission: 'ANALYTICS' }
+      },
+      {
         path: 'allbills',
         loadComponent: () =>
           import('./all-bills/all-bills')

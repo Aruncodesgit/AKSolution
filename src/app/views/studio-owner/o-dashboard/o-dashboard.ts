@@ -55,6 +55,7 @@ export class ODashboard implements OnInit, OnDestroy {
 
   private removeExpenseCreatedListener?: () => void;
   private removeCashTransactionListener?: () => void;
+  private removeRefundCreatedListener?: () => void;
 
   isMonthDropdownOpen = false;
 
@@ -122,11 +123,11 @@ export class ODashboard implements OnInit, OnDestroy {
         this.loadDashboardSummary();
       });
 
-this.removeExpenseCreatedListener =
+    this.removeRefundCreatedListener =
       this.socketService.onRefundCreated(() => {
         this.loadDashboardSummary();
       });
-      
+
   }
 
 
@@ -194,7 +195,7 @@ this.removeExpenseCreatedListener =
     this.cdr.detectChanges();
   }
 
-  // =====================================
+  // ===================================selectedPeriod==
   // DASHBOARD SUMMARY
   // =====================================
 
@@ -242,31 +243,31 @@ this.removeExpenseCreatedListener =
 
       next: (response) => {
 
-  if (response.success && response.data) {
+        if (response.success && response.data) {
 
-    this.dashboardSummary = response.data;
-    console.log(this.dashboardSummary)
-    if (this.selectedPeriod === 'YEAR') {
-      this.monthlySummaryToday = this.calculateYearlySummary(
-        response.data.monthlySummary ?? []
-      );
-    } else {
-      this.monthlySummaryToday =
-        response.data.monthlySummary?.[0] ?? null;
-    }
+          this.dashboardSummary = response.data;
+          console.log(this.dashboardSummary)
+          if (this.selectedPeriod === 'YEAR') {
+            this.monthlySummaryToday = this.calculateYearlySummary(
+              response.data.monthlySummary ?? []
+            );
+          } else {
+            this.monthlySummaryToday =
+              response.data.monthlySummary?.[0] ?? null;
+          }
 
-    this.outstandingAmounts = response.data.outstandingAmount;
-  }
+          this.outstandingAmounts = response.data.outstandingAmount;
+        }
 
-  this.loading = false;
-  this.cdr.detectChanges();
-},
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
 
       error: (error) => {
 
         console.error('Dashboard summary loading failed:', error);
 
-        this.loading = false; 
+        this.loading = false;
       }
 
     });
@@ -349,13 +350,13 @@ this.removeExpenseCreatedListener =
   }
 
   getCashFlowProgress(value: number, totalIncome: number): number {
-  if (!totalIncome || totalIncome <= 0) {
-    return 0;
+    if (!totalIncome || totalIncome <= 0) {
+      return 0;
+    }
+
+    return Math.min((value / totalIncome) * 100, 100);
   }
 
-  return Math.min((value / totalIncome) * 100, 100);
-}
- 
 
 
 
