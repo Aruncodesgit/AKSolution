@@ -1,26 +1,79 @@
 
-export interface RefundRecord {
+import { RefundType } from '../request';
+
+export interface CancelledRecordResponse {
   _id: string;
-  studioId: string;
+  referenceNumber: string;
+  customerName: string;
+  customerPhone: string;
+  amountPaid: number;
+  paymentCount: number;
+  cancelledAt: string;
+}
+
+export interface CancelledRecordsResponse {
+  success: boolean;
+  message: string;
+  data: CancelledRecordResponse[];
+}
+
+export interface RefundPaymentDetail {
+  paymentId: string;
+  amount: number;
+  paymentMethod: 'CASH' | 'UPI';
+  paymentDate: string;
+  alreadyRefunded: number;
+  remainingRefundable: number;
+  refundCount: number;
+}
+
+export interface RefundPaymentDetailsResponse {
+  success: boolean;
+  message: string;
+  data: {
+    referenceId: string;
+    sourceModule: string;
+    referenceNumber: string;
+    customerName: string;
+    customerPhone: string;
+    totalBillAmount: number;
+    totalPaid: number;
+    totalRefunded: number;
+    totalRefundable: number;
+    payments: RefundPaymentDetail[];
+  };
+}
+
+export interface CreatedRefund {
+  _id: string;
   sourceModule: string;
   referenceId: string;
   referenceNumber: string;
   paymentId: string;
   transactionType: 'REFUND';
   amount: number;
-  paymentMethod: string;
+  paymentMethod: 'CASH' | 'UPI';
   transactionDate: string;
-  notes: string;
   receivedBy: string;
+  notes: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CreateRefundResponse {
+  success: boolean;
+  message: string;
+  data: {
+    refunds: CreatedRefund[];
+    totalRefundAmount: number;
+  };
 }
 
 export interface RefundHistoryResponse {
   success: boolean;
   message: string;
   data: {
-    refunds: RefundRecord[]; 
+    refunds: CreatedRefund[];
     pagination: {
       currentPage: number;
       limit: number;
@@ -36,11 +89,11 @@ export interface RefundDetailsResponse {
   success: boolean;
   message: string;
   data: {
-    refund: RefundRecord & {
+    refund: CreatedRefund & {
       originalPayment: {
         paymentId: string;
         amount: number;
-        paymentMethod: string;
+        paymentMethod: 'CASH' | 'UPI';
         transactionDate: string;
       } | null;
       refundSummary: {
@@ -52,3 +105,5 @@ export interface RefundDetailsResponse {
     };
   };
 }
+
+export type RefundRecord = CreatedRefund;

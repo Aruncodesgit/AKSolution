@@ -34,6 +34,7 @@ export interface BillResponse {
   notes: string;
   createdBy: string;
   createdAt: string;
+  status: string;
   updatedAt: string;
 }
 

@@ -3,10 +3,13 @@ import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
 
 import {
-  CreateRefundRequest, 
+  CreateRefundRequest
 } from '../../models/request';
 
-import { 
+import {
+  CancelledRecordsResponse,
+  RefundPaymentDetailsResponse,
+  CreateRefundResponse,
   RefundHistoryResponse,
   RefundDetailsResponse
 } from '../../models/response/refund-response.model';
@@ -18,41 +21,70 @@ export class RefundService {
 
   private api = inject(ApiService);
 
-  // Create Refund
-  createRefund(data: CreateRefundRequest) {
-    return this.api.post<any>(
-      'refund/createRefund', data
+  // Get cancelled bills/bookings
+  getCancelledRecords(type: 'STUDIO' | 'ALBUM' | 'EVENT') {
+    return this.api.get<CancelledRecordsResponse>(
+      `refund/cancelled-records?type=${type}`
     );
   }
 
-  // Get Refund History
-  getRefundHistory(params?: {
-    page?: number;
-    limit?: number;
-    startDate?: string;
-    endDate?: string;
-    paymentMethod?: string;
-  }) {
-    const queryParams = new URLSearchParams();
+  // Get original payment details
+  getPaymentDetails(
+    referenceId: string,
+    type: 'STUDIO' | 'ALBUM' | 'EVENT'
+  ) {
+    return this.api.get<RefundPaymentDetailsResponse>(
+      `refund/payment-details/${referenceId}?type=${type}`
+    );
+  }
 
-    if (params?.page) queryParams.set('page', params.page.toString());
-    if (params?.limit) queryParams.set('limit', params.limit.toString());
-    if (params?.startDate) queryParams.set('startDate', params.startDate);
-    if (params?.endDate) queryParams.set('endDate', params.endDate);
-    if (params?.paymentMethod) queryParams.set('paymentMethod', params.paymentMethod);
+  // Create refund
+  createRefund(data: CreateRefundRequest) {
+    return this.api.post<CreateRefundResponse>(
+      'refund/createRefund',
+      data
+    );
+  }
 
-    const query = queryParams.toString();
+  // Get refund history
+  getRefundHistory(
+    page: number = 1,
+    limit: number = 10,
+    sourceModule: string = '',
+    paymentMethod: string = '',
+    startDate: string = '',
+    endDate: string = ''
+  ) {
+    const params = new URLSearchParams({
+      page: page.toString(),
+      limit: limit.toString()
+    });
+
+    if (sourceModule) {
+      params.set('sourceModule', sourceModule);
+    }
+
+    if (paymentMethod) {
+      params.set('paymentMethod', paymentMethod);
+    }
+
+    if (startDate) {
+      params.set('startDate', startDate);
+    }
+
+    if (endDate) {
+      params.set('endDate', endDate);
+    }
 
     return this.api.get<RefundHistoryResponse>(
-      `refund/history${query ? `?${query}` : ''}`
+      `refund/history?${params.toString()}`
     );
   }
 
-  // Get Refund Details
-  getRefundDetails(id: string) {
+  // Get individual refund details
+  getRefundById(refundId: string) {
     return this.api.get<RefundDetailsResponse>(
-      `refund/${id}`
+      `refund/getRefundById/${refundId}`
     );
   }
-
 }

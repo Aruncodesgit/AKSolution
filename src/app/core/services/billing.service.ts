@@ -66,9 +66,16 @@ export class BillingService {
     );
   }
 
-  getDashboardSummary() {
-    return this.api.get<DashboardSummaryResponse>(
-      'dashboard/getDashboardSummary'
+  // getDashboardSummary() {
+  //   return this.api.get<DashboardSummaryResponse>(
+  //     'dashboard/getDashboardSummary'
+  //   );
+  // }
+
+  cancelBill(billId: string) {
+    return this.api.put<any>(
+      `billing/cancelBill/${billId}`,
+      {}
     );
   }
 }

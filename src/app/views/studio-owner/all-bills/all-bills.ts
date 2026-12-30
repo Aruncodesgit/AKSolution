@@ -54,6 +54,9 @@ expandedBillId: string | null = null;
 isExpandedLoading = false;
 expandedBillDetails: BillResponse | null = null;  
 expandedError = '';
+
+showCancelDialog = false; 
+isCancelling = false;
   ngOnInit(): void {
     this.loadBills();
   }
@@ -285,6 +288,42 @@ toggleBillDetails(bill: BillResponse): void {
       this.cdr.detectChanges();
     }
 
+  });
+}
+
+openCancelDialog(bill: any): void {
+  this.selectedBill = bill;
+  this.showCancelDialog = true;
+}
+
+closeCancelDialog(): void {
+  if (this.isCancelling) return;
+
+  this.showCancelDialog = false;
+  this.selectedBill = null;
+}
+
+confirmCancelBill(): void {
+  if (!this.selectedBill || this.isCancelling) return;
+
+  this.isCancelling = true;
+
+  this.billingService.cancelBill(this.selectedBill._id).subscribe({
+    next: (response) => {
+      // Refresh your existing billing list here.
+      this.showCancelDialog = false;
+      this.selectedBill = null;
+      this.isCancelling = false;
+      this.loadBills()
+      this.cdr.detectChanges()
+
+      // Use your existing success notification.
+    },
+    error: (error) => {
+      this.isCancelling = false;
+
+      // Use your existing error notification.
+    }
   });
 }
 

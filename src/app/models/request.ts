@@ -150,14 +150,22 @@ export interface ExpenseFilters {
 }
 
 
-export interface CreateRefundRequest {
-  sourceModule: 'EVENT_BOOKING';
-  referenceId: string;
+
+export type RefundType = 'STUDIO' | 'ALBUM' | 'EVENT';
+
+export interface CreateRefundPaymentRequest {
   paymentId: string;
-  amount: number;
+  refundAmount: number;
   paymentMethod: 'CASH' | 'UPI';
+}
+
+export interface CreateRefundRequest {
+  type: RefundType;
+  referenceId: string;
+  payments: CreateRefundPaymentRequest[];
   notes?: string;
 }
+
 
 
 

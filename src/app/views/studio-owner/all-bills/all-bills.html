@@ -81,6 +81,7 @@
             <th>GRAND TOTAL</th>
             <th>PAID</th>
             <th>BALANCE</th>
+            <th>PAYMENT STATUS</th>
             <th>STATUS</th>
             <th class="text-center">ACTIONS</th>
           </tr>
@@ -186,6 +187,12 @@
                 </span>
               </td>
 
+              <td>
+                <span  class="status" [ngClass]="bill.status">
+                  {{ bill.status }}
+                </span>
+              </td>
+
               <!-- Actions -->
               <td>
                 <div class="action-buttons">
@@ -204,6 +211,10 @@
                     (click)="openPaymentModal(bill)">
                     <i class="bi bi-wallet2"></i>
                   </button>
+                  <button type="button" title="More" title="Cancel"  (click)="openCancelDialog(bill)">
+                     <i class="bi bi-x-lg"></i>
+                  </button>
+                 
                 </div>
               </td>
 
@@ -541,3 +552,49 @@
 
   </div>
 </div>
+
+
+
+@if (showCancelDialog && selectedBill) {
+  <div class="dialog-backdrop" (click)="closeCancelDialog()">
+    <div class="custom-dialog cancel-dialog"
+         (click)="$event.stopPropagation()">
+
+      <div class="cancel-icon">
+        <i class="bi bi-exclamation-triangle"></i>
+      </div>
+
+      <h5>Cancel Studio Bill?</h5>
+
+      <p class="dialog-message">
+        Are you sure you want to cancel bill
+        <strong>{{ selectedBill.billNumber }}</strong>?
+      </p>
+
+      <p class="dialog-note">
+        This action will update the bill status to Cancelled.
+        Existing payments will remain unchanged.
+      </p>
+
+      <div class="dialog-divider"></div>
+
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="btn-keep"
+          (click)="closeCancelDialog()">
+          Keep Bill
+        </button>
+
+        <button
+          type="button"
+          class="btn-confirm-cancel"
+          (click)="confirmCancelBill()"
+          [disabled]="isCancelling">
+          {{ isCancelling ? 'Cancelling...' : 'Yes, Cancel Bill' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

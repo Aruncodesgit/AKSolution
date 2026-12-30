@@ -20,6 +20,7 @@ import {
 import {
   IncomeLedgerTransaction, 
 } from '../../../models/response/income-ledger-response.model';
+import { SubscriptionStatus } from '../../shared/subscription-status/subscription-status';
 
 interface IncomeTab {
   label: string;
@@ -30,7 +31,7 @@ interface IncomeTab {
 @Component({
   selector: 'app-income-ledger',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SubscriptionStatus],
   templateUrl: './income-ledger.html',
   styleUrl: './income-ledger.scss'
 })

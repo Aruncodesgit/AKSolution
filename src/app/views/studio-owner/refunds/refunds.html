@@ -1,4 +1,3 @@
-
 <div class="refund-page">
 
   <!-- Page Header -->
@@ -7,15 +6,16 @@
       <h4>Refund History</h4>
       <p>View and manage all your studio refunds.</p>
     </div>
-     <div>
+
+    <div>
       <app-subscription-status></app-subscription-status>
     </div>
+
     <button class="btn-create" (click)="openRefundModal()">
       <i class="bi bi-plus-lg"></i>
       New Refund
     </button>
   </div>
- 
 
   <!-- Refund Table -->
   <div class="table-card">
@@ -30,14 +30,12 @@
     </div>
 
     <!-- Success Message -->
-    <div class="alert alert-success mx-3"
-      *ngIf="successMessage">
+    <div class="alert alert-success mx-3" *ngIf="successMessage">
       {{ successMessage }}
     </div>
 
     <!-- Error Message -->
-    <div class="alert alert-danger mx-3"
-      *ngIf="errorMessage && !showRefundModal">
+    <div class="alert alert-danger mx-3" *ngIf="errorMessage && !showRefundModal">
       {{ errorMessage }}
     </div>
 
@@ -108,8 +106,7 @@
               </td>
 
               <td>
-                <span class="payment-badge"
-                  [ngClass]="refund.paymentMethod.toLowerCase()">
+                <span class="payment-badge" [ngClass]="refund.paymentMethod.toLowerCase()">
                   {{ refund.paymentMethod }}
                 </span>
               </td>
@@ -128,14 +125,10 @@
 
               <td>
                 <div class="action-buttons">
-                  <button
-                    class="action-btn"
-                    [class.active]="expandedRefundId === refund._id"
-                    title="View Details"
+                  <button class="action-btn" [class.active]="expandedRefundId === refund._id" title="View Details"
                     (click)="toggleRefundDetails(refund._id)">
 
-                    <i class="bi"
-                      [ngClass]="expandedRefundId === refund._id
+                    <i class="bi" [ngClass]="expandedRefundId === refund._id
                         ? 'bi-eye-slash'
                         : 'bi-eye'">
                     </i>
@@ -147,15 +140,13 @@
             </tr>
 
             <!-- Expanded Details -->
-            <tr class="refund-expanded-row"
-              *ngIf="expandedRefundId === refund._id">
+            <tr class="refund-expanded-row" *ngIf="expandedRefundId === refund._id">
 
               <td colspan="7">
 
                 <div class="refund-expanded-content">
 
-                  <div *ngIf="isDetailsLoading && !selectedRefund"
-                    class="text-center py-3">
+                  <div *ngIf="isDetailsLoading && !selectedRefund" class="text-center py-3">
 
                     <div class="spinner-border spinner-border-sm text-primary"></div>
                     <span class="ms-2">Loading refund details...</span>
@@ -269,10 +260,7 @@
 
       <div class="pagination-controls">
 
-        <button
-          class="pagination-btn"
-          [disabled]="!hasPreviousPage"
-          (click)="previousPage()">
+        <button class="pagination-btn" [disabled]="!hasPreviousPage" (click)="previousPage()">
           <i class="bi bi-chevron-left"></i>
         </button>
 
@@ -280,10 +268,7 @@
           {{ currentPage }}
         </button>
 
-        <button
-          class="pagination-btn"
-          [disabled]="!hasNextPage"
-          (click)="nextPage()">
+        <button class="pagination-btn" [disabled]="!hasNextPage" (click)="nextPage()">
           <i class="bi bi-chevron-right"></i>
         </button>
 
@@ -294,125 +279,539 @@
   </div>
 
   <!-- New Refund Modal -->
-  <div class="modal-backdrop-custom" *ngIf="showRefundModal">
+  
+<!-- New Refund Modal -->
+<div class="modal-backdrop-custom" *ngIf="showRefundModal">
 
-    <div class="custom-modal">
+  <div class="refund-dialog">
 
-      <div class="modal-header-custom">
+    <!-- Dialog Header -->
+    <div class="refund-dialog-header">
+      <div>
+        <div class="dialog-title-icon">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </div>
+
         <div>
           <h5>New Refund</h5>
-          <p>Record a refund for a cancelled event booking.</p>
+          <p>Process a refund for a cancelled bill, album or event.</p>
         </div>
-
-        <button class="modal-close" (click)="closeRefundModal()">
-          <i class="bi bi-x-lg"></i>
-        </button>
       </div>
 
-      <form (ngSubmit)="submitRefund()">
+      <button
+        type="button"
+        class="dialog-close-btn"
+        (click)="closeRefundModal()"
+        [disabled]="isSaving">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
 
-        <div class="modal-body-custom">
+    <form (ngSubmit)="submitRefund()">
 
-          <div class="alert alert-danger" *ngIf="errorMessage">
-            {{ errorMessage }}
+      <!-- Dialog Content -->
+      <div class="refund-dialog-body">
+
+        <!-- Error -->
+        <div
+          class="alert alert-danger"
+          *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- LEFT COLUMN -->
+        <div class="refund-left-panel">
+
+          <!-- Category -->
+          <div class="refund-section">
+
+            <div class="section-heading">
+              <span class="section-number">01</span>
+              <div>
+                <h6>Refund Category</h6>
+                <p>Select the module for this refund.</p>
+              </div>
+            </div>
+
+            <div class="refund-module-selection">
+
+              <button
+                type="button"
+                *ngFor="let module of moduleOptions"
+                class="refund-module-box"
+                [class.active]="selectedType === module.type"
+                (click)="selectModule(module.type)"
+                [disabled]="isSaving">
+
+                <i class="bi" [ngClass]="module.icon"></i>
+                <span>{{ module.title }}</span>
+                <small>{{ module.description }}</small>
+
+              </button>
+
+            </div>
+
           </div>
 
-          <div class="form-group">
-            <label>Event Booking ID <span>*</span></label>
-            <input
-              type="text"
-              class="form-control"
+          <!-- Cancelled Record -->
+          <div class="refund-section">
+
+            <div class="section-heading">
+              <span class="section-number">02</span>
+              <div>
+                <h6>Select Cancelled Record</h6>
+                <p>Choose the bill or booking to refund.</p>
+              </div>
+            </div>
+
+            <label class="refund-field-label">
+              {{ selectedType === 'STUDIO'
+                ? 'Cancelled Bill'
+                : selectedType === 'ALBUM'
+                  ? 'Cancelled Album Order'
+                  : 'Cancelled Event Booking' }}
+
+              <span>*</span>
+            </label>
+
+            <select
+              class="form-select refund-record-select"
               name="referenceId"
-              [(ngModel)]="refundForm.referenceId"
-              placeholder="Enter event booking ID"
+              [ngModel]="refundForm.referenceId"
+              (ngModelChange)="onRecordChange($event)"
+              [disabled]="isCancelledRecordsLoading || isSaving"
               required>
-          </div>
 
-          <div class="form-group">
-            <label>Original Payment ID <span>*</span></label>
-            <input
-              type="text"
-              class="form-control"
-              name="paymentId"
-              [(ngModel)]="refundForm.paymentId"
-              placeholder="Enter original payment ID"
-              required>
-          </div>
+              <option value="">Select cancelled record</option>
 
-          <div class="row g-3">
+              <option
+                *ngFor="let record of cancelledRecords"
+                [value]="record._id">
 
-            <div class="col-md-6">
-              <div class="form-group">
-                <label>Refund Amount <span>*</span></label>
-                <input
-                  type="number"
-                  class="form-control"
-                  name="amount"
-                  [(ngModel)]="refundForm.amount"
-                  min="1"
-                  placeholder="Enter amount"
-                  required>
-              </div>
+                {{ record.referenceNumber }} -
+                {{ record.customerName }}
+                (Paid: ₹{{ record.amountPaid | number:'1.0-2' }})
+
+              </option>
+
+            </select>
+
+            <div
+              class="refund-loading-hint"
+              *ngIf="isCancelledRecordsLoading">
+
+              <span class="spinner-border spinner-border-sm"></span>
+              Loading cancelled records...
+
             </div>
 
-            <div class="col-md-6">
-              <div class="form-group">
-                <label>Payment Method <span>*</span></label>
-                <select
-                  class="form-select"
-                  name="paymentMethod"
-                  [(ngModel)]="refundForm.paymentMethod">
+            <div
+              class="refund-empty-hint"
+              *ngIf="!isCancelledRecordsLoading && cancelledRecords.length === 0">
 
-                  <option value="CASH">Cash</option>
-                  <option value="UPI">UPI</option>
+              <i class="bi bi-info-circle"></i>
+              No cancelled records available.
 
-                </select>
-              </div>
             </div>
 
           </div>
 
-          <div class="form-group">
-            <label>Notes</label>
+          <!-- Selected Record Summary -->
+          <div
+            class="refund-selected-summary"
+            *ngIf="paymentDetails && !isPaymentDetailsLoading">
+
+            <div class="summary-heading">
+              <div>
+                <i class="bi bi-receipt"></i>
+                <span>Bill Information</span>
+              </div>
+
+              <span class="summary-indicator">
+                <i class="bi bi-check-circle-fill"></i>
+                Selected
+              </span>
+            </div>
+
+            <div class="summary-information">
+
+              <div class="summary-info-item">
+                <label>Reference Number</label>
+                <strong>{{ paymentDetails.referenceNumber }}</strong>
+              </div>
+
+              <div class="summary-info-item">
+                <label>Customer</label>
+                <strong>{{ paymentDetails.customerName }}</strong>
+              </div>
+
+              <div class="summary-info-item">
+                <label>Total Paid</label>
+                <strong>
+                  ₹{{ paymentDetails.totalPaid | number:'1.0-2' }}
+                </strong>
+              </div>
+
+              <div class="summary-info-item">
+                <label>Already Refunded</label>
+                <strong>
+                  ₹{{ paymentDetails.totalRefunded | number:'1.0-2' }}
+                </strong>
+              </div>
+
+              <div class="summary-info-item remaining">
+                <label>Remaining Refundable</label>
+                <strong>
+                  ₹{{ paymentDetails.totalRefundable | number:'1.0-2' }}
+                </strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Payment Details Loading -->
+          <div
+            class="refund-summary-loading"
+            *ngIf="isPaymentDetailsLoading">
+
+            <span class="spinner-border spinner-border-sm"></span>
+            Loading bill information...
+
+          </div>
+
+          <!-- Notes -->
+          <div class="refund-section refund-notes-section">
+
+            <div class="section-heading">
+              <span class="section-number">03</span>
+              <div>
+                <h6>Refund Notes</h6>
+                <p>Add a reason or additional information.</p>
+              </div>
+            </div>
+
             <textarea
-              class="form-control"
-              rows="3"
+              class="form-control refund-notes-input"
+              rows="4"
               name="notes"
               [(ngModel)]="refundForm.notes"
-              placeholder="Enter refund reason">
+              placeholder="Enter refund reason or notes..."
+              [disabled]="isSaving">
             </textarea>
+
           </div>
 
         </div>
 
-        <div class="modal-footer-custom">
+        <!-- RIGHT COLUMN -->
+        <div class="refund-right-panel">
+
+          <ng-container *ngIf="paymentDetails && !isPaymentDetailsLoading">
+
+            <!-- Refund Payment Method -->
+            <div class="refund-section">
+
+              <div class="section-heading">
+                <span class="section-number">04</span>
+                <div>
+                  <h6>Refund Payment Method</h6>
+                  <p>Choose how the customer will receive the refund.</p>
+                </div>
+              </div>
+
+              <div class="refund-method-grid">
+
+                <label
+                  class="refund-method-card"
+                  [class.selected]="paymentMethod === 'CASH'">
+
+                  <input
+                    type="radio"
+                    name="refundPaymentMethod"
+                    value="CASH"
+                    [ngModel]="paymentMethod"
+                    (ngModelChange)="updateRefundMethod($event)"
+                    [disabled]="isSaving">
+
+                  <i class="bi bi-cash"></i>
+                  <span>Cash</span>
+
+                  <i
+                    class="bi bi-check-circle-fill selected-check"
+                    *ngIf="paymentMethod === 'CASH'">
+                  </i>
+
+                </label>
+
+                <label
+                  class="refund-method-card"
+                  [class.selected]="paymentMethod === 'UPI'">
+
+                  <input
+                    type="radio"
+                    name="refundPaymentMethod"
+                    value="UPI"
+                    [ngModel]="paymentMethod"
+                    (ngModelChange)="updateRefundMethod($event)"
+                    [disabled]="isSaving">
+
+                  <i class="bi bi-qr-code-scan"></i>
+                  <span>UPI</span>
+
+                  <i
+                    class="bi bi-check-circle-fill selected-check"
+                    *ngIf="paymentMethod === 'UPI'">
+                  </i>
+
+                </label>
+
+              </div>
+
+            </div>
+
+            <!-- Original Payments -->
+            <div class="refund-section refund-original-section">
+
+              <div class="section-heading">
+                <span class="section-number">05</span>
+
+                <div>
+                  <h6>Original Payments</h6>
+                  <p>Select payments and enter the refund amount.</p>
+                </div>
+              </div>
+
+              <div class="refund-payment-list">
+
+                <div
+                  class="refund-payment-item"
+                  *ngFor="let payment of paymentDetails.payments">
+
+                  <div class="refund-payment-top">
+
+                    <div class="refund-payment-check">
+
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        [id]="'payment-' + payment.paymentId"
+                        [checked]="isPaymentSelected(payment.paymentId)"
+                        [disabled]="payment.remainingRefundable <= 0 || isSaving"
+                        (change)="togglePayment(
+                          payment,
+                          $any($event.target).checked
+                        )">
+
+                      <label [for]="'payment-' + payment.paymentId">
+
+                        <strong>{{ payment.paymentMethod }}</strong>
+
+                        <small>
+                          {{ payment.paymentDate | date:'dd MMM yyyy, hh:mm a' }}
+                        </small>
+
+                      </label>
+
+                    </div>
+
+                    <strong class="original-payment-amount">
+                      ₹{{ payment.amount | number:'1.0-2' }}
+                    </strong>
+
+                  </div>
+
+                  <div class="refund-payment-info">
+
+                    <span>
+                      Refunded:
+                      <strong>
+                        ₹{{ payment.alreadyRefunded | number:'1.0-2' }}
+                      </strong>
+                    </span>
+
+                    <span>
+                      Remaining:
+                      <strong>
+                        ₹{{ payment.remainingRefundable | number:'1.0-2' }}
+                      </strong>
+                    </span>
+
+                  </div>
+
+                  <!-- Refund Amount -->
+                  <div
+                    class="refund-amount-input"
+                    *ngIf="isPaymentSelected(payment.paymentId)">
+
+                    <label>Refund Amount</label>
+
+                    <div class="refund-input-wrapper">
+                      <span>₹</span>
+
+                      <input
+                        type="number"
+                        class="form-control"
+                        [name]="'refund-' + payment.paymentId"
+                        [ngModel]="getRefundAmount(payment.paymentId)"
+                        (ngModelChange)="updateRefundAmount(
+                          payment.paymentId,
+                          $event
+                        )"
+                        min="0.01"
+                        [max]="payment.remainingRefundable"
+                        step="0.01"
+                        [disabled]="isSaving">
+                    </div>
+
+                    <small>
+                      Maximum: ₹{{ payment.remainingRefundable | number:'1.0-2' }}
+                    </small>
+
+                  </div>
+
+                  <!-- Fully Refunded -->
+                  <div
+                    class="refund-payment-completed"
+                    *ngIf="payment.remainingRefundable <= 0">
+
+                    <i class="bi bi-check-circle-fill"></i>
+                    Fully refunded
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div
+                class="refund-empty-payments"
+                *ngIf="paymentDetails.payments.length === 0">
+
+                <i class="bi bi-wallet2"></i>
+                <span>No original payment records found.</span>
+
+              </div>
+
+            </div>
+
+            <!-- Refund Total -->
+            <div class="refund-total-summary">
+
+              <div>
+                <small>Total Refund Amount</small>
+                <span>Amount to be returned to customer</span>
+              </div>
+
+              <strong>
+                ₹{{ totalSelectedRefund | number:'1.0-2' }}
+              </strong>
+
+            </div>
+
+          </ng-container>
+
+          <!-- Default Placeholder -->
+          <div
+            class="refund-payment-placeholder"
+            *ngIf="!paymentDetails && !isPaymentDetailsLoading">
+
+            <div class="placeholder-icon">
+              <i class="bi bi-wallet2"></i>
+            </div>
+
+            <h6>Payment details will appear here</h6>
+
+            <p>
+              Select a cancelled bill, album order or event booking
+              from the left side to view its original payments
+              and process a refund.
+            </p>
+
+            <div class="placeholder-steps">
+
+              <div>
+                <i class="bi bi-check-circle"></i>
+                <span>Select a refund category</span>
+              </div>
+
+              <div>
+                <i class="bi bi-check-circle"></i>
+                <span>Choose a cancelled record</span>
+              </div>
+
+              <div>
+                <i class="bi bi-check-circle"></i>
+                <span>Payment details will load here</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Loading Placeholder -->
+          <div
+            class="refund-payment-placeholder loading"
+            *ngIf="isPaymentDetailsLoading">
+
+            <span class="spinner-border text-primary"></span>
+            <h6>Loading payment details...</h6>
+            <p>Please wait while we fetch the original payments.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Dialog Footer -->
+      <div class="refund-dialog-footer">
+
+        <div class="footer-total" *ngIf="paymentDetails">
+          <small>Refund Total</small>
+          <strong>
+            ₹{{ totalSelectedRefund | number:'1.0-2' }}
+          </strong>
+        </div>
+
+        <div class="footer-actions">
 
           <button
             type="button"
             class="btn-cancel"
-            (click)="closeRefundModal()">
+            (click)="closeRefundModal()"
+            [disabled]="isSaving">
             Cancel
           </button>
 
           <button
             type="submit"
             class="btn-submit"
-            [disabled]="isSaving">
+            [disabled]="isSaving || !isRefundValid()">
 
-            <span *ngIf="isSaving"
+            <span
+              *ngIf="isSaving"
               class="spinner-border spinner-border-sm me-2">
             </span>
 
             {{ isSaving ? 'Processing...' : 'Process Refund' }}
 
+            <i
+              class="bi bi-arrow-right ms-1"
+              *ngIf="!isSaving">
+            </i>
+
           </button>
 
         </div>
 
-      </form>
+      </div>
 
-    </div>
+    </form>
 
   </div>
+
+</div>
+
 
 </div>
