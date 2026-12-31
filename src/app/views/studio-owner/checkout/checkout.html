@@ -145,14 +145,14 @@
             </div>
 
             <!-- Coupon Discount -->
-            <div class="breakdown-row" *ngIf="appliedCoupon">
+            <div class="breakdown-row" *ngIf="couponDiscountAmount > 0">
 
               <span>
-                Coupon discount ({{ appliedCoupon.code }})
+                Coupon discount ({{ couponCode }})
               </span>
 
               <strong class="coupon-saving">
-                - ₹{{ couponDiscountAmount | number:'1.2-2' }}
+                  - ₹{{ couponDiscountAmount | number:'1.2-2' }}
               </strong>
 
             </div>
@@ -171,13 +171,13 @@
                 <i class="bi bi-ticket-perforated"></i>
 
                 <input type="text" placeholder="Enter coupon code" [value]="couponCode"
-                  (input)="couponCode = $any($event.target).value" [disabled]="couponLoading || !!appliedCoupon"
+                  (input)="couponCode = $any($event.target).value" [disabled]="couponLoading || !!appliedCoupon || !!createdSubscriptionId"
                   (keyup.enter)="applyCoupon()" />
 
               </div>
 
               <button type="button" class="apply-coupon-btn" (click)="applyCoupon()"
-                [disabled]="couponLoading || !!appliedCoupon">
+                [disabled]="couponLoading || !!appliedCoupon || !!createdSubscriptionId">
 
                 {{ couponLoading ? 'Applying...' : 'Apply' }}
 
@@ -248,8 +248,8 @@
         <div class="checkout-steps">
 
 
-          <!-- PERSONAL INFORMATION PANEL --> 
-          <details class="checkout-panel" open>
+          <!-- PERSONAL INFORMATION PANEL -->
+          <details class="checkout-panel" name="checkout-accordion" open>
 
             <summary class="panel-header">
 
@@ -354,7 +354,7 @@
 
 
           <!-- PAYMENT METHOD PANEL -->
-          <details class="checkout-panel payment-panel">
+          <details class="checkout-panel payment-panel" name="checkout-accordion">
 
             <summary class="panel-header">
 
@@ -385,17 +385,55 @@
 
             <div class="panel-content payment-content">
 
-              <div class="payment-placeholder">
+              <div class="payment-options-wrapper"> 
 
-                <div class="payment-placeholder-icon">
-                  <i class="bi bi-wallet2"></i>
-                </div>
+  <div class="payment-options-grid">
 
-                <h6>Payment options will be available here</h6>
+    <!-- UPI -->
+    <div class="payment-option-card">
+      <div class="payment-option-icon upi-icon">
+        <i class="bi bi-phone"></i>
+      </div>
+      <div class="payment-option-content">
+        <h5>UPI</h5>
+        <p>Google Pay, PhonePe, Paytm</p>
+      </div>
+      <i class="bi bi-check-circle-fill payment-supported"></i>
+    </div>
 
-                <p>Online payment integration is coming soon.</p>
+    <!-- Cards -->
+    <div class="payment-option-card">
+      <div class="payment-option-icon card-icon">
+        <i class="bi bi-credit-card-2-front"></i>
+      </div>
+      <div class="payment-option-content">
+        <h5>Credit / Debit Card</h5>
+        <p>Visa, Mastercard, RuPay</p>
+      </div>
+      <i class="bi bi-check-circle-fill payment-supported"></i>
+    </div>
 
-              </div>
+    <!-- Net Banking -->
+    <div class="payment-option-card">
+      <div class="payment-option-icon bank-icon">
+        <i class="bi bi-bank"></i>
+      </div>
+      <div class="payment-option-content">
+        <h5>Net Banking</h5>
+        <p>All major Indian banks</p>
+      </div>
+      <i class="bi bi-check-circle-fill payment-supported"></i>
+    </div>
+ 
+
+  </div>
+
+  <div class="payment-security-info">
+    <i class="bi bi-shield-lock-fill"></i>
+    <span>All transactions are securely processed through Razorpay.</span>
+  </div>
+
+</div>
 
             </div>
 
@@ -410,16 +448,39 @@
               Your information is kept secure and confidential.
             </div>
 
-            <button type="button" class="pay-now-btn" disabled>
+            <button type="button" class="pay-now-btn" [disabled]="creatingCheckout || !!createdSubscriptionId"
+              (click)="createSubscriptionCheckout()">
 
-              <span>Pay Now</span>
-              <i class="bi bi-arrow-right"></i>
+              <span>
+                {{
+                creatingCheckout
+                ? 'Creating checkout...'
+                : createdSubscriptionId
+                ? 'Checkout created'
+                : 'Pay Now'
+                }}
+              </span>
+
+              <i class="bi" [ngClass]="createdSubscriptionId
+      ? 'bi-check-circle'
+      : 'bi-arrow-right'">
+              </i>
 
             </button>
 
             <p class="pay-caption">
               Payment integration will be available soon.
             </p>
+
+            <p class="text-danger mt-2" *ngIf="checkoutError">
+  <i class="bi bi-exclamation-circle"></i>
+  {{ checkoutError }}
+</p>
+
+<p class="text-success mt-2" *ngIf="createdSubscriptionId">
+  <i class="bi bi-check-circle-fill"></i>
+  Checkout created successfully.
+</p>
 
           </div>
 

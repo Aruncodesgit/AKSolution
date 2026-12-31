@@ -188,3 +188,10 @@ export interface UpdateEmployeeRequest {
 export interface UpdateEmployeePermissionsRequest {
   permissions: string[];
 }
+
+
+export interface CreateCheckoutRequest {
+  plan: string;
+  billingCycle: string;
+  couponCode?: string;
+}

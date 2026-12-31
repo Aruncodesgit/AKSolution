@@ -56,6 +56,11 @@ currentStudio = this.authService.currentStudio;
 
   couponDiscountAmount = 0;
   showCouponCelebration = false;
+
+  // Checkout creation
+creatingCheckout = false;
+checkoutError = '';
+createdSubscriptionId = '';
   ngOnInit(): void {
 
     this.route.queryParamMap.subscribe(params => {
@@ -99,6 +104,11 @@ currentStudio = this.authService.currentStudio;
             this.billingCycleName = this.getBillingCycleName(
               response.data.billingCycle
             );
+
+            this.loadPendingCheckout(
+          response.data.plan,
+          response.data.billingCycle
+        );
             
 
           } else {
@@ -284,5 +294,150 @@ currentStudio = this.authService.currentStudio;
   goToPricing(): void {
     this.router.navigate(['/pricing']);
   }
+
+
+  // Check and restore existing pending checkout
+loadPendingCheckout(plan: string, billingCycle: string): void {
+
+  this.subscriptionService
+    .getPendingCheckout(plan, billingCycle)
+    .subscribe({
+
+      next: (response) => {
+
+        if (response.success && response.data) {
+
+          const pending = response.data;
+
+          this.createdSubscriptionId = pending._id;
+
+          this.couponCode = pending.couponCode || '';
+
+          this.couponDiscountAmount =
+            pending.couponDiscountAmount;
+
+          // Restore backend-calculated subscription amounts
+          if (this.checkoutDetails) {
+
+            this.checkoutDetails = {
+              ...this.checkoutDetails,
+
+              originalAmount: pending.originalAmount,
+
+              billingDiscountPercentage:
+                pending.billingDiscountPercentage,
+
+              billingDiscountAmount:
+                pending.billingDiscountAmount,
+
+              couponDiscountAmount:
+                pending.couponDiscountAmount,
+
+              totalDiscountAmount:
+                pending.totalDiscountAmount,
+
+              finalAmount:
+                pending.finalAmount,
+
+              startDate: pending.startDate,
+              expiryDate: pending.expiryDate
+            };
+
+          }
+
+        }
+
+        this.cdr.detectChanges();
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          'Unable to check pending checkout:',
+          error
+        );
+
+      }
+
+    });
+
+}
+
+
+  // Create subscription checkout
+createSubscriptionCheckout(): void {
+
+  if (!this.checkoutDetails || this.creatingCheckout) {
+    return;
+  }
+
+  this.creatingCheckout = true;
+  this.checkoutError = '';
+
+  const request = {
+    plan: this.checkoutDetails.plan,
+    billingCycle: this.checkoutDetails.billingCycle,
+    ...(this.appliedCoupon?.code
+      ? { couponCode: this.appliedCoupon.code }
+      : {})
+  };
+
+  this.subscriptionService.createCheckout(request).subscribe({
+
+    next: (response) => {
+
+      if (response.success && response.data) {
+
+        this.createdSubscriptionId =
+          response.data.subscriptionId;
+
+        // Use backend-calculated amount
+        this.couponDiscountAmount =
+          response.data.couponDiscountAmount;
+
+        this.checkoutDetails = {
+          ...this.checkoutDetails!,
+          originalAmount: response.data.originalAmount,
+          billingDiscountPercentage:
+            response.data.billingDiscountPercentage,
+          billingDiscountAmount:
+            response.data.billingDiscountAmount,
+          couponDiscountAmount:
+            response.data.couponDiscountAmount,
+          totalDiscountAmount:
+            response.data.totalDiscountAmount,
+          finalAmount:
+            response.data.finalAmount,
+          startDate: response.data.startDate,
+          expiryDate: response.data.expiryDate
+        };
+
+      } else {
+
+        this.checkoutError =
+          response.message || 'Unable to create checkout.';
+
+      }
+
+      this.creatingCheckout = false;
+      this.cdr.detectChanges();
+
+    },
+
+    error: (error) => {
+
+      this.checkoutError =
+        error?.error?.message ||
+        'Unable to create checkout. Please try again.';
+
+      this.creatingCheckout = false;
+      this.cdr.detectChanges();
+
+    }
+
+  });
+
+}
 
 }

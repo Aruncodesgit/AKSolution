@@ -778,3 +778,126 @@
     box-shadow: none;
   }
 }
+
+.payment-options-wrapper { 
+
+  .payment-options-heading {
+    margin-bottom: 20px;
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #343442;
+      margin-bottom: 5px;
+    }
+
+    span {
+      font-size: 12px;
+      color: #9292a0;
+    }
+  }
+
+  .payment-options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .payment-option-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e9e9ef;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: #c9c1f3;
+      background: #fcfbff;
+    }
+  }
+
+  .payment-option-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+
+    &.upi-icon {
+      background: #eef5ff;
+      color: #477fc6;
+    }
+
+    &.card-icon {
+      background: #f1efff;
+      color: #7462ca;
+    }
+
+    &.bank-icon {
+      background: #edf8f3;
+      color: #399675;
+    }
+
+    &.wallet-icon {
+      background: #fff5e9;
+      color: #d99542;
+    }
+  }
+
+  .payment-option-content {
+    flex: 1;
+    min-width: 0;
+
+    h5 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #343442;
+      margin: 0 0 5px;
+    }
+
+    p {
+      font-size: 11px;
+      color: #9292a0;
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  .payment-supported {
+    font-size: 16px;
+    color: #42a783;
+    flex-shrink: 0;
+  }
+
+  .payment-security-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: #f7f8fc;
+    border-radius: 9px;
+    color: #858597;
+    font-size: 11px;
+
+    i {
+      color: #42a783;
+      font-size: 15px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .payment-options-wrapper { 
+
+    .payment-options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
