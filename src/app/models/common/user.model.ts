@@ -3,7 +3,7 @@ export interface AuthUser {
   name: string;
   email: string;
   phone: string;
-  role: 'STUDIO_OWNER' | 'EMPLOYEE';
+  role: 'SUPER_ADMIN' | 'STUDIO_OWNER' | 'EMPLOYEE';
   preferredLanguage: 'en' | 'kn';
    permissions: string[];
 }

@@ -1,0 +1,221 @@
+
+<div class="coupons-page">
+
+  <!-- Header -->
+  <div class="coupons-header">
+    <div class="header-icon">
+      <i class="bi bi-ticket-perforated-fill"></i>
+    </div>
+
+    <div class="header-text">
+      <h2>Coupons & Offers</h2>
+      <p>Exclusive offers and discounts for your studio subscription.</p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="coupon-tabs">
+
+    <button
+      type="button"
+      class="coupon-tab"
+      [class.active]="activeTab === 'ALL'"
+      (click)="changeTab('ALL')">
+
+      All Coupons
+      <span>{{ allCount }}</span>
+
+    </button>
+
+    <button
+      type="button"
+      class="coupon-tab"
+      [class.active]="activeTab === 'ACTIVE'"
+      (click)="changeTab('ACTIVE')">
+
+      Active
+      <span>{{ activeCount }}</span>
+
+    </button>
+
+    <button
+      type="button"
+      class="coupon-tab"
+      [class.active]="activeTab === 'EXPIRED'"
+      (click)="changeTab('EXPIRED')">
+
+      Expired
+      <span>{{ expiredCount }}</span>
+
+    </button>
+
+  </div>
+
+  <!-- Loading -->
+  <div class="text-center py-5" *ngIf="isLoading">
+    <div class="spinner-border text-primary"></div>
+    <p class="text-muted mt-2">Loading coupons...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Coupon Grid -->
+  <div
+    class="coupon-grid"
+    *ngIf="!isLoading && paginatedCoupons.length > 0">
+
+    <div
+      class="coupon-card"
+      *ngFor="let coupon of paginatedCoupons; let i = index"
+      [ngClass]="'coupon-theme-' + (((currentPage - 1) * itemsPerPage + i) % 6)">
+
+      <div class="coupon-main">
+
+        <span class="coupon-status" 
+      [class.expired]="isCouponExpired(coupon)">
+
+          <i class="bi bi-check-circle-fill"></i>
+           {{ isCouponExpired(coupon) ? 'Expired' : 'Active' }}
+
+        </span>
+
+        <div class="coupon-content">
+
+          <div class="coupon-icon">
+            <i class="bi bi-gift-fill"></i>
+          </div>
+
+          <h3>{{ coupon.title }}</h3>
+
+          <p class="coupon-description">
+            {{ coupon.description || 'Exclusive offer for your studio.' }}
+          </p>
+
+          <div class="discount-value">
+
+            <ng-container *ngIf="coupon.discountType === 'FIXED'">
+              ₹{{ coupon.discountValue }} OFF
+            </ng-container>
+
+            <ng-container *ngIf="coupon.discountType === 'PERCENTAGE'">
+              {{ coupon.discountValue }}% OFF
+            </ng-container>
+
+          </div>
+
+          <div class="coupon-code-wrapper">
+
+            <span class="coupon-code">
+              {{ coupon.code }}
+            </span>
+
+            <button
+              type="button"
+              class="copy-btn"
+              (click)="copyCoupon(coupon.code)">
+
+              <i class="bi bi-copy"></i>
+              Copy
+
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="coupon-footer">
+
+        <div class="footer-item">
+          <i class="bi bi-calendar-event"></i>
+          <span>
+            Valid till {{ coupon.expiryDate | date:'dd MMM yyyy' }}
+          </span>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-item">
+          <i class="bi bi-tag-fill"></i>
+          <span>
+            {{ coupon.applicablePlans.length === 3
+              ? 'All Plans'
+              : coupon.applicablePlans.join(', ') }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty State -->
+  <div
+    class="empty-coupons"
+    *ngIf="!isLoading && paginatedCoupons.length === 0">
+
+    <div class="empty-icon">
+      <i class="bi bi-ticket-perforated"></i>
+    </div>
+
+    <h4>No coupons found</h4>
+
+    <p>There are no coupons in this category.</p>
+
+  </div>
+
+  <!-- Pagination -->
+  <div
+    class="coupon-pagination"
+    *ngIf="!isLoading && totalPages > 1">
+
+    <div class="pagination-info">
+      Showing
+      {{ (currentPage - 1) * itemsPerPage + 1 }}
+      -
+      {{ (currentPage - 1) * itemsPerPage + paginatedCoupons.length }}
+      of {{ filteredCoupons.length }} coupons
+    </div>
+
+    <div class="pagination-controls">
+
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="changePage(currentPage - 1)">
+
+        <i class="bi bi-chevron-left"></i>
+
+      </button>
+
+      <button
+        type="button"
+        class="page-btn"
+        *ngFor="let page of totalPagesArray"
+        [class.active]="currentPage === page"
+        (click)="changePage(page)">
+
+        {{ page }}
+
+      </button>
+
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="changePage(currentPage + 1)">
+
+        <i class="bi bi-chevron-right"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

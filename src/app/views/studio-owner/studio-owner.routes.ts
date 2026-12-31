@@ -129,6 +129,14 @@ export const STUDIO_OWNER_ROUTES: Routes = [
         data: { permission: 'SUBSCRIPTION_PLANS' }
       },
       {
+        path: 'coupons',
+        loadComponent: () =>
+          import('./coupons/coupons')
+            .then(m => m.Coupons),
+        canActivate: [permissionGuard],
+        data: { permission: 'COUPONS' }
+      },
+      {
         path: 'albumPrice',
         loadComponent: () =>
           import('./album-pricing/album-pricing')

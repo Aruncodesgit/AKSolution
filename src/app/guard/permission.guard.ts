@@ -1,5 +1,6 @@
+
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router'; 
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 
 export const permissionGuard: CanActivateFn = (route) => {
@@ -9,11 +10,15 @@ export const permissionGuard: CanActivateFn = (route) => {
   const currentUser = authService.currentUser();
 
   if (!currentUser) {
-    router.navigate(['/login']);
-    return false;
+    return router.parseUrl('/login');
   }
 
-  // Studio owner has access to all modules
+  // Super Admin access
+  if (currentUser.role === 'SUPER_ADMIN') {
+    return true;
+  }
+
+  // Studio Owner has access to all modules
   if (currentUser.role === 'STUDIO_OWNER') {
     return true;
   }
@@ -24,7 +29,5 @@ export const permissionGuard: CanActivateFn = (route) => {
     return true;
   }
 
-  // Employee does not have permission
-  router.navigate(['/unauthorized']);
-  return false;
+  return router.parseUrl('/unauthorized');
 };
