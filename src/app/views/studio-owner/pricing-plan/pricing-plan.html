@@ -1,10 +1,26 @@
-
 <div class="pricing-page">
 
-  <div class="pricing-heading text-center mb-5">
-    <span class="pricing-eyebrow">PLANS & PRICING</span>
+  <div class="pricing-heading text-center mb-1">
     <h2>Choose the right plan for your studio</h2>
     <p>Everything you need to manage and grow your photography business.</p>
+
+    <div class="billing-toggle-wrapper">
+
+  <div class="billing-toggle">
+
+   <button
+  type="button"
+  class="billing-option"
+  *ngFor="let cycle of billingCycles"
+  [class.active]="selectedCycle === cycle.key"
+  (click)="selectBillingCycle(cycle.key)"
+>
+  <span class="billing-name">{{ cycle.label }}</span>
+</button>
+
+  </div>
+
+</div>  
   </div>
 
   <div class="row g-4 align-items-center">
@@ -21,8 +37,8 @@
         <p class="plan-description">For small photography studios getting started.</p>
 
         <div class="plan-price">
-          <span class="currency">₹</span>499
-          <small>/month</small>
+         <span class="currency">₹</span>{{ getPlanPrice('BASIC') | number:'1.0-0' }}
+  <small>/ {{ selectedDays }} days</small>
         </div>
 
         <div class="plan-features">
@@ -45,7 +61,7 @@
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Events Booking Management
-          </div>  
+          </div>
 
           <div class="feature excluded">
             <i class="bi bi-x-circle"></i>
@@ -54,7 +70,7 @@
 
           <div class="feature excluded">
             <i class="bi bi-x-circle"></i>
-              Multiple Employee Accounts
+            Multiple Employee Accounts
           </div>
 
           <div class="feature excluded">
@@ -74,7 +90,7 @@
 
         </div>
 
-        <button class="plan-button basic-button">
+        <button class="plan-button basic-button"  (click)="choosePlan('BASIC')">
           Choose Basic
           <i class="bi bi-arrow-right"></i>
         </button>
@@ -97,8 +113,8 @@
         <p class="plan-description">For growing studios and photography teams.</p>
 
         <div class="plan-price">
-          <span class="currency">₹</span>999
-          <small>/month</small>
+          <span class="currency">₹</span>{{ getPlanPrice('STANDARD') | number:'1.0-0' }}
+  <small>/ {{ selectedDays }} days</small>
         </div>
 
         <div class="plan-features">
@@ -107,11 +123,11 @@
             <i class="bi bi-check-circle-fill"></i>
             Everything in Basic
           </div>
- 
+
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
-             1 Employee Account
+            1 Employee Account
           </div>
 
           <div class="feature included">
@@ -122,8 +138,8 @@
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Customer Photo Selection
-          </div> 
- 
+          </div>
+
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Reports & Analytics
@@ -131,17 +147,17 @@
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
-             Notifications
+            Notifications
           </div>
 
-           <div class="feature included">
+          <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Storage 10 GB
           </div>
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
-             Online Payments
+            Online Payments
           </div>
 
           <div class="feature excluded">
@@ -154,11 +170,11 @@
             Album Sharing Links
           </div>
 
-          
+
 
         </div>
 
-        <button class="plan-button popular-button">
+        <button class="plan-button popular-button"  (click)="choosePlan('STANDARD')">
           Upgrade to Standard
           <i class="bi bi-arrow-right"></i>
         </button>
@@ -179,8 +195,8 @@
         <p class="plan-description">For established studios with larger teams.</p>
 
         <div class="plan-price">
-          <span class="currency">₹</span>1,499
-          <small>/month</small>
+           <span class="currency">₹</span>{{ getPlanPrice('PREMIUM') | number:'1.0-0' }}
+  <small>/ {{ selectedDays }} days</small>
         </div>
 
         <div class="plan-features">
@@ -190,7 +206,7 @@
             Everything in Standard
           </div>
 
-           <div class="feature included">
+          <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             3 Employee Accounts
           </div>
@@ -203,13 +219,13 @@
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Customer Photo Selection
-          </div> 
- 
+          </div>
+
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
             Reports & Analytics
           </div>
-          
+
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
@@ -218,7 +234,7 @@
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
-             Notifications
+            Notifications
           </div>
 
           <div class="feature included">
@@ -228,7 +244,7 @@
 
           <div class="feature included">
             <i class="bi bi-check-circle-fill"></i>
-             Online Payments
+            Online Payments
           </div>
 
           <div class="feature included">
@@ -243,7 +259,7 @@
 
         </div>
 
-        <button class="plan-button premium-button">
+        <button class="plan-button premium-button"  (click)="choosePlan('PREMIUM')">
           Upgrade to Premium
           <i class="bi bi-arrow-right"></i>
         </button>

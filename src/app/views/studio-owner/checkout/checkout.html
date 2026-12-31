@@ -1,0 +1,434 @@
+<div class="checkout-page">
+
+  <!-- LOADING -->
+  <div class="checkout-loading" *ngIf="loading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Preparing your subscription checkout...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="checkout-error" *ngIf="!loading && errorMessage">
+    <i class="bi bi-exclamation-circle"></i>
+    <p>{{ errorMessage }}</p>
+
+    <button type="button" class="btn btn-outline-primary" (click)="goToPricing()">
+      Back to plans
+    </button>
+  </div>
+
+  <!-- CHECKOUT CONTENT -->
+  <ng-container *ngIf="!loading && checkoutDetails as details">
+
+    <!-- Page Heading -->
+    <div class="checkout-heading">
+
+      <div>
+        <span class="checkout-eyebrow">SUBSCRIPTION</span>
+        <h2>Complete your subscription</h2>
+      </div>
+
+      <div class="secure-label">
+        <i class="bi bi-shield-check"></i>
+        Secure checkout
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <!-- LEFT: ORDER SUMMARY -->
+      <div class="col-lg-5 col-xl-4">
+
+        <div class="order-summary-card">
+
+          <!-- Selected Plan -->
+          <div class="summary-top">
+
+            <div>
+              <span class="summary-label">YOUR SELECTED PLAN</span>
+              <h4>{{ planName }}</h4>
+              <p>For growing photography studios</p>
+            </div>
+
+            <span class="plan-badge">
+              {{ details.plan }}
+            </span>
+
+          </div>
+
+          <!-- Plan Price -->
+          <div class="plan-price-section">
+
+            <div>
+              <span class="price-caption">Subscription amount</span>
+
+              <div class="main-price">
+                <span class="currency">₹</span>{{ details.monthlyPrice | number:'1.0-2' }}
+                <small>/ 30 days</small>
+              </div>
+            </div>
+
+            <div class="billing-cycle-badge">
+              <i class="bi bi-calendar3"></i>
+              {{ billingCycleName }}
+            </div>
+
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <!-- Subscription Dates -->
+          <div class="subscription-dates">
+
+            <div class="date-item">
+
+              <div class="date-icon">
+                <i class="bi bi-calendar-check"></i>
+              </div>
+
+              <div>
+                <span>Subscription starts</span>
+                <strong>
+                  {{ details.startDate | date:'dd MMMM yyyy' }}
+                </strong>
+              </div>
+
+            </div>
+
+            <div class="date-connector"></div>
+
+            <div class="date-item">
+
+              <div class="date-icon expiry">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+
+              <div>
+                <span>Next renewal / expiry</span>
+                <strong>
+                  {{ details.expiryDate | date:'dd MMMM yyyy' }}
+                </strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <!-- Price Breakdown -->
+          <div class="price-breakdown">
+
+            <div class="breakdown-row">
+
+              <span>
+                Plan amount ({{ details.durationDays }} days)
+              </span>
+
+              <strong>
+                ₹{{ details.originalAmount | number:'1.2-2' }}
+              </strong>
+
+            </div>
+
+            <div class="breakdown-row discount-row" *ngIf="details.billingDiscountAmount > 0">
+
+              <span>
+                {{ billingCycleName }} discount
+                ({{ details.billingDiscountPercentage }}%)
+              </span>
+
+              <strong>
+                - ₹{{ details.billingDiscountAmount | number:'1.2-2' }}
+              </strong>
+
+            </div>
+
+            <!-- Coupon Discount -->
+            <div class="breakdown-row" *ngIf="appliedCoupon">
+
+              <span>
+                Coupon discount ({{ appliedCoupon.code }})
+              </span>
+
+              <strong class="coupon-saving">
+                - ₹{{ couponDiscountAmount | number:'1.2-2' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <!-- Coupon -->
+          <div class="coupon-section">
+            <img *ngIf="showCouponCelebration" src="assets/images/celebration.gif" class="coupon-confetti-gif" alt="" />
+            <label>Have a coupon code?</label>
+
+            <div class="coupon-input-group">
+
+              <div class="coupon-input">
+
+                <i class="bi bi-ticket-perforated"></i>
+
+                <input type="text" placeholder="Enter coupon code" [value]="couponCode"
+                  (input)="couponCode = $any($event.target).value" [disabled]="couponLoading || !!appliedCoupon"
+                  (keyup.enter)="applyCoupon()" />
+
+              </div>
+
+              <button type="button" class="apply-coupon-btn" (click)="applyCoupon()"
+                [disabled]="couponLoading || !!appliedCoupon">
+
+                {{ couponLoading ? 'Applying...' : 'Apply' }}
+
+              </button>
+
+            </div>
+
+            <!-- Coupon Error -->
+            <div class="coupon-error" *ngIf="couponError">
+
+              <i class="bi bi-exclamation-circle"></i>
+
+              {{ couponError }}
+
+            </div>
+
+            <!-- Coupon Applied -->
+            <div class="coupon-success" *ngIf="appliedCoupon">
+
+              <i class="bi bi-check-circle-fill"></i>
+
+              <span>
+                {{ appliedCoupon.code }} applied successfully
+              </span>
+
+              <button type="button" class="remove-coupon" (click)="removeCoupon()">
+
+                Remove
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <!-- Final Amount -->
+          <div class="final-amount-section">
+
+            <div>
+              <span>Total payable amount</span>
+              <small>Inclusive of applicable discounts</small>
+            </div>
+
+            <h3>
+              ₹{{ payableAmount | number:'1.2-2' }}
+            </h3>
+
+          </div>
+
+          <div class="summary-note">
+
+            <i class="bi bi-info-circle"></i>
+
+            Your subscription will be activated after successful payment.
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: CHECKOUT DETAILS -->
+      <div class="col-lg-7 col-xl-8">
+
+        <div class="checkout-steps">
+
+
+          <!-- PERSONAL INFORMATION PANEL --> 
+          <details class="checkout-panel" open>
+
+            <summary class="panel-header">
+
+              <div class="panel-heading-left">
+
+                <div class="panel-icon personal-icon">
+                  <i class="bi bi-person-vcard"></i>
+                </div>
+
+                <div>
+                  <h5>Personal information</h5>
+                  <p>Your studio and billing details</p>
+                </div>
+
+              </div>
+
+              <div class="panel-toggle">
+                <i class="bi bi-chevron-down"></i>
+              </div>
+
+            </summary>
+
+            <div class="panel-content">
+
+              <div class="form-section-title">
+                <span>Contact details</span>
+                <div></div>
+              </div>
+
+              <div class="row g-3">
+
+                <div class="col-md-3">
+                  <label>Full name <span>*</span></label>
+
+                  <input type="text" class="form-control" placeholder="Enter your full name"
+                    [value]="currentUser()?.name || ''" readonly />
+                </div>
+
+                <div class="col-md-3">
+                  <label>Email address <span>*</span></label>
+
+                  <input type="email" class="form-control" placeholder="Enter email address"
+                    [value]="currentStudio()?.email || ''" readonly />
+                </div>
+
+                <div class="col-md-3">
+                  <label>Mobile number <span>*</span></label>
+
+                  <input type="tel" class="form-control" placeholder="Enter mobile number"
+                    [value]="currentStudio()?.phone || ''" readonly />
+                </div>
+
+                <div class="col-md-3">
+                  <label>Studio name <span>*</span></label>
+
+                  <input type="text" class="form-control" placeholder="Enter studio name"
+                    [value]="currentStudio()?.studioName || ''" readonly />
+                </div>
+
+              </div>
+
+              <div class="form-section-title billing-title">
+                <span>Billing address</span>
+                <div></div>
+              </div>
+
+              <div class="row g-3">
+
+                <div class="col-12">
+                  <label>Address <span>*</span></label>
+
+                  <textarea class="form-control" rows="3" placeholder="Enter your billing address"
+                    readonly>{{ currentStudio()?.address || '' }}</textarea>
+                </div>
+
+                <div class="col-md-4">
+                  <label>City <span>*</span></label>
+
+                  <input type="text" class="form-control" placeholder="Enter city" [value]="currentStudio()?.city || ''"
+                    readonly />
+                </div>
+
+                <div class="col-md-4">
+                  <label>State <span>*</span></label>
+
+                  <input type="text" class="form-control" placeholder="Enter state"
+                    [value]="currentStudio()?.state || ''" readonly />
+                </div>
+
+                <div class="col-md-4">
+                  <label>Pincode <span>*</span></label>
+
+                  <input type="text" class="form-control" placeholder="Enter pincode"
+                    [value]="currentStudio()?.pincode || ''" readonly />
+                </div>
+
+              </div>
+
+            </div>
+
+          </details>
+
+
+          <!-- PAYMENT METHOD PANEL -->
+          <details class="checkout-panel payment-panel">
+
+            <summary class="panel-header">
+
+              <div class="panel-heading-left">
+
+                <div class="panel-icon payment-icon">
+                  <i class="bi bi-credit-card-2-front"></i>
+                </div>
+
+                <div>
+                  <h5>Payment method</h5>
+                  <p>Choose how you want to pay</p>
+                </div>
+
+              </div>
+
+              <div class="panel-right">
+
+                <span class="coming-soon">COMING SOON</span>
+
+                <div class="panel-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+
+              </div>
+
+            </summary>
+
+            <div class="panel-content payment-content">
+
+              <div class="payment-placeholder">
+
+                <div class="payment-placeholder-icon">
+                  <i class="bi bi-wallet2"></i>
+                </div>
+
+                <h6>Payment options will be available here</h6>
+
+                <p>Online payment integration is coming soon.</p>
+
+              </div>
+
+            </div>
+
+          </details>
+
+
+          <!-- PAY NOW -->
+          <div class="checkout-action">
+
+            <div class="terms-note">
+              <i class="bi bi-shield-lock"></i>
+              Your information is kept secure and confidential.
+            </div>
+
+            <button type="button" class="pay-now-btn" disabled>
+
+              <span>Pay Now</span>
+              <i class="bi bi-arrow-right"></i>
+
+            </button>
+
+            <p class="pay-caption">
+              Payment integration will be available soon.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

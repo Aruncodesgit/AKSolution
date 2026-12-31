@@ -10,7 +10,7 @@ import { SocketService } from '../../../core/services/socket.service';
   templateUrl: './header.html',
 })
 export class Header {
-  socketService = inject(SocketService); 
+  socketService = inject(SocketService);
   selectedLanguage = 'en';
   @Output() toggleSidebar = new EventEmitter<void>();
   userDropdownLabels: any = {};
@@ -18,7 +18,7 @@ export class Header {
     private authService: AuthService, private router: Router) { }
   ngOnInit() {
     this.getlanguage();
-    this.selectedLanguage = localStorage.getItem('language') || 'en'; 
+    this.selectedLanguage = localStorage.getItem('language') || 'en';
   }
   changeLanguage(language: string) {
     this.selectedLanguage = language;

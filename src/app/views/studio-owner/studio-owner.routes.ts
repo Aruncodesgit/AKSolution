@@ -145,6 +145,14 @@ export const STUDIO_OWNER_ROUTES: Routes = [
         data: { permission: 'STUDIO_SETTINGS' }
       },
       {
+        path: 'checkout',
+        loadComponent: () =>
+          import('./checkout/checkout')
+            .then(m => m.Checkout),
+        canActivate: [permissionGuard],
+        data: { permission: 'CHECKOUT' }
+      },
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full'
