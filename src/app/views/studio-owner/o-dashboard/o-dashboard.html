@@ -5,55 +5,68 @@
   </div>
   <div class="col-3" style="    padding-left: 6px;">
 
-    <div class="subscription-meter-card" [ngClass]="'meter-' + planType.toLowerCase()" 
-    [ngClass]="authServiceData.currentStudio()?.subscriptionStatus">
+    
+<div class="subscription-meter-card"
+  [ngClass]="['meter-' + planType.toLowerCase(),
+  authServiceData.currentStudio()?.subscriptionStatus]">
 
-      <div class="meter-content">
+  <div class="meter-content">
 
-        <div class="meter-details">
-          <span class="eyebrow">YOUR SUBSCRIPTION</span>
+    <div class="meter-details">
+      <span class="eyebrow">YOUR SUBSCRIPTION</span>
 
-          <div class="plan-title">
-            <h4>{{ authServiceData.currentStudio()?.subscriptionPlan }}</h4>
-            <span class="plan-status">{{ authServiceData.currentStudio()?.subscriptionStatus }}</span>
-          </div>
-
-
-          <div class="expiry-info">
-            <small>
-                @if (authServiceData.currentStudio()?.subscriptionStatus == "EXPIRED") {
-                   Expired
-                } @else {
-                  Expires
-                }
-              </small>
-            <strong>{{ authServiceData.currentStudio()?.trialEndDate | date:'fullDate' }}</strong>
-          </div>
-        </div>
-        @if(authServiceData.currentStudio()?.subscriptionStatus != 'EXPIRED') {
-        <!-- Circular Meter -->
-        <div class="circle-meter" [style.--meter-progress]="progressPercent + '%'">
-
-          <div class="circle-inner">
-            <strong> {{ getRemainingDays(authServiceData.currentStudio()?.trialEndDate) }}</strong>
-            <span>DAYS LEFT</span>
-          </div>
-
-        </div>
-        }
+      <div class="plan-title">
+        <h4>{{ authServiceData.currentStudio()?.subscriptionPlan }}</h4>
+        <span class="plan-status">
+          {{ authServiceData.currentStudio()?.subscriptionStatus }}
+        </span>
       </div>
 
-      <div class="meter-footer">
-        <span>Unlock all features with Premium</span>
+      <div class="expiry-info">
+        <small>
+          @if (authServiceData.currentStudio()?.subscriptionStatus === 'TRIAL') {
+            Trial Expires
+          } @else if (authServiceData.currentStudio()?.subscriptionStatus === 'EXPIRED') {
+            Subscription Expired
+          } @else if (authServiceData.currentStudio()?.subscriptionStatus === 'SUSPENDED') {
+            Subscription Suspended
+          } @else {
+            Subscription Expires
+          }
+        </small>
 
-        <button class="upgrade-btn" (click)="upgradePlan()">
-          <i class="bi bi-stars"></i>
-          Upgrade Now
-          <i class="bi bi-arrow-up-right"></i>
-        </button>
+        <strong>{{ getSubscriptionEndDate() | date:'fullDate' }}</strong>
       </div>
-
     </div>
+
+    @if (authServiceData.currentStudio()?.subscriptionStatus === 'TRIAL'
+      || authServiceData.currentStudio()?.subscriptionStatus === 'ACTIVE') {
+
+      <div class="circle-meter"
+        [style.--meter-progress]="progressPercent + '%'">
+
+        <div class="circle-inner">
+          <strong>{{ getSubscriptionRemainingDays() }}</strong>
+          <span>DAYS LEFT</span>
+        </div>
+
+      </div>
+    }
+
+  </div>
+
+  <div class="meter-footer">
+    <span>Unlock all features with Premium</span>
+
+    <button class="upgrade-btn" (click)="upgradePlan()">
+      <i class="bi bi-stars"></i>
+      Upgrade Now
+      <i class="bi bi-arrow-up-right"></i>
+    </button>
+  </div>
+
+</div>
+
   </div>
 </div>
 

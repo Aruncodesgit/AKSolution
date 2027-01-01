@@ -15,7 +15,7 @@ export interface AuthStudio {
   trialStartDate?: string | null;
   trialEndDate?: string | null;
   subscriptionExpiryDate?: string | null;
-
+  subscriptionStartDate?: string | null;
   subscriptionPlan?: string;
   subscriptionStatus?: string; // Add this
 }

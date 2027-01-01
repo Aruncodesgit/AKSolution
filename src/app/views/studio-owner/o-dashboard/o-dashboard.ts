@@ -73,6 +73,7 @@ export class ODashboard implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.getTrialProgress();
+    this.getSubscriptionRemainingDays()
     this.initializeMonthOptions();
     // Initial dashboard API call
     this.loadDashboardSummary();
@@ -515,39 +516,88 @@ export class ODashboard implements OnInit, OnDestroy {
     );
   }
 
-  getTrialProgress(): void {
+  
+getSubscriptionEndDate(): any | Date | null {
+  const studio = this.authServiceData.currentStudio();
 
-    const studio = this.authServiceData.currentStudio();
-
-    if (!studio?.trialStartDate || !studio?.trialEndDate) {
-      this.progressPercent = 0;
-      return;
-    }
-
-    const start = new Date(studio.trialStartDate);
-    const end = new Date(studio.trialEndDate);
-    const today = new Date();
-
-    start.setHours(0, 0, 0, 0);
-    end.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
-
-    const totalDays = end.getTime() - start.getTime();
-    const remainingDays = end.getTime() - today.getTime();
-
-    if (totalDays <= 0) {
-      this.progressPercent = 0;
-      return;
-    }
-
-    this.progressPercent = Math.min(
-      100,
-      Math.max(
-        0,
-        Math.round((remainingDays / totalDays) * 100)
-      )
-    );
+  if (!studio) {
+    return null;
   }
+
+  if (studio.subscriptionStatus === 'TRIAL') {
+    return studio.trialEndDate;
+  }
+
+  return studio.subscriptionExpiryDate;
+}
+
+getSubscriptionRemainingDays(): number {
+  const endDate = this.getSubscriptionEndDate();
+
+  if (!endDate) {
+    return 0;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const expiry = new Date(endDate);
+  expiry.setHours(0, 0, 0, 0);
+
+  const difference = expiry.getTime() - today.getTime();
+
+  return Math.max(
+    0,
+    Math.ceil(difference / (1000 * 60 * 60 * 24))
+  );
+}
+
+getTrialProgress(): void {
+  const studio = this.authServiceData.currentStudio();
+
+  if (!studio) {
+    this.progressPercent = 0;
+    return;
+  }
+
+  const startDate = studio.subscriptionStatus === 'TRIAL'
+    ? studio.trialStartDate
+    : studio.subscriptionStartDate;
+
+  const endDate = studio.subscriptionStatus === 'TRIAL'
+    ? studio.trialEndDate
+    : studio.subscriptionExpiryDate;
+
+  if (!startDate || !endDate) {
+    this.progressPercent = 0;
+    return;
+  }
+
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const today = new Date();
+
+  start.setHours(0, 0, 0, 0);
+  end.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+
+  const totalDays = end.getTime() - start.getTime();
+  const remainingDays = end.getTime() - today.getTime();
+
+  if (totalDays <= 0) {
+    this.progressPercent = 0;
+    return;
+  }
+
+  this.progressPercent = Math.min(
+    100,
+    Math.max(
+      0,
+      Math.round((remainingDays / totalDays) * 100)
+    )
+  );
+}
+
 
   upgradePlan(): void {
     this.router.navigate(['/studio-owner/plan']);

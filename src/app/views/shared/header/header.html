@@ -15,10 +15,54 @@
       <i class="bi bi-moon"></i>
     </button>
     <!-- NOTIFICATIONS -->
-    <button class="header-icon-btn notification-btn" type="button" title="Notifications">
-      <i class="bi bi-bell"></i>
-      <span class="notification-count">3</span>
-    </button>
+    <!-- NOTIFICATIONS -->
+    <div class="notification-wrapper">
+
+      <button class="header-icon-btn notification-btn" type="button" title="Notifications"
+        (click)="toggleNotifications()">
+
+        <i class="bi bi-bell"></i>
+
+        @if (notificationCount > 0) {
+        <span class="notification-count">{{ notificationCount }}</span>
+        }
+
+      </button>
+
+      <!-- NOTIFICATION DROPDOWN -->
+      @if (showNotifications) {
+      <div class="notification-dropdown">
+
+        <div class="notification-header">
+          <h6>Notifications</h6>
+          <span>{{ notificationCount }} new</span>
+        </div>
+
+        @if (subscriptionNotification) {
+        <div class="notification-item">
+
+          <div class="notification-icon">
+            <i class="bi bi-exclamation-circle"></i>
+          </div>
+
+          <div class="notification-content">
+            <strong>{{ subscriptionNotification.title }}</strong>
+            <p>{{ subscriptionNotification.message }}</p>
+            <small>Subscription reminder</small>
+          </div>
+
+        </div>
+        } @else {
+        <div class="notification-empty">
+          <i class="bi bi-bell-slash"></i>
+          <p>No new notifications</p>
+        </div>
+        }
+
+      </div>
+      }
+
+    </div>
     <!-- USER PROFILE DROPDOWN -->
     <div class="dropdown user-dropdown">
       <button class="user-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -32,8 +76,8 @@
           </div>
         </div>
         <div class="nameDetails">
-           <span class="header-user-name">{{ authService.currentUser()?.role }}</span>
-           <div>{{ authService.currentStudio()?.studioCode }}</div>
+          <span class="header-user-name">{{ authService.currentUser()?.role }}</span>
+          <div>{{ authService.currentStudio()?.studioCode }}</div>
         </div>
         <i class="bi bi-chevron-down"></i>
 

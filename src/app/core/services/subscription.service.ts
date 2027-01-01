@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
-import { CheckoutDetailsResponse , CreateCheckoutResponse, PendingCheckoutResponse } from '../../models/response/checkout-response.model';
+import { CheckoutDetailsResponse, CreateCheckoutResponse, CreatePaymentOrderResponse, PendingCheckoutResponse, VerifyPaymentRequest, VerifyPaymentResponse } from '../../models/response/checkout-response.model';
 import { CreateCheckoutRequest } from '../../models/request';
 
 @Injectable({
@@ -11,11 +11,11 @@ export class SubscriptionService {
   private api = inject(ApiService);
 
   getCheckoutDetails(plan: string, billingCycle: string) {
-  return this.api.get<CheckoutDetailsResponse>(
-    `subscription/checkout-details?plan=${plan}&billingCycle=${billingCycle}`
-  );
-  
-}
+    return this.api.get<CheckoutDetailsResponse>(
+      `subscription/checkout-details?plan=${plan}&billingCycle=${billingCycle}`
+    );
+
+  }
 
   createCheckout(data: CreateCheckoutRequest) {
     return this.api.post<CreateCheckoutResponse>(
@@ -26,8 +26,22 @@ export class SubscriptionService {
 
 
   getPendingCheckout(plan: string, billingCycle: string) {
-  return this.api.get<PendingCheckoutResponse>(
-    `subscription/pending-checkout?plan=${plan}&billingCycle=${billingCycle}`
-  );
-}
+    return this.api.get<PendingCheckoutResponse>(
+      `subscription/pending-checkout?plan=${plan}&billingCycle=${billingCycle}`
+    );
+  }
+
+  createPaymentOrder(subscriptionId: string) {
+    return this.api.post<CreatePaymentOrderResponse>(
+      'subscription/create-payment-order',
+      { subscriptionId }
+    );
+  }
+
+  verifyPayment(data: VerifyPaymentRequest) {
+    return this.api.post<VerifyPaymentResponse>(
+      'subscription/verify-payment',
+      data
+    );
+  }
 }

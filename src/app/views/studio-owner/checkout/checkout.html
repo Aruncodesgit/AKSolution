@@ -144,6 +144,24 @@
 
             </div>
 
+            <!-- Previous Subscription Credit -->
+<div
+  class="breakdown-row discount-row previous-credit-row"
+  *ngIf="details.previousSubscriptionCredit > 0">
+
+  <span>
+    Previous subscription credit
+    <small class="d-block text-muted">
+      {{ details.remainingDays }} unused days
+    </small>
+  </span>
+
+  <strong>
+    - ₹{{ details.previousSubscriptionCredit | number:'1.2-2' }}
+  </strong>
+
+</div>
+
             <!-- Coupon Discount -->
             <div class="breakdown-row" *ngIf="couponDiscountAmount > 0">
 
@@ -152,7 +170,7 @@
               </span>
 
               <strong class="coupon-saving">
-                  - ₹{{ couponDiscountAmount | number:'1.2-2' }}
+                - ₹{{ couponDiscountAmount | number:'1.2-2' }}
               </strong>
 
             </div>
@@ -171,7 +189,8 @@
                 <i class="bi bi-ticket-perforated"></i>
 
                 <input type="text" placeholder="Enter coupon code" [value]="couponCode"
-                  (input)="couponCode = $any($event.target).value" [disabled]="couponLoading || !!appliedCoupon || !!createdSubscriptionId"
+                  (input)="couponCode = $any($event.target).value"
+                  [disabled]="couponLoading || !!appliedCoupon || !!createdSubscriptionId"
                   (keyup.enter)="applyCoupon()" />
 
               </div>
@@ -385,55 +404,55 @@
 
             <div class="panel-content payment-content">
 
-              <div class="payment-options-wrapper"> 
+              <div class="payment-options-wrapper">
 
-  <div class="payment-options-grid">
+                <div class="payment-options-grid">
 
-    <!-- UPI -->
-    <div class="payment-option-card">
-      <div class="payment-option-icon upi-icon">
-        <i class="bi bi-phone"></i>
-      </div>
-      <div class="payment-option-content">
-        <h5>UPI</h5>
-        <p>Google Pay, PhonePe, Paytm</p>
-      </div>
-      <i class="bi bi-check-circle-fill payment-supported"></i>
-    </div>
+                  <!-- UPI -->
+                  <div class="payment-option-card">
+                    <div class="payment-option-icon upi-icon">
+                      <i class="bi bi-phone"></i>
+                    </div>
+                    <div class="payment-option-content">
+                      <h5>UPI</h5>
+                      <p>Google Pay, PhonePe, Paytm</p>
+                    </div>
+                    <i class="bi bi-check-circle-fill payment-supported"></i>
+                  </div>
 
-    <!-- Cards -->
-    <div class="payment-option-card">
-      <div class="payment-option-icon card-icon">
-        <i class="bi bi-credit-card-2-front"></i>
-      </div>
-      <div class="payment-option-content">
-        <h5>Credit / Debit Card</h5>
-        <p>Visa, Mastercard, RuPay</p>
-      </div>
-      <i class="bi bi-check-circle-fill payment-supported"></i>
-    </div>
+                  <!-- Cards -->
+                  <div class="payment-option-card">
+                    <div class="payment-option-icon card-icon">
+                      <i class="bi bi-credit-card-2-front"></i>
+                    </div>
+                    <div class="payment-option-content">
+                      <h5>Credit / Debit Card</h5>
+                      <p>Visa, Mastercard, RuPay</p>
+                    </div>
+                    <i class="bi bi-check-circle-fill payment-supported"></i>
+                  </div>
 
-    <!-- Net Banking -->
-    <div class="payment-option-card">
-      <div class="payment-option-icon bank-icon">
-        <i class="bi bi-bank"></i>
-      </div>
-      <div class="payment-option-content">
-        <h5>Net Banking</h5>
-        <p>All major Indian banks</p>
-      </div>
-      <i class="bi bi-check-circle-fill payment-supported"></i>
-    </div>
- 
+                  <!-- Net Banking -->
+                  <div class="payment-option-card">
+                    <div class="payment-option-icon bank-icon">
+                      <i class="bi bi-bank"></i>
+                    </div>
+                    <div class="payment-option-content">
+                      <h5>Net Banking</h5>
+                      <p>All major Indian banks</p>
+                    </div>
+                    <i class="bi bi-check-circle-fill payment-supported"></i>
+                  </div>
 
-  </div>
 
-  <div class="payment-security-info">
-    <i class="bi bi-shield-lock-fill"></i>
-    <span>All transactions are securely processed through Razorpay.</span>
-  </div>
+                </div>
 
-</div>
+                <div class="payment-security-info">
+                  <i class="bi bi-shield-lock-fill"></i>
+                  <span>All transactions are securely processed through Razorpay.</span>
+                </div>
+
+              </div>
 
             </div>
 
@@ -448,22 +467,23 @@
               Your information is kept secure and confidential.
             </div>
 
-            <button type="button" class="pay-now-btn" [disabled]="creatingCheckout || !!createdSubscriptionId"
+            <button type="button" class="pay-now-btn"
+              [disabled]="creatingCheckout || processingPayment || paymentSuccess"
               (click)="createSubscriptionCheckout()">
 
               <span>
                 {{
                 creatingCheckout
                 ? 'Creating checkout...'
-                : createdSubscriptionId
-                ? 'Checkout created'
+                : processingPayment
+                ? 'Processing payment...'
+                : paymentSuccess
+                ? 'Payment successful'
                 : 'Pay Now'
                 }}
               </span>
 
-              <i class="bi" [ngClass]="createdSubscriptionId
-      ? 'bi-check-circle'
-      : 'bi-arrow-right'">
+              <i class="bi" [ngClass]="paymentSuccess ? 'bi-check-circle' : 'bi-arrow-right'">
               </i>
 
             </button>
@@ -472,15 +492,24 @@
               Payment integration will be available soon.
             </p>
 
-            <p class="text-danger mt-2" *ngIf="checkoutError">
-  <i class="bi bi-exclamation-circle"></i>
-  {{ checkoutError }}
-</p>
+            <p class="pay-caption">
+              Secure payment powered by Razorpay.
+            </p>
 
-<p class="text-success mt-2" *ngIf="createdSubscriptionId">
-  <i class="bi bi-check-circle-fill"></i>
-  Checkout created successfully.
-</p>
+            <p class="text-danger mt-2" *ngIf="checkoutError">
+              <i class="bi bi-exclamation-circle"></i>
+              {{ checkoutError }}
+            </p>
+
+            <p class="text-success mt-2" *ngIf="paymentSuccess">
+              <i class="bi bi-check-circle-fill"></i>
+              Your subscription has been activated successfully!
+            </p>
+
+            <p class="text-success mt-2" *ngIf="createdSubscriptionId">
+              <i class="bi bi-check-circle-fill"></i>
+              Checkout created successfully.
+            </p>
 
           </div>
 
