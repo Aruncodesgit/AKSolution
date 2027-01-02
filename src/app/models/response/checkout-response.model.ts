@@ -6,10 +6,10 @@ export interface CheckoutDetails {
   originalAmount: number;
   billingDiscountPercentage: number;
   billingDiscountAmount: number;
-  couponDiscountAmount: number; 
+  couponDiscountAmount: number;
   previousSubscriptionCredit: number;
-previousSubscriptionId: string | null;
-remainingDays: number;
+  previousSubscriptionId: string | null;
+  remainingPendingDays: number;
   totalDiscountAmount: number;
   finalAmount: number;
   startDate: string;
@@ -63,8 +63,8 @@ export interface PendingCheckoutResponse {
     couponCode: string | null;
     couponDiscountAmount: number;
     previousSubscriptionCredit: number;
-previousSubscriptionId: string | null;
-remainingDays: number;
+    previousSubscriptionId: string | null;
+    remainingPendingDays: number;
     totalDiscountAmount: number;
     finalAmount: number;
     startDate: string;

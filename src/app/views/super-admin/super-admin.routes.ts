@@ -31,6 +31,12 @@ export const SUPER_ADMIN_ROUTES: Routes = [
             .then(m => m.PaymentsTransactions)
       },
       {
+        path: 'subscription-list',
+        loadComponent: () =>
+          import('./subscription-list/subscription-list')
+            .then(m => m.SubscriptionList)
+      },
+      {
         path: 'coupons-list',
         loadComponent: () =>
           import('./coupons-list/coupons-list')

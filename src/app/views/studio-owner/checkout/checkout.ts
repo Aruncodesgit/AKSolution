@@ -272,7 +272,7 @@ export class Checkout implements OnInit {
           'Unable to apply coupon. Please try again.';
 
         this.couponLoading = false;
-
+        this.cdr.detectChanges()
       }
 
     });
@@ -341,8 +341,8 @@ export class Checkout implements OnInit {
                 previousSubscriptionId:
                   pending.previousSubscriptionId ?? null,
 
-                remainingDays:
-                  pending.remainingDays ?? 0,
+                remainingPendingDays:
+                  pending.remainingPendingDays ?? 0,
 
                 totalDiscountAmount:
                   pending.totalDiscountAmount,

@@ -44,4 +44,28 @@ export class SubscriptionService {
       data
     );
   }
+
+   // Super Admin
+  getSuperAdminSubscriptionDetails(
+    page: number = 1,
+    studioName: string = '',
+    studioCode: string = ''
+  ) {
+    const params = new URLSearchParams();
+
+    params.set('page', page.toString());
+
+    if (studioName.trim()) {
+      params.set('studioName', studioName.trim());
+    }
+
+    if (studioCode.trim()) {
+      params.set('studioCode', studioCode.trim());
+    }
+
+    return this.api.get<any>(
+      `subscription/admin/details?${params.toString()}`
+    );
+  }
+
 }

@@ -63,8 +63,8 @@
               <span class="price-caption">Subscription amount</span>
 
               <div class="main-price">
-                <span class="currency">₹</span>{{ details.monthlyPrice | number:'1.0-2' }}
-                <small>/ 30 days</small>
+                <span class="currency">₹</span>{{ details.originalAmount  | number:'1.0-2' }}
+                <small>/ {{details.durationDays}} days</small>
               </div>
             </div>
 
@@ -152,7 +152,7 @@
   <span>
     Previous subscription credit
     <small class="d-block text-muted">
-      {{ details.remainingDays }} unused days
+      {{ details.remainingPendingDays }} unused days
     </small>
   </span>
 

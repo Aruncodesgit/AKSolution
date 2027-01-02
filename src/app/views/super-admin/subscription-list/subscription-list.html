@@ -1,0 +1,524 @@
+
+<div class="subscriptions-page">
+
+  <div class="page-heading">
+    <div>
+      <h5>All Subscriptions</h5>
+      <p>Manage studio subscriptions, renewals and payment history.</p>
+    </div>
+  </div>
+
+  <section class="subscriptions-card">
+
+    <!-- TABS + SEARCH -->
+    <div class="subscriptions-toolbar">
+
+      <div class="status-tabs">
+        @for (tab of statusTabs; track tab.value) {
+          <button
+            type="button"
+            [class.active]="activeTab === tab.value"
+            (click)="setTab(tab.value)"
+          >
+            {{ tab.label }}
+            <span class="tab-count">{{ tab.count }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Search studio name or code..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+        />
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="table subscription-table mb-0">
+
+        <thead>
+          <tr>
+            <th>STUDIO</th>
+            <th>PLAN</th>
+            <th>BILLING</th>
+            <th>AMOUNT</th>
+            <th>COUPON</th>
+            <th>PAYMENT</th>
+            <th>STATUS</th>
+            <th>VALIDITY</th>
+            <th class="text-center">ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (item of filteredSubscriptions; track item.subscriptionId) {
+
+            <tr>
+
+              <!-- STUDIO -->
+              <td>
+                <div class="studio-info">
+
+                  <div class="studio-avatar">
+                    <i class="bi bi-camera"></i>
+                  </div>
+
+                  <div>
+                    <div class="studio-name">
+                      {{ item.studio?.studioName || '—' }}
+                    </div>
+
+                    <div class="studio-code">
+                      {{ item.studio?.studioCode || '—' }}
+                    </div>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- PLAN -->
+              <td>
+                <span
+                  class="plan-badge"
+                  [ngClass]="item.plan?.toLowerCase()"
+                >
+                  {{ item.plan }}
+                </span>
+              </td>
+
+              <!-- BILLING -->
+              <td>
+                <div class="billing-value">
+                  {{ item.billingCycle || 'TRIAL' }}
+                </div>
+
+                @if (item.durationDays) {
+                  <small class="text-muted">
+                    {{ item.durationDays }} days
+                  </small>
+                }
+              </td>
+
+              <!-- AMOUNT -->
+              <td>
+                <div class="amount-value">
+                  ₹{{ item.finalAmount | number:'1.2-2' }}
+                </div>
+ 
+                @if ((item.previousSubscriptionCredit ?? 0) > 0) {
+                  <small class="discount-text">
+                    Credit ₹{{ item.previousSubscriptionCredit }}
+                  </small>
+                }
+              </td>
+
+              <!-- COUPON -->
+              <td>
+                @if (item.couponCode) {
+                  <span class="coupon-code">
+                    {{ item.couponCode }}
+                  </span>
+                } @else {
+                  <span class="no-value">—</span>
+                }
+              </td>
+
+              <!-- PAYMENT -->
+              <td>
+                <span
+                  class="payment-badge"
+                  [ngClass]="item.paymentStatus?.toLowerCase()"
+                >
+                  <span class="status-dot"></span>
+                  {{ item.paymentStatus || 'N/A' }}
+                </span>
+              </td>
+
+              <!-- STATUS -->
+              <td>
+                <span
+                  class="subscription-status"
+                  [ngClass]="item.status?.toLowerCase()"
+                >
+                  {{ getStatusLabel(item) }}
+                </span>
+              </td>
+
+              <!-- VALIDITY -->
+              <td>
+                <div class="date-value">
+                  {{ item.startDate | date:'dd MMM yyyy' }}
+                </div>
+
+                <small class="text-muted">
+                  To {{ item.expiryDate | date:'dd MMM yyyy' }}
+                </small>
+              </td>
+
+              <!-- ACTION -->
+              <td class="text-center">
+                <button
+  type="button"
+  class="action-btn"
+  title="View Subscription"
+  (click)="viewSubscription(item)"
+>
+  <i class="bi bi-eye"></i>
+</button>
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="9">
+                <div class="empty-state">
+                  <i class="bi bi-receipt"></i>
+                  <h6>No subscriptions found</h6>
+                  <p>There are no subscription records matching your search.</p>
+                </div>
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="table-footer">
+
+      <div class="showing-text">
+        Showing {{ startRecord }}–{{ endRecord }}
+        of {{ totalRecords }} subscriptions
+      </div>
+
+      <div class="pagination-controls">
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage <= 1"
+          (click)="changePage(currentPage - 1)"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        @for (page of pages; track page) {
+          <button
+            type="button"
+            class="page-btn"
+            [class.active]="currentPage === page"
+            (click)="changePage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage >= totalPages"
+          (click)="changePage(currentPage + 1)"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+
+
+@if (showDetailsDialog && selectedSubscription) {
+
+  <div class="subscription-modal-backdrop" (click)="closeDetailsDialog()">
+
+    <div
+      class="subscription-modal"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="subscription-dialog-title"
+    >
+
+      <!-- HEADER -->
+      <div class="subscription-modal-header">
+
+        <div>
+          <h5 id="subscription-dialog-title">Subscription Details</h5>
+          <p>Complete subscription and payment information</p>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeDetailsDialog()"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+
+      </div>
+
+      <!-- BODY -->
+      <div class="subscription-modal-body">
+
+        <!-- STUDIO INFORMATION -->
+        <div class="detail-section">
+
+          <div class="detail-section-heading">
+            <i class="bi bi-camera"></i>
+            Studio Information
+          </div>
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <label>Studio Name</label>
+              <strong>{{ selectedSubscription.studio?.studioName || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Studio Code</label>
+              <strong>{{ selectedSubscription.studio?.studioCode || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Owner Name</label>
+              <strong>{{ selectedSubscription.owner?.name || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Email Address</label>
+              <strong>{{ selectedSubscription.owner?.email || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Phone Number</label>
+              <strong>{{ selectedSubscription.owner?.phone || '—' }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SUBSCRIPTION INFORMATION -->
+        <div class="detail-section">
+
+          <div class="detail-section-heading">
+            <i class="bi bi-card-checklist"></i>
+            Subscription Information
+          </div>
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <label>Record Type</label>
+              <strong>{{ selectedSubscription.recordType }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Plan</label>
+              <strong>{{ selectedSubscription.plan }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Billing Cycle</label>
+              <strong>{{ selectedSubscription.billingCycle || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Duration</label>
+              <strong>
+                {{ selectedSubscription.durationDays
+                  ? selectedSubscription.durationDays + ' days'
+                  : '—' }}
+              </strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Subscription Status</label>
+              <span
+                class="subscription-status"
+                [ngClass]="selectedSubscription.status.toLowerCase()"
+              >
+                {{ selectedSubscription.status }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <label>Current Studio Status</label>
+              <strong>{{ selectedSubscription.studioSubscriptionStatus || '—' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Start Date</label>
+              <strong>{{ selectedSubscription.startDate | date:'dd MMM yyyy, hh:mm a' }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Expiry Date</label>
+              <strong>{{ selectedSubscription.expiryDate | date:'dd MMM yyyy, hh:mm a' }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PAYMENT BREAKDOWN -->
+        <div class="detail-section">
+
+          <div class="detail-section-heading">
+            <i class="bi bi-receipt"></i>
+            Payment Breakdown
+          </div>
+
+          <div class="payment-breakdown">
+
+            <div class="breakdown-row">
+              <span>Original Plan Amount</span>
+              <strong>₹{{ selectedSubscription.originalAmount || 0 | number:'1.2-2' }}</strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Billing Discount</span>
+              <strong class="discount-value">
+                − ₹{{ selectedSubscription.billingDiscountAmount || 0 | number:'1.2-2' }}
+              </strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Coupon Discount</span>
+              <strong class="discount-value">
+                − ₹{{ selectedSubscription.couponDiscountAmount || 0 | number:'1.2-2' }}
+              </strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Coupon Code</span>
+              <strong>{{ selectedSubscription.couponCode || 'Not applied' }}</strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Previous Subscription Credit for ( {{selectedSubscription.remainingPendingDays}} days)</span>
+              <strong class="discount-value">
+                − ₹{{ selectedSubscription.previousSubscriptionCredit || 0 | number:'1.2-2' }}
+              </strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Total Discount</span>
+              <strong>
+                ₹{{ selectedSubscription.totalDiscountAmount || 0 | number:'1.2-2' }}
+              </strong>
+            </div>
+
+            <div class="breakdown-total">
+              <span>Final Amount Paid</span>
+              <strong>
+                ₹{{ selectedSubscription.finalAmount || 0 | number:'1.2-2' }}
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PAYMENT INFORMATION -->
+        <div class="detail-section">
+
+          <div class="detail-section-heading">
+            <i class="bi bi-credit-card"></i>
+            Payment Information
+          </div>
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <label>Payment Status</label>
+              <span
+                class="payment-badge"
+                [ngClass]="selectedSubscription.paymentStatus?.toLowerCase()"
+              >
+                <span class="status-dot"></span>
+                {{ selectedSubscription.paymentStatus || 'N/A' }}
+              </span>
+            </div>
+
+            <div class="detail-item">
+              <label>Razorpay Order ID</label>
+              <strong class="break-word">
+                {{ selectedSubscription.razorpayOrderId || '—' }}
+              </strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Razorpay Payment ID</label>
+              <strong class="break-word">
+                {{ selectedSubscription.razorpayPaymentId || '—' }}
+              </strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Created At</label>
+              <strong>
+                {{ selectedSubscription.createdAt
+                  ? (selectedSubscription.createdAt | date:'dd MMM yyyy, hh:mm a')
+                  : '—' }}
+              </strong>
+            </div>
+
+            <div class="detail-item">
+              <label>Activated At</label>
+              <strong>
+                {{ selectedSubscription.activatedAt
+                  ? (selectedSubscription.activatedAt | date:'dd MMM yyyy, hh:mm a')
+                  : '—' }}
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="subscription-modal-footer">
+
+        <span>
+          Subscription ID: {{ selectedSubscription.subscriptionId }}
+        </span>
+
+        <button
+          type="button"
+          class="modal-done-btn"
+          (click)="closeDetailsDialog()"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
