@@ -9,8 +9,8 @@ export class ApiService {
 
   private http = inject(HttpClient);
 
-  private baseUrl = 'https://aksolution-backend.vercel.app/api';
-  private baseUrl2 = 'http://localhost:5000/api';
+  //private baseUrl = 'https://aksolution-backend.vercel.app/api';
+  private baseUrl = 'http://localhost:5000/api';
 
   get<T>(endpoint: string): Observable<T> {
     return this.http.get<T>(`${this.baseUrl}/${endpoint}`);

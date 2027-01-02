@@ -26,26 +26,49 @@ export class Login {
     private authService: AuthService,
     private router: Router,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   onLogin() {
     this.errorMessage = '';
 
     this.studioService.login(this.registerData).subscribe({
       next: (response: any) => {
-        console.log('Login successful', response);
-
         this.authService.setAuthData(response.data);
-        if (response.data.studio?.isProfileCompleted === false) {
-          this.router.navigate(['/studio-owner/studioProfileUpdate']);
-        } else {
-          this.router.navigate(['/studio-owner/dashboard']);
+        const user = response.data.user;
+        const studio = response.data.studio;
+
+        switch (user.role) {
+
+          case 'SUPER_ADMIN':
+            this.router.navigate(['/super-admin/dashboard']);
+            break;
+
+          case 'STUDIO_OWNER':
+            if (studio?.isProfileCompleted === false) {
+              this.router.navigate(['/studio-owner/studioProfileUpdate']);
+            } else {
+              this.router.navigate(['/studio-owner/dashboard']);
+            }
+            break;
+
+          case 'EMPLOYEE':
+            this.router.navigate(['/studio-owner/dashboard']);
+            break;
+
+          default:
+            this.errorMessage = 'Invalid user role.';
+            break;
         }
+        // if (response.data.studio?.isProfileCompleted === false) {
+        //   this.router.navigate(['/studio-owner/studioProfileUpdate']);
+        // } else {
+        //   this.router.navigate(['/studio-owner/dashboard']);
+        // }
       },
       error: (error) => {
         this.errorMessage = error?.error?.message || 'Unable to login. Please try again.';
         console.log(this.errorMessage)
-         this.cdr.detectChanges()
+        this.cdr.detectChanges()
         console.error('Login failed', error);
       }
     });

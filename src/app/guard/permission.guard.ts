@@ -19,7 +19,7 @@ export const permissionGuard: CanActivateFn = (route) => {
   }
 
   // Studio Owner has access to all modules
-  if (currentUser.role === 'STUDIO_OWNER') {
+  if (currentUser.role === 'STUDIO_OWNER' || currentUser.role === 'EMPLOYEE') {
     return true;
   }
 

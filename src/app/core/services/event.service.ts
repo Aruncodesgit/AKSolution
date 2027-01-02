@@ -1,118 +1,75 @@
-
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { EventBooking, EventFilters, EventPayment } from '../../models/request'; 
+import { ApiService } from './api.service';
+import { EventBooking, EventFilters, EventPayment } from '../../models/request';
 import { EventResponse } from '../../models/response/event.response.model';
-
-
- 
 
 @Injectable({
   providedIn: 'root'
 })
 export class EventService {
 
-  private http = inject(HttpClient);
+  private api = inject(ApiService);
 
-  private readonly apiUrl = 'http://localhost:5000/api/event';
-
-  // =====================================
   // CREATE EVENT BOOKING
-  // POST /api/event/createEvent
-  // =====================================
-
-  createEvent(payload: EventBooking): Observable<EventResponse<any>> {
-
-    return this.http.post<EventResponse<any>>(
-      `${this.apiUrl}/createEvent`,
-      payload,
-      { withCredentials: true }
+  createEvent(payload: EventBooking) {
+    return this.api.post<EventResponse<any>>(
+      'event/createEvent',
+      payload
     );
   }
 
-  // =====================================
   // GET ALL EVENTS
-  // GET /api/event/getEvents
-  // =====================================
+  getEvents(filters: EventFilters = {}) {
 
-  getEvents(filters: EventFilters = {}): Observable<EventResponse<any>> {
-  let params = new HttpParams();
+    const params = new URLSearchParams();
 
-  Object.entries(filters).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
-      params = params.set(key, String(value));
-    }
-  });
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        params.set(key, String(value));
+      }
+    });
 
-  return this.http.get<EventResponse<any>>(
-    `${this.apiUrl}/getEvents`,
-    {
-      params,
-      withCredentials: true
-    }
-  );
-}
+    const query = params.toString();
 
-  // =====================================
-  // GET EVENT BY ID
-  // GET /api/event/getEventById/:id
-  // =====================================
-
-  getEventById(id: string): Observable<EventResponse<any>> {
-
-    return this.http.get<EventResponse<any>>(
-      `${this.apiUrl}/getEventById/${id}`,
-      { withCredentials: true }
+    return this.api.get<EventResponse<any>>(
+      `event/getEvents${query ? `?${query}` : ''}`
     );
   }
 
-  // =====================================
-  // UPDATE EVENT
-  // PUT /api/event/updateEvent/:id
-  // =====================================
+  // GET EVENT BY ID
+  getEventById(id: string) {
+    return this.api.get<EventResponse<any>>(
+      `event/getEventById/${id}`
+    );
+  }
 
+  // UPDATE EVENT
   updateEvent(
     id: string,
     payload: Partial<EventBooking>
-  ): Observable<EventResponse<any>> {
-
-    return this.http.put<EventResponse<any>>(
-      `${this.apiUrl}/updateEvent/${id}`,
-      payload,
-      { withCredentials: true }
+  ) {
+    return this.api.put<EventResponse<any>>(
+      `event/updateEvent/${id}`,
+      payload
     );
   }
 
-  // =====================================
   // CANCEL EVENT
-  // PATCH /api/event/cancelEvent/:id
-  // =====================================
-
-  cancelEvent(id: string): Observable<EventResponse<any>> {
-
-    return this.http.patch<EventResponse<any>>(
-      `${this.apiUrl}/cancelEvent/${id}`,
-      {},
-      { withCredentials: true }
+  cancelEvent(id: string) {
+    return this.api.patch<EventResponse<any>>(
+      `event/cancelEvent/${id}`,
+      {}
     );
   }
 
-  // =====================================
   // ADD EVENT PAYMENT
-  // POST /api/event/addPayment/:id
-  // =====================================
-
   addEventPayment(
     id: string,
     payload: EventPayment
-  ): Observable<EventResponse<any>> {
-
-    return this.http.post<EventResponse<any>>(
-      `${this.apiUrl}/addPayment/${id}`,
-      payload,
-      { withCredentials: true }
+  ) {
+    return this.api.post<EventResponse<any>>(
+      `event/addPayment/${id}`,
+      payload
     );
   }
-
-}
+} 

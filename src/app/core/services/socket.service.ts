@@ -59,7 +59,7 @@ export class SocketService {
   private socket: Socket | null = null;
   private currentToken: string | null = null;
 
-  private readonly socketUrl = 'http://localhost:5000';
+  private readonly socketUrl = 'https://aksolution-backend.vercel.app';
 
   connectionStatus = signal<
     'connecting' | 'connected' | 'disconnected' | 'error'
@@ -90,14 +90,16 @@ export class SocketService {
     this.connectionStatus.set('connecting');
 
     this.socket = io(this.socketUrl, {
-      autoConnect: false,
-      withCredentials: true,
-      auth: { token },
-      reconnection: true,
-      reconnectionAttempts: Infinity,
-      reconnectionDelay: 1000,
-      reconnectionDelayMax: 5000
-    });
+    autoConnect: false,
+    path: '/api/socket-io/socket.io',
+    transports: ['websocket'],
+    withCredentials: true,
+    auth: { token },
+    reconnection: true,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000
+});
 
     this.socket.on('connect', () => {
       this.connectionStatus.set('connected');
