@@ -1,0 +1,419 @@
+
+<div class="coupons-page">
+
+  <div class="page-heading">
+    <h5>Coupons</h5>
+    <p>Manage discount coupons and promotional offers.</p>
+  </div>
+
+  <div class="coupons-layout">
+
+    <!-- LEFT: COUPON LIST -->
+    <section class="coupon-list-card">
+
+      <div class="list-toolbar">
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Search coupon code or title..."
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="applyFilters()"
+          />
+        </div>
+
+        <select
+          class="form-select status-filter"
+          [(ngModel)]="statusFilter"
+          (ngModelChange)="applyFilters()"
+        >
+          <option value="ALL">All Status</option>
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+          <option value="EXPIRED">Expired</option>
+          <option value="UPCOMING">Upcoming</option>
+        </select>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table coupon-table mb-0">
+
+          <thead>
+            <tr>
+              <th>COUPON DETAILS</th>
+              <th>DISCOUNT</th>
+              <th>APPLICABLE PLANS</th>
+              <th>USAGE</th>
+              <th>STATUS</th>
+              <th class="text-center">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let coupon of paginatedCoupons">
+
+              <td>
+                <div class="coupon-info">
+                  <div class="coupon-icon">
+                    <i class="bi bi-ticket-perforated"></i>
+                  </div>
+
+                  <div>
+                    <div class="coupon-code">{{ coupon.code }}</div>
+                    <div class="coupon-title">{{ coupon.title }}</div>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="discount-value">
+                  {{ coupon.discountType === 'PERCENTAGE'
+                    ? coupon.discountValue + '%'
+                    : '₹' + coupon.discountValue }}
+                </div>
+
+                <small class="text-muted">
+                  {{ coupon.discountType === 'PERCENTAGE'
+                    ? 'Percentage'
+                    : 'Fixed amount' }}
+                </small>
+              </td>
+
+              <td>
+                <div class="plan-list">
+                  <span *ngIf="!coupon.applicablePlans?.length" class="all-plans">
+                    All Plans
+                  </span>
+
+                  <span
+                    class="plan-badge"
+                    *ngFor="let plan of coupon.applicablePlans"
+                  >
+                    {{ plan }}
+                  </span>
+                </div>
+              </td>
+
+              <td>
+                <div class="usage-value">
+                  {{ coupon.usedCount || 0 }}
+                  <span *ngIf="coupon.usageLimit !== null && coupon.usageLimit !== undefined">
+                    / {{ coupon.usageLimit }}
+                  </span>
+                  <span *ngIf="coupon.usageLimit === null || coupon.usageLimit === undefined">
+                    / ∞
+                  </span>
+                </div>
+                <small class="text-muted">Used</small>
+              </td>
+
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(coupon)">
+                  {{ getStatusLabel(coupon) }}
+                </span>
+              </td>
+
+              <td class="text-center">
+                <button
+                  type="button"
+                  class="action-btn"
+                  title="Edit Coupon"
+                  (click)="editCoupon(coupon)"
+                >
+                  <i class="bi bi-pencil"></i>
+                </button>
+                
+              </td>
+
+            </tr>
+
+            <tr *ngIf="filteredCoupons.length === 0">
+              <td colspan="6" class="empty-state">
+                <i class="bi bi-ticket-perforated"></i>
+                <h6>No coupons found</h6>
+                <p>Create a coupon to get started.</p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="table-footer" *ngIf="filteredCoupons.length > 0">
+
+        <div class="showing-text">
+          Showing {{ startRecord }} - {{ endRecord }}
+          of {{ filteredCoupons.length }} coupons
+        </div>
+
+        <div class="pagination-controls">
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage === 1"
+            (click)="changePage(currentPage - 1)"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <button
+            type="button"
+            class="page-btn"
+            *ngFor="let page of pages"
+            [class.active]="currentPage === page"
+            (click)="changePage(page)"
+          >
+            {{ page }}
+          </button>
+
+          <button
+            type="button"
+            class="page-btn"
+            [disabled]="currentPage === totalPages"
+            (click)="changePage(currentPage + 1)"
+          >
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RIGHT: ADD / EDIT COUPON -->
+    <section class="coupon-form-card">
+
+      <div class="form-card-heading">
+        <div class="heading-icon">
+          <i class="bi bi-ticket-perforated"></i>
+        </div>
+
+        <div>
+          <h6>{{ isEditMode ? 'Edit Coupon' : 'Add New Coupon' }}</h6>
+          <p>{{ isEditMode
+            ? 'Update coupon details and settings.'
+            : 'Create a new discount coupon.' }}</p>
+        </div>
+      </div>
+
+      <form #couponForm="ngForm" (ngSubmit)="saveCoupon(couponForm)">
+
+        <div class="form-body">
+
+          <!-- COUPON CODE -->
+          <div class="form-group">
+            <label>Coupon Code <span>*</span></label>
+            <input
+              type="text"
+              class="form-control coupon-code-input"
+              name="code"
+              placeholder="e.g. WELCOME20"
+              [(ngModel)]="form.code"
+              required
+              [disabled]="isEditMode"
+              maxlength="30"
+              style="text-transform: uppercase;"
+            />
+          </div>
+
+          <!-- TITLE -->
+          <div class="form-group">
+            <label>Coupon Title <span>*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="title"
+              placeholder="e.g. Welcome Offer"
+              [(ngModel)]="form.title"
+              required
+            />
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              class="form-control description-input"
+              name="description"
+              placeholder="Enter coupon description..."
+              [(ngModel)]="form.description"
+              rows="2"
+            ></textarea>
+          </div>
+
+          <!-- DISCOUNT TYPE + VALUE -->
+          <div class="row g-3">
+
+            <div class="col-6">
+              <div class="form-group">
+                <label>Discount Type <span>*</span></label>
+                <select
+                  class="form-select"
+                  name="discountType"
+                  [(ngModel)]="form.discountType"
+                  required
+                >
+                  <option value="PERCENTAGE">Percentage (%)</option>
+                  <option value="FIXED">Fixed Amount (₹)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-group">
+                <label>Discount Value <span>*</span></label>
+                <div class="input-with-prefix">
+                  <span>{{ form.discountType === 'PERCENTAGE' ? '%' : '₹' }}</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    name="discountValue"
+                    placeholder="Enter value"
+                    [(ngModel)]="form.discountValue"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- MAX DISCOUNT -->
+          <div class="form-group" *ngIf="form.discountType === 'PERCENTAGE'">
+            <label>Maximum Discount Amount</label>
+            <div class="input-with-prefix">
+              <span>₹</span>
+              <input
+                type="number"
+                class="form-control"
+                name="maxDiscountAmount"
+                placeholder="Optional maximum discount"
+                [(ngModel)]="form.maxDiscountAmount"
+                min="1"
+              />
+            </div>
+            <small class="field-hint">
+              Leave empty if there is no maximum discount.
+            </small>
+          </div>
+
+          <!-- APPLICABLE PLANS -->
+          <div class="form-group">
+            <label>Applicable Plans</label>
+
+            <div class="plan-options">
+              <label
+                class="plan-option"
+                *ngFor="let plan of planOptions"
+                [class.selected]="form.applicablePlans.includes(plan)"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="form.applicablePlans.includes(plan)"
+                  (change)="togglePlan(plan, $any($event.target).checked)"
+                />
+                <span>{{ plan }}</span>
+              </label>
+            </div>
+
+            <small class="field-hint">
+              Leave all unchecked to allow every eligible plan.
+            </small>
+          </div>
+
+          <!-- DATES -->
+          <div class="row g-3">
+
+            <div class="col-6">
+              <div class="form-group">
+                <label>Start Date <span>*</span></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  name="startDate"
+                  [(ngModel)]="form.startDate"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-group">
+                <label>Expiry Date <span>*</span></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  name="expiryDate"
+                  [(ngModel)]="form.expiryDate"
+                  required
+                />
+              </div>
+            </div>
+
+          </div>
+
+          <!-- USAGE LIMIT -->
+          <div class="form-group">
+            <label>Usage Limit</label>
+            <input
+              type="number"
+              class="form-control"
+              name="usageLimit"
+              placeholder="Enter maximum usage"
+              [(ngModel)]="form.usageLimit"
+              min="1"
+            />
+            <small class="field-hint">
+              Leave empty for unlimited usage.
+            </small>
+          </div>
+
+          <!-- ACTIVE STATUS -->
+          <div class="active-status-box">
+            <div>
+              <h6>Active Status</h6>
+              <p>Allow this coupon to be used by eligible studios.</p>
+            </div>
+
+            <label class="switch">
+              <input
+                type="checkbox"
+                name="isActive"
+                [(ngModel)]="form.isActive"
+              />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-clear"
+            (click)="resetForm()"
+          >
+            {{ isEditMode ? 'Cancel' : 'Clear' }}
+          </button>
+
+          <button
+            type="submit"
+            class="btn-save"
+            [disabled]="couponForm.invalid || isSaving"
+          >
+            <i class="bi bi-check-lg"></i>
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Coupon' : 'Save Coupon') }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+</div>

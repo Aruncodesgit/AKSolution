@@ -20,4 +20,22 @@ export class CouponService {
   validateCoupon(data: ValidateCouponRequest) {
     return this.api.post<ValidateCouponResponse>('coupon/validate', data);
   }
+
+  // Super Admin
+  getCoupons() {
+    return this.api.get<any>('coupon/list');
+  }
+
+  createCoupon(data: any) {
+    return this.api.post<any>('coupon/create', data);
+  }
+
+  updateCoupon(id: string, data: any) {
+    return this.api.put<any>(`coupon/update/${id}`, data);
+  }
+
+  updateCouponStatus(id: string, data: any) {
+    return this.api.put<any>(`coupon/status/${id}`, data);
+  }
+
 }

@@ -26,4 +26,14 @@ export class StudioService {
     return this.api.put('studio/profile', data);
   }
 
+  // SUPER ADMIN - GET ALL STUDIOS
+  getAllStudios() {
+    return this.api.get('studio/admin/all');
+  }
+
+  // SUPER ADMIN - UPDATE SUBSCRIPTION STATUS 
+
+  updateStudioSubscriptionStatus(studioId: string, data: any) {
+  return this.api.patch(`studio/admin/${studioId}/status`, data);
+}
 }

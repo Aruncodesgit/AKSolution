@@ -35,3 +35,22 @@ export interface ValidateCouponResponse {
   message: string;
   data: ValidatedCoupon;
 }
+
+
+export interface AdminListCoupon {
+  _id: string;
+  code: string;
+  title: string;
+  description: string;
+  discountType: 'FIXED' | 'PERCENTAGE';
+  discountValue: number;
+  maxDiscountAmount: number | null;
+  applicablePlans: string[];
+  eligibleStudioIds: string[];
+  startDate: string;
+  expiryDate: string;
+  usageLimit: number | null;
+  usedCount: number;
+  isActive: boolean;
+  createdAt?: string;
+}

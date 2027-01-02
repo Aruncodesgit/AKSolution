@@ -1,235 +1,417 @@
+<div class="studios-page">
 
-<div class="management-card">
-
-  <!-- TOP TOOLBAR -->
-  <div class="table-toolbar">
-
-    <div class="filter-tabs">
-      <button class="filter-tab active">
-        All <span>248</span>
-      </button>
-
-      <button class="filter-tab">
-        Active <span>214</span>
-      </button>
-
-      <button class="filter-tab">
-        Trail <span>25</span>
-      </button>
-
-      <button class="filter-tab">
-        Suspended <span>9</span>
-      </button>
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h4>All Studios</h4>
+      <p>Manage registered studios, owners and subscriptions.</p>
     </div>
 
-    <div class="toolbar-actions">
+    <div class="header-info">
+      <span class="total-label">
+        Total Studios: <strong>{{ studios.length }}</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="studios-card">
+
+    <!-- Toolbar -->
+    <div class="table-toolbar">
+
+      <div class="status-tabs">
+        <button
+          [class.active]="activeFilter === 'ALL'"
+          (click)="setFilter('ALL')">
+          All Studios
+          <span>{{ studios.length }}</span>
+        </button>
+
+        <button
+          [class.active]="activeFilter === 'ACTIVE'"
+          (click)="setFilter('ACTIVE')">
+          Active
+          <span>{{ getStatusCount('ACTIVE') }}</span>
+        </button>
+
+        <button
+          [class.active]="activeFilter === 'TRIAL'"
+          (click)="setFilter('TRIAL')">
+          Trial
+          <span>{{ getStatusCount('TRIAL') }}</span>
+        </button>
+
+        <button
+          [class.active]="activeFilter === 'EXPIRED'"
+          (click)="setFilter('EXPIRED')">
+          Expired
+          <span>{{ getStatusCount('EXPIRED') }}</span>
+        </button>
+
+        <button
+          [class.active]="activeFilter === 'SUSPENDED'"
+          (click)="setFilter('SUSPENDED')">
+          Suspended
+          <span>{{ getStatusCount('SUSPENDED') }}</span>
+        </button>
+      </div>
 
       <div class="search-box">
         <i class="bi bi-search"></i>
-        <input type="text" placeholder="Search users...">
+        <input
+          type="text"
+          placeholder="Search studio, code or owner..."
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()">
       </div>
 
-      <button class="filter-button">
-        <i class="bi bi-funnel"></i>
-        Filter
-      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table studios-table">
+
+        <thead>
+          <tr>
+            <th>STUDIO CODE</th>
+            <th>STUDIO NAME</th>
+            <th>OWNER</th>
+            <th>EMPLOYEES</th>
+            <th>PLAN</th>
+            <th>SUBSCRIPTION</th>
+            <th>EXPIRY DATE</th>
+            <th class="text-center">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (studio of paginatedStudios; track studio._id) {
+            <tr>
+
+              <td>
+                <span class="studio-code">
+                  {{ studio.studioCode }}
+                </span>
+              </td>
+
+              <td>
+                <div class="studio-name">
+                  <div class="studio-avatar">
+                    {{ studio.studioName?.charAt(0) }}
+                  </div>
+                  <strong>{{ studio.studioName }}</strong>
+                </div>
+              </td>
+
+              <td>
+                <div class="owner-info">
+                  <strong>{{ studio.owner?.name || 'Not assigned' }}</strong>
+                  <small>{{ studio.owner?.email || '-' }}</small>
+                </div>
+              </td>
+
+              <td>
+                <span class="employee-count">
+                  <i class="bi bi-people"></i>
+                  {{ studio.employees?.length || 0 }}
+                </span>
+              </td>
+
+              <td>
+                <span class="plan-badge">
+                  {{ studio.subscriptionPlan }}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="studio.subscriptionStatus?.toLowerCase()">
+                  <span class="status-dot"></span>
+                  {{ studio.subscriptionStatus }}
+                </span>
+              </td>
+
+              <td>
+                <span class="expiry-date">
+                  {{
+                    studio.subscriptionStatus === 'TRIAL'
+                      ? (studio.trialEndDate | date:'dd MMM yyyy')
+                      : (studio.subscriptionExpiryDate | date:'dd MMM yyyy')
+                  }}
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+
+                  <button
+                    class="action-btn view-btn"
+                    title="View studio details"
+                    (click)="viewStudio(studio)">
+                    <i class="bi bi-eye"></i>
+                  </button>
+
+                    <!-- Edit Status -->
+  <button
+    class="action-btn edit-btn"
+    title="Change subscription status"
+    (click)="editStudioStatus(studio)">
+    <i class="bi bi-pencil"></i>
+  </button>
+
+                </div>
+              </td>
+
+            </tr>
+          }
+
+          @if (paginatedStudios.length === 0) {
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <i class="bi bi-building"></i>
+                  <h6>No studios found</h6>
+                  <p>There are no studios matching your search.</p>
+                </div>
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="table-footer">
+
+      <span>
+        Showing
+        <strong>{{ startRecord }}–{{ endRecord }}</strong>
+        of
+        <strong>{{ filteredStudios.length }}</strong>
+        studios
+      </span>
+
+      <div class="pagination-controls">
+
+        <button
+          [disabled]="currentPage === 1"
+          (click)="changePage(currentPage - 1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button class="current-page">
+          {{ currentPage }}
+        </button>
+
+        <button
+          [disabled]="currentPage >= totalPages"
+          (click)="changePage(currentPage + 1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+      </div>
 
     </div>
 
   </div>
-
-  <!-- TABLE -->
-  <div class="table-responsive">
-
-    <table class="table management-table mb-0">
-
-  <thead>
-    <tr>
-      <th width="45">
-        <input type="checkbox" class="form-check-input">
-      </th>
-      <th>Studio Name</th>
-      <th>Owner Name</th>
-      <th>PLAN</th>
-      <th>EMPLOYEES</th>
-      <th>STATUS</th>
-      <th>JOINED</th>
-      <th class="text-center">ACTIONS</th>
-    </tr>
-  </thead>
-
-  <tbody>
-
-    <!-- ROW 1 -->
-    <tr>
-      <td><input type="checkbox" class="form-check-input"></td>
-      <td>
-        <div class="user-info">
-          <div class="user-details">
-            <h6>Pixel Perfect Studio</h6>
-          </div>
-        </div>
-      </td>
-      <td>Sarah Johnson</td>
-      <td><span class="plan-badge standard-plan">Standard</span></td>
-      <td>8</td>
-      <td>
-        <span class="status-badge active-status">
-          <span class="badge-dot"></span> Active
-        </span>
-      </td>
-      <td>Just now</td>
-      <td>
-        <div class="action-buttons">
-          <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
-          <button class="action-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
-          <button class="action-btn more-btn" title="More"><i class="bi bi-three-dots"></i></button>
-        </div>
-      </td>
-    </tr>
-
-    <!-- ROW 2 -->
-    <tr>
-      <td><input type="checkbox" class="form-check-input"></td>
-      <td>
-        <div class="user-info">
-          <div class="user-details">
-            <h6>Creative Clicks Studio</h6>
-          </div>
-        </div>
-      </td>
-      <td>Rahul Sharma</td>
-      <td><span class="plan-badge basic-plan">Basic</span></td>
-      <td>3</td>
-      <td>
-        <span class="status-badge active-status">
-          <span class="badge-dot"></span> Active
-        </span>
-      </td>
-      <td>Yesterday</td>
-      <td>
-        <div class="action-buttons">
-          <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
-          <button class="action-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
-          <button class="action-btn more-btn" title="More"><i class="bi bi-three-dots"></i></button>
-        </div>
-      </td>
-    </tr>
-
-    <!-- ROW 3 -->
-    <tr>
-      <td><input type="checkbox" class="form-check-input"></td>
-      <td>
-        <div class="user-info">
-          <div class="user-details">
-            <h6>Moments Photography</h6>
-          </div>
-        </div>
-      </td>
-      <td>Ananya Rao</td>
-      <td><span class="plan-badge trial-plan">Free Trial</span></td>
-      <td>2</td>
-      <td>
-        <span class="status-badge inactive-status">
-          <span class="badge-dot"></span> Inactive
-        </span>
-      </td>
-      <td>10 Dec 2026</td>
-      <td>
-        <div class="action-buttons">
-          <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
-          <button class="action-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
-          <button class="action-btn more-btn" title="More"><i class="bi bi-three-dots"></i></button>
-        </div>
-      </td>
-    </tr>
-
-    <!-- ROW 4 -->
-    <tr>
-      <td><input type="checkbox" class="form-check-input"></td>
-      <td>
-        <div class="user-info">
-          <div class="user-details">
-            <h6>Shutter House Studio</h6>
-          </div>
-        </div>
-      </td>
-      <td>Vikram Patel</td>
-      <td><span class="plan-badge premium-plan">Premium</span></td>
-      <td>6</td>
-      <td>
-        <span class="status-badge suspended-status">
-          <span class="badge-dot"></span> Suspended
-        </span>
-      </td>
-      <td>05 Dec 2026</td>
-      <td>
-        <div class="action-buttons">
-          <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
-          <button class="action-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
-          <button class="action-btn more-btn" title="More"><i class="bi bi-three-dots"></i></button>
-        </div>
-      </td>
-    </tr>
-
-    <!-- ROW 5 -->
-    <tr>
-      <td><input type="checkbox" class="form-check-input"></td>
-      <td>
-        <div class="user-info">
-          <div class="user-details">
-            <h6>Golden Frame Photography</h6>
-          </div>
-        </div>
-      </td>
-      <td>Priya Nair</td>
-      <td><span class="plan-badge basic-plan">Basic</span></td>
-      <td>0</td>
-      <td>
-        <span class="status-badge inactive-status">
-          <span class="badge-dot"></span> Inactive
-        </span>
-      </td>
-      <td>01 Dec 2026</td>
-      <td>
-        <div class="action-buttons">
-          <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
-          <button class="action-btn" title="Edit"><i class="bi bi-pencil-square"></i></button>
-          <button class="action-btn more-btn" title="More"><i class="bi bi-three-dots"></i></button>
-        </div>
-      </td>
-    </tr>
-
-  </tbody>
-</table>
-
-  </div>
-
-  <!-- FOOTER / PAGINATION -->
-  <div class="table-footer">
-
-    <div class="showing-info">
-      Showing <strong>1–5</strong> of <strong>248</strong> users
-    </div>
-
-    <div class="pagination-area">
-      <button class="page-btn disabled">
-        <i class="bi bi-chevron-left"></i>
-      </button>
-
-      <button class="page-btn current">1</button>
-      <button class="page-btn">2</button>
-      <button class="page-btn">3</button>
-
-      <span class="page-dots">...</span>
-
-      <button class="page-btn">31</button>
-
-      <button class="page-btn">
-        <i class="bi bi-chevron-right"></i>
-      </button>
-    </div>
-
-  </div>
-
 </div>
+
+
+<!-- Studio Details Dialog -->
+@if (selectedStudio) {
+
+  <div class="modal-backdrop-custom" (click)="closeStudioDialog()">
+
+    <div class="studio-dialog" (click)="$event.stopPropagation()">
+
+      <!-- Dialog Header -->
+      <div class="dialog-header">
+        <div>
+          <h5>Studio Details</h5>
+          <p>Studio information and registered employees</p>
+        </div>
+
+        <button class="close-btn" (click)="closeStudioDialog()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Studio Information -->
+      <div class="dialog-body">
+
+        <div class="studio-summary">
+
+          <div class="summary-avatar">
+            {{ selectedStudio.studioName?.charAt(0) }}
+          </div>
+
+          <div class="summary-info">
+            <h5>{{ selectedStudio.studioName }}</h5>
+            <span>{{ selectedStudio.studioCode }}</span>
+          </div>
+
+          <span
+            class="status-badge"
+            [ngClass]="selectedStudio.subscriptionStatus?.toLowerCase()">
+            <span class="status-dot"></span>
+            {{ selectedStudio.subscriptionStatus }}
+          </span>
+
+        </div>
+
+        <div class="detail-grid">
+
+          <div class="detail-item">
+            <label>Subscription Plan</label>
+            <strong>{{ selectedStudio.subscriptionPlan }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <label>Subscription Expiry</label>
+            <strong>
+              {{
+                selectedStudio.subscriptionStatus === 'TRIAL'
+                  ? (selectedStudio.trialEndDate | date:'dd MMM yyyy')
+                  : (selectedStudio.subscriptionExpiryDate | date:'dd MMM yyyy')
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-item">
+            <label>Owner Name</label>
+            <strong>{{ selectedStudio.owner?.name || '-' }}</strong>
+          </div>
+
+          <div class="detail-item">
+            <label>Owner Email</label>
+            <strong>{{ selectedStudio.owner?.email || '-' }}</strong>
+          </div>
+
+        </div>
+
+        <div class="employees-section">
+
+          <div class="employees-heading">
+            <div>
+              <h6>Employees</h6>
+              <p>Employees registered under this studio</p>
+            </div>
+
+            <span class="employee-total">
+              {{ selectedStudio.employees?.length || 0 }} Employees
+            </span>
+          </div>
+
+          @if (selectedStudio.employees?.length > 0) {
+
+            <div class="employee-list">
+
+              @for (employee of selectedStudio.employees; track employee._id) {
+
+                <div class="employee-item">
+
+                  <div class="employee-avatar">
+                    {{ employee.name?.charAt(0) }}
+                  </div>
+
+                  <div class="employee-info">
+                    <strong>{{ employee.name }}</strong>
+                    <small>{{ employee.email }}</small>
+                  </div>
+
+                  <span
+                    class="employee-status"
+                    [class.inactive]="!employee.isActive">
+                    {{ employee.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+
+                </div>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="no-employees">
+              <i class="bi bi-people"></i>
+              <span>No employees registered yet.</span>
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Dialog Footer -->
+      <div class="dialog-footer">
+        <button class="btn-close-dialog" (click)="closeStudioDialog()">
+          Close
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+
+@if (editingStudio) {
+  <div class="modal-backdrop-custom" (click)="closeStatusDialog()">
+
+    <div class="status-dialog" (click)="$event.stopPropagation()">
+
+      <div class="dialog-header">
+        <div>
+          <h5>Update Studio Status</h5>
+          <p>Change subscription status for this studio.</p>
+        </div>
+
+        <button class="close-btn" (click)="closeStatusDialog()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+
+        <div class="status-studio-info">
+          <strong>{{ editingStudio.studioName }}</strong>
+          <small>{{ editingStudio.studioCode }}</small>
+        </div>
+
+        <label class="form-label">Subscription Status</label>
+
+        <select class="form-select" [(ngModel)]="selectedStatus">
+          <option value="ACTIVE">Active</option>
+          <option value="SUSPENDED">Suspended</option>
+          <option value="TRIAL">Trial</option>
+        </select>
+
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn-cancel" (click)="closeStatusDialog()">
+          Cancel
+        </button>
+
+        <button
+          class="btn-save"
+          [disabled]="savingStatus || selectedStatus === editingStudio.subscriptionStatus"
+          (click)="saveStudioStatus()">
+
+          {{ savingStatus ? 'Saving...' : 'Save Changes' }}
+
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

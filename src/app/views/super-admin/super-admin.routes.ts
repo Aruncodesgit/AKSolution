@@ -24,11 +24,17 @@ export const SUPER_ADMIN_ROUTES: Routes = [
           import('./create-plan/create-plan')
             .then(m => m.CreatePlan)
       },
-       {
+      {
         path: 'transactions',
         loadComponent: () =>
           import('./payments-transactions/payments-transactions')
             .then(m => m.PaymentsTransactions)
+      },
+      {
+        path: 'coupons-list',
+        loadComponent: () =>
+          import('./coupons-list/coupons-list')
+            .then(m => m.CouponsList)
       },
       {
         path: '',
